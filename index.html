@@ -1314,8 +1314,14 @@ figure.efig figcaption { font-size: 14px; color: var(--ink-2); line-height: 1.45
 .cheat-g h3 { font-size: 17px; margin-bottom: 4px; }
 .cheat-g h3 .num { color: var(--new); margin-right: 8px; }
 .cheat-r { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid var(--line); }
-.cheat-r span { font-size: 13px; color: var(--ink-2); }
-.cheat-r div { overflow-x: auto; }
+.cheat-r > span { font-size: 13px; color: var(--ink-2); }
+.cheat-r > .cf { overflow-x: auto; }
+.cheat-act { justify-content: center; margin-top: 18px; gap: 10px 14px; }
+.cheat:not(.ex) .cx { display: none; }
+.cx { margin: 4px 0 0; display: grid; gap: 2px; font-size: 13px; line-height: 1.35; color: var(--ink-2); }
+.cx > div { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.cx dt { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cx dd { margin: 0; }
 a.qlink { text-decoration: none; border-radius: 6px; }
 a.qlink:hover { text-decoration: underline; }
 .why-box a.more { font-size: 15px; align-self: flex-start; }
@@ -1495,6 +1501,25 @@ mjx-container.fx { cursor: help; border-radius: 6px; }
 mjx-container.fx:hover, mjx-container.fx:focus-visible { background: color-mix(in srgb, var(--blue) 9%, transparent); outline: none; }
 #abtip .fxr { display: block; margin-top: 3px; }
 #abtip .fxr b { display: inline-block; min-width: 2.6em; }
+
+/* tisk (tahák vzorců): jen obsah, černobíle, bez lišt a efektů */
+@media print {
+  :root:not(#_p) { --bg: #fff; --bg-alt: #fff; --tile: #fff; --tile-on-bg: #fff; --ink: #000; --ink-2: #333; --line: #bbb; --hero-bg: #fff; --hero-ink: #000; --hero-ink-2: #333; --card-sh: 0 0 #0000; --card-edge: 0 0 #0000; --link: #000; --new: #000; color-scheme: light; }
+  html, body { background: #fff !important; color: #000; }
+  body::before, .gnav, .no-print, footer, .srch-box, .toast, [class*="ies-"], #view > section.band:first-of-type::before, #view > section.band:first-of-type::after { display: none !important; }
+  .band { padding-block: 6px !important; background: #fff !important; }
+  .band .h1 { font-size: 22px; }
+  .band .lead { display: none; }
+  .fx .rv { opacity: 1 !important; transform: none !important; }
+  .cheat { columns: 2; column-gap: 14px; }
+  .cheat-g { box-shadow: none !important; border: 1px solid #999; border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; font-size: 12px; break-inside: auto; }
+  .cheat-g h3 { font-size: 13px; break-after: avoid; }
+  .cheat-g h3 a { display: inline; }
+  .cheat-r { padding: 4px 0; break-inside: avoid; }
+  .cheat-r > .cf { overflow: visible; }
+  .cx { font-size: 10.5px; color: #333; }
+  .cx dt { color: #000; }
+}
 
 </style>
 
@@ -3772,10 +3797,10 @@ document.addEventListener('input', e => { if (e.target.id === 'abq') { state.abq
 const SY_ = (o) => o;
 const SYM_COMMON = SY_({ p: 'cena', q: 'množství (jedné firmy nebo jednoho kupujícího)', Q: 'množství (na celém trhu)', '\\Delta': 'změna (rozdíl dvou hodnot)', d: 'd ve zlomku znamená derivaci (velmi malou změnu), např. dTC/dq', '\\varepsilon': 'elasticita' });
 const SYMLEC = {
-  2: { X: 'statek X (na vodorovné ose PPF)', Y: 'statek Y (na svislé ose PPF)', 'E₁, E₂, E₃': 'body (kombinace výroby) na PPF nebo mimo ni' },
-  3: { D: 'poptávka (demand)', S: 'nabídka (supply)', Q_D: 'poptávané množství', Q_S: 'nabízené množství', Q_A: 'poptávané množství statku A', p_B: 'cena jiného statku B', 'p*': 'rovnovážná cena', p_A: 'cena statku A',
+  2: { OC_X: 'náklad příležitosti statku X (kolik Y obětujeme za 1 X navíc)', X: 'statek X (na vodorovné ose PPF)', Y: 'statek Y (na svislé ose PPF)', 'E₁, E₂, E₃': 'body (kombinace výroby) na PPF nebo mimo ni' },
+  3: { D: 'poptávka (demand)', S: 'nabídka (supply)', Q_D: 'poptávané množství', Q_S: 'nabízené množství', Q_A: 'poptávané množství statku A', p_B: 'cena jiného statku B', 'p*': 'rovnovážná cena', p_A: 'cena statku A', Q_1: 'množství před změnou', Q_2: 'množství po změně', p_1: 'cena před změnou', p_2: 'cena po změně', '\\bar Q': 'průměr Q₁ a Q₂', '\\bar p': 'průměr p₁ a p₂',
     'p_{min}': 'nejnižší cena, při které se vyplatí vyrábět', 'q_{max}': 'technologicky maximální výstup', Y: 'důchod (příjem) spotřebitele', a: 'a, b: čísla v lineární poptávce Q = a − bp (a = množství při nulové ceně, b = o kolik klesne Q, když cena vzroste o 1)', b: 'viz a', c: 'c, d: čísla v lineární nabídce Q = c + dp (d = o kolik vzroste Q, když cena vzroste o 1)', d: 'viz c', k: 'konstanta (pevná částka), např. Q = k/p' },
-  4: { Q_D: 'poptávané množství', Q_S: 'nabízené množství', p_D: 'cena, kterou platí kupující (včetně daně)', p_S: 'cena, kterou dostane prodávající (po odečtení daně)', p_0: 'původní cena', p_1: 'nová cena', 'p_{max}': 'cenový strop (nejvyšší povolená cena)', 'p_{min}': 'minimální cena (nejnižší povolená cena)', q_0: 'původní množství', q_1: 'nové množství', q_D: 'poptávané množství při regulované ceně', q_S: 'nabízené množství při regulované ceně', q_t: 'množství prodané po zavedení daně', t: 'daň na jednotku (např. Kč za kus)', w: 'mzda', 'w_{min}': 'minimální mzda', a: 'a, b: čísla v poptávce Q_D = a − bp', b: 'viz a', c: 'c, d: čísla v nabídce Q_S = c + dp', d: 'viz c (jinde d také znamená derivaci)', L: 'bod L: vrchol Lafferovy křivky (sazba s nejvyšším výnosem)' },
+  4: { Q_D: 'poptávané množství', Q_S: 'nabízené množství', p_D: 'cena, kterou platí kupující (včetně daně)', p_S: 'cena, kterou dostane prodávající (po odečtení daně)', p_0: 'původní cena', p_1: 'nová cena', 'p_{max}': 'cenový strop (nejvyšší povolená cena)', 'p_{min}': 'minimální cena (nejnižší povolená cena)', q_0: 'původní množství', q_1: 'nové množství', q_D: 'poptávané množství při regulované ceně', q_S: 'nabízené množství při regulované ceně', q_t: 'množství prodané po zavedení daně', t: 'daň na jednotku (např. Kč za kus)', w: 'mzda', 'w_{min}': 'minimální mzda', a: 'a, b: čísla v poptávce Q<sub>D</sub> = a − bp', b: 'viz a', c: 'c, d: čísla v nabídce Q<sub>S</sub> = c + dp', d: 'viz c (jinde d také znamená derivaci)', L: 'bod L: vrchol Lafferovy křivky (sazba s nejvyšším výnosem)' },
   5: { U: 'užitek', Y: 'důchod spotřebitele', x_1: 'množství statku 1', x_2: 'množství statku 2', p_1: 'cena statku 1', p_2: 'cena statku 2', p_n: 'cena n-tého (posledního) statku', MU_1: 'mezní užitek statku 1', MU_2: 'mezní užitek statku 2', MU_n: 'mezní užitek n-tého statku', MRS_12: 'mezní míra substituce statku 1 za statek 2', 'MRS_{12}': 'mezní míra substituce statku 1 za statek 2', a: 'a, b: exponenty v užitku U = x₁ᵃ x₂ᵇ (jak moc si spotřebitel cení každého statku)', b: 'viz a', 'E₁, E₂, E₃': 'optimum před změnou ceny, pomocný bod a optimum po změně' },
   6: { Q: 'výstup (množství výroby)', q: 'výstup', x: 'množství vstupu', x_1: 'množství vstupu 1', x_2: 'množství vstupu 2', f: 'produkční funkce (krátké období)', F: 'produkční funkce (dlouhé období, všechny vstupy se mění)', K: 'kapitál (stroje, budovy)', L: 'práce (počet pracovníků)', A: 'technologická konstanta v Cobb-Douglasově funkci (úroveň technologie)', '\\alpha': 'α, β: exponenty Cobb-Douglasovy funkce; jejich součet určuje výnosy z rozsahu', '\\beta': 'viz α', '\\sigma': 'elasticita substituce: jak snadno lze jeden vstup nahradit druhým', a: 'a, b: čísla (koeficienty) ve funkci; u výnosů z rozsahu a = kolikrát zvětšíme všechny vstupy', b: 'viz a', MP_L: 'mezní produkt práce', MP_K: 'mezní produkt kapitálu', MP_1: 'mezní produkt vstupu 1', MP_2: 'mezní produkt vstupu 2', AP_L: 'průměrný produkt práce', 'MRTS_{12}': 'mezní míra technické substituce vstupu 1 za vstup 2', r: 'cena kapitálu (úrok)' },
   7: { p: 'cena výstupu (výrobku)', q: 'výstup', x: 'množství vstupu', x_1: 'množství vstupu 1', x_2: 'množství vstupu 2', w: 'cena vstupu, u práce mzda', w_1: 'cena vstupu 1', w_2: 'cena vstupu 2', r: 'cena kapitálu (úrok, nájem strojů)', k: 'fixní (neměnné) množství kapitálu v krátkém období', l: 'množství práce', C: 'celkové náklady (výše izokosty)', '\\pi': 'zisk', a: 'a, b: čísla (koeficienty) v produkční funkci', b: 'viz a', MP_L: 'mezní produkt práce', MP_1: 'mezní produkt vstupu 1', MP_2: 'mezní produkt vstupu 2', 'E, E₁, E₂': 'body optima (dotyk izozisku nebo izokosty)', 'f₁, f₂, f₃': 'různé technologie (produkční funkce), mezi kterými firma volí' },
@@ -3792,7 +3817,7 @@ function texTokens(tex) {
   s.replace(/\\[a-zA-Z]+|[A-Z]{2,}(?:_\{[^}]*\}|_[A-Za-z0-9])?|[A-Za-z](?:_\{[^}]*\}|_[A-Za-z0-9])?/g, m => { if (!TEX_SKIP.test(m) && !out.includes(m)) out.push(m); return m; });
   return out;
 }
-const symShow = (k, n) => (k === 'k' && (n === 7 || n === 8)) ? 'k̄' : k.replace(/^\\pi$/, 'π').replace(/^\\varepsilon$/, 'ε').replace(/^\\sigma$/, 'σ').replace(/^\\alpha$/, 'α').replace(/^\\beta$/, 'β').replace(/^\\Delta$/, 'Δ')
+const symShow = (k, n) => (k === 'k' && (n === 7 || n === 8)) ? 'k̄' : k.replace(/^\\pi$/, 'π').replace(/^\\varepsilon$/, 'ε').replace(/^\\sigma$/, 'σ').replace(/^\\alpha$/, 'α').replace(/^\\beta$/, 'β').replace(/^\\Delta$/, 'Δ').replace(/^\\bar (\w)$/, '$1\u0304')
   .replace(/_\{([^}]*)\}|_([A-Za-z0-9])/, (_, a, b) => `<sub>${a || b}</sub>`);
 /* význam značky v dané přednášce (zkratky bere ze slovníku ABBR) */
 function symMean(n, k) {
@@ -3978,10 +4003,21 @@ ${lectureCheck(n)}
 <div class="qnav">${prev ? `<button class="pill ghost" data-go="teorie-l${n - 1}">← ${prev.n}. ${prev.short}</button>` : '<span></span>'}${next ? `<button class="pill" data-go="teorie-l${n + 1}">${next.n}. ${next.short} →</button>` : '<button class="pill" data-go="testy">Cvičné testy →</button>'}</div></div></div>`);
 }
 function viewCheat() {
-  const groups = THEORY.map(t => [t, FORMULAS.filter(f => f[0] === t.n)]).filter(([, f]) => f.length);
-  return band('', `<span class="eyebrow">Tahák</span><h1 class="h1">Všechny vzorce na jedné stránce</h1><p class="lead">Seřazené podle přednášek. Klikni na název přednášky pro výklad.</p>`, 'center')
-    + band('alt', `<div class="cheat">${groups.map(([t, fs]) => `<div class="cheat-g"><h3><span class="num">${t.n}.</span><a href="#teorie-l${t.n}" data-go="teorie-l${t.n}" style="color:inherit">${t.title}</a></h3>${fs.map(f => `<div class="cheat-r"><span>${f[1]}</span><div>${f[2]}</div></div>`).join('')}</div>`).join('')}</div>`);
+  const groups = THEORY.map(t => [t, FORMULAS.filter(f => f[0] === t.n)]).filter(([, f]) => f.length), ex = !!store.get('cheatEx', false);
+  /* vysvětlivky: značky ze vzorce (i z názvu, např. Cobb-Douglas) s významem podle přednášky */
+  const cx = f => { const ks = []; (f[1] + ' ' + f[2]).replace(/\\\(([\s\S]*?)\\\)/g, (m, x) => { texTokens(x).forEach(k => { if (!ks.includes(k) && symMean(f[0], k)) ks.push(k); }); x.replace(/\\bar\s*([A-Za-z])/g, (_, c) => { const k = '\\bar ' + c; if (!ks.includes(k) && symMean(f[0], k)) ks.push(k); }); return m; });
+    /* „b = viz a“: dvojici a, b ukáže jednou, pod společnou značkou */
+    const rows = []; ks.forEach(k => { let m = symMean(f[0], k), dt = symShow(k, f[0]); const v = m.match(/^viz (\S+)/);
+      if (v) { if (ks.includes(v[1])) return; m = symMean(f[0], v[1]) || m; }
+      const pr = m.match(/^(\S, \S): (.*)$/); if (pr) { if (rows.some(r => r[0] === pr[1])) return; dt = pr[1]; m = pr[2]; }
+      rows.push([dt, m]); });
+    return rows.length ? `<dl class="cx">${rows.map(([dt, m]) => `<div><dt>${dt}</dt><dd>${m}</dd></div>`).join('')}</dl>` : ''; };
+  return band('', `<span class="eyebrow">Tahák</span><h1 class="h1">Všechny vzorce na jedné stránce</h1><p class="lead">Seřazené podle přednášek. Klikni na název přednášky pro výklad.</p>
+<div class="ctas no-print cheat-act"><button class="chip" data-cheatex aria-pressed="${ex}">Vysvětlivky ke značkám</button><button class="pill ghost sm" data-cheatprint>Vytisknout tahák</button></div>`, 'center')
+    + band('alt', `<div class="cheat${ex ? ' ex' : ''}">${groups.map(([t, fs]) => `<div class="cheat-g"><h3><span class="num">${t.n}.</span><a href="#teorie-l${t.n}" data-go="teorie-l${t.n}" style="color:inherit">${t.title}</a></h3>${fs.map(f => `<div class="cheat-r"><span>${f[1]}</span><div class="cf">${f[2]}</div>${cx(f)}</div>`).join('')}</div>`).join('')}</div>`);
 }
+/* kontrola: značky ve vzorcích taháku bez vysvětlení (má být prázdné) */
+window.cheatCheck = () => FORMULAS.map(f => { const miss = []; (f[1] + ' ' + f[2]).replace(/\\\(([\s\S]*?)\\\)/g, (m, x) => { texTokens(x).forEach(k => { if (!symMean(f[0], k) && !miss.includes(k)) miss.push(k); }); return m; }); return [f[0], f[1], miss]; }).filter(r => r[2].length);
 
 /* ---------- Kvíz ---------- */
 function startQuiz(key) {
@@ -4205,6 +4241,8 @@ document.addEventListener('click', e => {
   if (dd) { const nv = dd.closest('.nv'), open = !nv.classList.contains('open'); closeMenus(nv); nv.classList.toggle('open', open); dd.setAttribute('aria-expanded', open); return; }
   if (!t.closest('.nv')) closeMenus();
   const jp = t.closest('[data-jump]'); if (jp) { const el = document.getElementById(jp.dataset.jump); if (el) { el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' }); } return; }
+  const cxb = t.closest('[data-cheatex]'); if (cxb) { const on = cxb.getAttribute('aria-pressed') !== 'true'; cxb.setAttribute('aria-pressed', on); store.set('cheatEx', on); document.querySelector('.cheat')?.classList.toggle('ex', on); return; }
+  if (t.closest('[data-cheatprint]')) { window.print(); return; }
   const g = t.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); return; }
   const ex = t.closest('[data-exam]'); if (ex) { store.set('examDate', ex.dataset.exam); rerender(); toast('Termín uložen v tomto prohlížeči.'); return; }
   const op = t.closest('[data-opt]');
