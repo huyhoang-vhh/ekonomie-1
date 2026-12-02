@@ -4240,7 +4240,7 @@ document.addEventListener('click', e => {
   const dd = t.closest('[data-dd]');
   if (dd) { const nv = dd.closest('.nv'), open = !nv.classList.contains('open'); closeMenus(nv); nv.classList.toggle('open', open); dd.setAttribute('aria-expanded', open); return; }
   if (!t.closest('.nv')) closeMenus();
-  const jp = t.closest('[data-jump]'); if (jp) { const el = document.getElementById(jp.dataset.jump); if (el) { el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' }); } return; }
+  const jp = t.closest('[data-jump]'); if (jp) { e.preventDefault(); const el = document.getElementById(jp.dataset.jump); if (el) { el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' }); } return; }
   const cxb = t.closest('[data-cheatex]'); if (cxb) { const on = cxb.getAttribute('aria-pressed') !== 'true'; cxb.setAttribute('aria-pressed', on); store.set('cheatEx', on); document.querySelector('.cheat')?.classList.toggle('ex', on); return; }
   if (t.closest('[data-cheatprint]')) { window.print(); return; }
   const g = t.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); return; }
