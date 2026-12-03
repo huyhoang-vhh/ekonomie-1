@@ -1535,6 +1535,21 @@ mjx-container.fx:hover, mjx-container.fx:focus-visible { background: color-mix(i
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .opt.ok .ol, :root:not([data-theme="light"]) .opt.bad .ol { color: #000; } }
 :root[data-theme="dark"] .opt.ok .ol, :root[data-theme="dark"] .opt.bad .ol { color: #000; }
 
+/* výběr kvízu */
+.qsel { max-width: 860px; margin: 0 auto; background: var(--tile); border-radius: var(--r-card); box-shadow: var(--card-edge), var(--card-sh); padding: 24px 28px; display: flex; flex-direction: column; gap: 22px; }
+.qsel-row { display: flex; flex-direction: column; gap: 10px; }
+.qsel-row .h3 { font-size: 17px; margin: 0; }
+.qsel-row .muted.small { margin: 0; }
+.qsel-h { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+.qsel .seg { margin-top: 0; flex-wrap: wrap; }
+.qsel .seg button { font-size: 14px; padding: 7px 14px; }
+.qsel-go { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--line); }
+.qsel-sum { margin: 0; font-size: 15px; color: var(--ink-2); font-variant-numeric: tabular-nums; flex: 1 1 260px; }
+.qsel-sum b { color: var(--ink); }
+@media (max-width: 600px) { .qsel { padding: 20px 18px; } .qsel-go .pill { width: 100%; justify-content: center; } }
+.qreset { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+.qreset p { margin: 4px 0 0; }
+
 </style>
 
 <header class="gnav"><div class="gnav-in">
@@ -3827,6 +3842,10 @@ const QX = {"0":["Náklad příležitosti je hodnota <b>nejlepší</b> alternati
 /* kontrola: klíče QX musí odpovídat textům možností (jinak by se vysvětlení nezobrazilo) */
 window.qxCheck = () => Object.entries(QX).flatMap(([i, [, x]]) => Object.keys(x).filter(o => !QB[i] || !QB[i][2].includes(o)).map(o => [+i, o]));
 
+/* početní otázky v bance (kde se něco počítá, jako na seminářích); ostatní jsou teoretické. Indexy do QB. */
+const QB_CALC = new Set([6, 13, 22, 52, 56, 61, 64, 67, 78, 79, 87, 96, 97, 98, 100, 107, 110, 113, 115, 125, 141, 144, 145, 147, 154, 155, 156, 157, 158, 159, 160, 166, 172, 173, 180, 181, 182, 191, 192, 193, 194, 197, 201, 211, 214, 218, 227, 228, 229, 230, 231, 232, 233, 244, 247, 248, 249, 250, 259, 261, 262, 273, 277, 278, 279, 280, 286, 328, 329, 330, 351, 352, 353, 355, 364, 373, 378, 379, 380, 392, 393, 399, 401, 402, 406, 409, 413, 414, 433, 434, 435, 436, 444, 445, 449, 455, 459, 464, 467, 468, 475, 476, 477, 478, 491, 495, 506, 507, 508, 518, 525, 526, 527, 528, 531]);
+const qIsCalc = i => QB_CALC.has(i);
+
 /* ---------- početní příklady: šablony s náhodnými čísly ----------
    make(r) vrací { task, ans, unit, dp, sol: [kroky], wrong: [typické chyby], check() }.
    check() ověřuje výsledek nezávisle (dosazením / numericky); selfTest() projde všechny šablony. */
@@ -4610,14 +4629,65 @@ function startQuiz(key) {
     ids.slice(0, 20).forEach((id, k) => { const m = problemAsMC(makeProblem(id, r.int(1, 1e6)), r); gen.push([m.l, m.q, m.o, m.a, m.why, '', m.xw]); });
     state.qz = { key, set: gen.map((_, k) => 'g' + k), gen, i: 0, picks: {}, done: false }; return;
   }
+  else if (key === 'mix') {
+    const P = qselPlan(qselGet()), r = rng(Date.now() % 1e9), ids = [], gen = [];
+    while (P.fams.length && ids.length < P.ng) ids.push(...r.shuffle(P.fams));
+    ids.slice(0, P.ng).forEach(id => { const m = problemAsMC(makeProblem(id, r.int(1, 1e6)), r); gen.push([m.l, m.q, m.o, m.a, m.why, '', m.xw]); });
+    state.qz = { key, set: r.shuffle([...r.shuffle(P.bank).slice(0, P.nb), ...gen.map((_, k) => 'g' + k)]), gen, i: 0, picks: {}, done: false }; return;
+  }
   else if (key !== 'vse') idx = idx.filter(i => QB[i][0] === +key);
   state.qz = { key, set: rng(Date.now() % 1e9).shuffle(idx), i: 0, picks: {}, done: false };
 }
+/* ---------- výběr kvízu: přednášky × typ × počet ---------- */
+const QSEL0 = { l: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], t: 'all', n: 20, zk: false, err: false };
+function qselGet() {
+  const s = Object.assign({}, QSEL0, store.get('qsel', {}));
+  s.l = (Array.isArray(s.l) ? s.l : QSEL0.l).map(Number).filter(n => n >= 1 && n <= 10);
+  if (!['all', 't', 'c'].includes(s.t)) s.t = 'all'; if (![10, 20, 35, 0].includes(s.n)) s.n = 20; s.zk = !!s.zk; s.err = !!s.err;
+  return s;
+}
+/* zásobník: otázky z banky + typy generovaných početních příkladů z vybraných přednášek */
+function qselPlan(s) {
+  const L = new Set(s.l), qs = qStat();
+  const bank = QB.map((_, i) => i).filter(i => L.has(QB[i][0]) && (s.t === 'all' || (s.t === 'c') === qIsCalc(i)) && (!s.zk || QB[i][5] === 'z') && (!s.err || qs[i] === 0));
+  const fams = s.t === 't' || s.err ? [] : FAM_IDS.filter(id => L.has(FAM[id].l));
+  let nb, ng;
+  if (!s.n) { nb = bank.length; ng = fams.length; }
+  else { ng = fams.length ? Math.max(1, Math.round(s.n * (s.t === 'c' ? 0.5 : 0.15))) : 0; nb = Math.min(bank.length, s.n - ng); ng = fams.length ? s.n - nb : 0; }
+  return { bank, fams, nb, ng, total: nb + ng };
+}
+const qselLects = l => l.length === 10 ? 'všechny přednášky' : l.length === 1 ? `přednáška ${l[0]}` : `přednášky ${l.slice().sort((a, b) => a - b).join(', ')}`;
+const qselTitle = s => `${s.t === 't' ? 'Teoretické otázky' : s.t === 'c' ? 'Početní otázky' : 'Teorie i počty'}: ${qselLects(s.l)}${s.zk ? ', úroveň zkoušky' : ''}${s.err ? ', moje chyby' : ''}`;
+function qselSum(s) {
+  const P = qselPlan(s);
+  if (!s.l.length) return 'Vyber aspoň jednu přednášku.';
+  if (!P.total) return s.err ? 'Ve vybraných přednáškách nemáš žádné chyby. Zruš filtr „Moje chyby“ nebo přidej přednášku.' : 'Výběru nic neodpovídá. Přidej přednášku nebo zruš filtr.';
+  return `<b>${P.total} ${P.total === 1 ? 'otázka' : P.total < 5 ? 'otázky' : 'otázek'}</b>${P.ng ? `: ${P.nb} z banky a ${P.ng} početních s novými čísly` : ''}. V zásobníku je ${P.bank.length} otázek z banky${P.fams.length ? ` a ${P.fams.length} typů příkladů ze seminářů` : ''}.`;
+}
+/* po změně volby jen překreslí ovládací prvky a souhrn (bez rerenderu, stránka neposkočí) */
+function qselSync() {
+  const s = qselGet(), root = document.getElementById('qsel'); if (!root) return;
+  root.querySelectorAll('[data-qsl]').forEach(b => b.setAttribute('aria-pressed', s.l.includes(+b.dataset.qsl)));
+  root.querySelectorAll('[data-qst]').forEach(b => b.setAttribute('aria-pressed', s.t === b.dataset.qst));
+  root.querySelectorAll('[data-qsn]').forEach(b => b.setAttribute('aria-pressed', s.n === +b.dataset.qsn));
+  root.querySelectorAll('[data-qsf]').forEach(b => b.setAttribute('aria-pressed', !!s[b.dataset.qsf]));
+  document.getElementById('qsum').innerHTML = qselSum(s);
+  root.querySelector('[data-qstart]').disabled = !qselPlan(s).total;
+}
 function viewQuizIndex() {
-  const qs = qStat(), per = n => { const ids = QB.map((q, i) => [q, i]).filter(([q]) => q[0] === n); return [ids.filter(([, i]) => qs[i] === 1).length, ids.length]; };
-  return band('', `<span class="eyebrow">Kvíz</span><h1 class="h1">Otázka po otázce</h1><p class="lead">Vyber odpověď a hned uvidíš, jestli je správně a proč. Web si pamatuje, co umíš a kde chybuješ.</p>
-<div class="ctas"><button class="pill" data-go="kviz-vse">Všechny otázky (${QB.length})</button><button class="pill ghost" data-go="kviz-zk">Jen na úrovni zkoušky (${QB.filter(q => q[5] === 'z').length})</button><button class="pill ghost" data-go="kviz-pocty">Početní (20 nových)</button>${qWrong().length ? `<button class="pill ghost" data-go="kviz-chyby">Jen moje chyby (${qWrong().length})</button>` : ''}</div>`, 'center')
-    + band('alt', `<h2 class="h2">Podle přednášek</h2><div class="lgrid">${THEORY.map(t => { const [k, n] = per(t.n); return `<button class="lcard" data-go="kviz-${t.n}"><span class="no">Přednáška ${t.n}</span><b>${t.title}</b><span class="muted">umíš ${k} z ${n} · ${QB.filter(q => q[0] === t.n && q[5] === 'z').length} na úrovni zkoušky</span><div class="meter"><i style="width:${n ? 100 * k / n : 0}%"></i></div></button>`; }).join('')}</div>`);
+  const s = qselGet(), qs = qStat(), nw = qWrong().length;
+  const per = n => { const ids = QB.map((q, i) => i).filter(i => QB[i][0] === n); return [ids.filter(i => qs[i] === 1).length, ids.length, ids.filter(qIsCalc).length]; };
+  return band('', `<span class="eyebrow">Kvíz</span><h1 class="h1">Sestav si kvíz</h1><p class="lead">Vyber přednášky a typ otázek. Po každé odpovědi uvidíš, proč je správně a proč ostatní ne.</p>`, 'center')
+    + band('alt', `<div class="qsel" id="qsel">
+<div class="qsel-row"><div class="qsel-h"><h2 class="h3">Přednášky</h2><span><button type="button" class="linkbtn" data-qsall="1">Vybrat všechny</button><span class="muted"> · </span><button type="button" class="linkbtn" data-qsall="0">Zrušit výběr</button></span></div>
+<div class="chips">${THEORY.map(t => `<button type="button" class="chip" data-qsl="${t.n}" aria-pressed="${s.l.includes(t.n)}">${t.n}. ${t.short}</button>`).join('')}</div></div>
+<div class="qsel-row"><h2 class="h3">Typ otázek</h2><div class="seg" role="group" aria-label="Typ otázek">${[['all', 'Teorie i počty'], ['t', 'Teoretické'], ['c', 'Početní']].map(([v, l]) => `<button type="button" data-qst="${v}" aria-pressed="${s.t === v}">${l}</button>`).join('')}</div>
+<p class="muted small">Početní jsou výpočty jako na seminářích: ${QB_CALC.size} otázek z banky a k nim příklady, které mají pokaždé nová čísla.</p></div>
+<div class="qsel-row"><h2 class="h3">Počet otázek</h2><div class="seg" role="group" aria-label="Počet otázek">${[[10, '10'], [20, '20'], [35, '35 jako v testu'], [0, 'Všechny']].map(([v, l]) => `<button type="button" data-qsn="${v}" aria-pressed="${s.n === v}">${l}</button>`).join('')}</div></div>
+<div class="qsel-row"><h2 class="h3">Zúžit na</h2><div class="chips"><button type="button" class="chip" data-qsf="zk" aria-pressed="${s.zk}">Jen úroveň zkoušky</button><button type="button" class="chip" data-qsf="err" aria-pressed="${s.err}">Jen moje chyby (${nw})</button></div></div>
+<div class="qsel-go"><p class="qsel-sum" id="qsum" aria-live="polite">${qselSum(s)}</p><button type="button" class="pill" data-qstart${qselPlan(s).total ? '' : ' disabled'}>Spustit kvíz</button></div></div>`)
+    + band('', `<h2 class="h2">Pokrok podle přednášek</h2><p class="muted">Klepnutím spustíš všechny otázky dané přednášky.</p><div class="lgrid">${THEORY.map(t => { const [k, n, c] = per(t.n); return `<button class="lcard" data-go="kviz-${t.n}"><span class="no">Přednáška ${t.n}</span><b>${t.title}</b><span class="muted">umíš ${k} z ${n} · ${n - c} teoretických, ${c} početních</span><div class="meter"><i style="width:${n ? 100 * k / n : 0}%"></i></div></button>`; }).join('')}</div>
+<div class="qreset"><div><b>Začít od začátku</b><p class="muted small">Smaže, které otázky umíš a kde chybuješ (zatím zodpovězeno: ${Object.keys(qs).length}). Výsledky testů a označené přednášky zůstanou.</p></div><button type="button" class="pill ghost sm" data-qreset${Object.keys(qs).length ? '' : ' disabled'}>Vynulovat pokrok v kvízu</button></div>`);
 }
 /* vysvětlení po odpovědi: proč je správná správná a proč je každá špatná špatná (tvoje volba první) */
 function whyHTML(q, pick) {
@@ -4640,7 +4710,8 @@ const qzScore = z => z.set.reduce((s, qi, j) => s + (z.picks[j] === QQ(z, qi)[3]
 const qzNextOpen = (z, from) => { for (let d = 1; d <= z.set.length; d++) { const j = (from + d) % z.set.length; if (z.picks[j] == null) return j; } return -1; };
 function viewQuiz(key) {
   if (!state.qz || state.qz.key !== key) startQuiz(key);
-  const z = state.qz, n = z.set.length, title = key === 'vse' ? 'Všechny otázky' : key === 'chyby' ? 'Moje chyby' : key === 'zk' ? 'Otázky na úrovni zkoušky' : key === 'pocty' ? 'Početní otázky (nová čísla)' : `Přednáška ${key}: ${THEORY[key - 1].title}`;
+  const z = state.qz, n = z.set.length, title = key === 'mix' ? qselTitle(qselGet()) : key === 'vse' ? 'Všechny otázky' : key === 'chyby' ? 'Moje chyby' : key === 'zk' ? 'Otázky na úrovni zkoušky' : key === 'pocty' ? 'Početní otázky (nová čísla)' : `Přednáška ${key}: ${THEORY[key - 1].title}`;
+  if (!n && key === 'mix') return band('', `<h1 class="h1">Výběru nic neodpovídá</h1><p class="lead">Uprav výběr přednášek nebo filtrů.</p><div class="ctas"><button class="pill" data-go="kviz">Zpět na výběr</button></div>`, 'center');
   if (!n) return band('', `<h1 class="h1">Žádné chyby</h1><p class="lead">Všechny otázky, na které jsi odpovídal(a), máš naposledy správně.</p><div class="ctas"><button class="pill" data-go="kviz">Zpět na kvíz</button></div>`, 'center');
   const answered = Object.keys(z.picks).length, sc = qzScore(z), open = n - answered;
   if (z.done) {
@@ -4650,7 +4721,7 @@ function viewQuiz(key) {
   }
   const qi = z.set[z.i], pick = z.picks[z.i] ?? null, nxt = qzNextOpen(z, z.i), last = z.i + 1 >= n;
   const qin = z.lastI !== z.i ? 'qin' : ''; z.lastI = z.i;
-  return band('', `<h1 class="vh">Kvíz: ${title}</h1><div class="qnav"><button class="chip" data-go="kviz">← Všechny kvízy</button><span class="muted small">${title} · otázka ${z.i + 1} z ${n} · zodpovězeno ${answered} · správně ${sc}</span></div>
+  return band('', `<h1 class="vh">Kvíz: ${title}</h1><div class="qnav"><button class="chip" data-go="kviz">← Výběr kvízu</button><span class="muted small">${title} · otázka ${z.i + 1} z ${n} · zodpovězeno ${answered} · správně ${sc}</span></div>
 ${(m => z.set.length > 40 ? `<details class="qmap"><summary>Mapa otázek</summary>${m}</details>` : m)(`<div class="qprog" role="group" aria-label="Přehled otázek">${z.set.map((q2, j) => `<button type="button" class="${z.picks[j] != null ? (z.picks[j] === QQ(z, q2)[3] ? 'ok' : 'bad') : ''}${j === z.i ? ' cur' : ''}" data-qj="${j}" aria-label="Otázka ${j + 1}"></button>`).join('')}</div>`)}
 ${qHTML(QQ(z, qi), qi, { pick, reveal: true, cls: qin, numTag: typeof qi === 'string' })}
 <div class="tnav"><button class="pill ghost" data-qmove="-1"${z.i ? '' : ' disabled'}>← Předchozí</button>
@@ -4789,7 +4860,7 @@ function render() {
   else if (v === 'tahak') html = viewCheat();
   else if (v === 'zkratky') html = viewAbbr();
   else if (v === 'kviz') html = viewQuizIndex();
-  else if ((m = v.match(/^kviz-(vse|chyby|zk|pocty|\d+)$/)) && (isNaN(m[1]) || THEORY[m[1] - 1])) html = viewQuiz(m[1]);
+  else if ((m = v.match(/^kviz-(vse|chyby|zk|pocty|mix|\d+)$/)) && (isNaN(m[1]) || THEORY[m[1] - 1])) html = viewQuiz(m[1]);
   else if (v === 'priklady') html = viewProblemsIndex();
   else if ((m = v.match(/^priklady-([A-Z]\d)$/)) && FAM[m[1]]) html = viewProblems(m[1]);
   else if (v === 'testy') html = viewTests();
@@ -4833,6 +4904,14 @@ document.addEventListener('click', e => {
   const jp = t.closest('[data-jump]'); if (jp) { e.preventDefault(); const el = document.getElementById(jp.dataset.jump); if (el) { el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' }); } return; }
   const cxb = t.closest('[data-cheatex]'); if (cxb) { const on = cxb.getAttribute('aria-pressed') !== 'true'; cxb.setAttribute('aria-pressed', on); store.set('cheatEx', on); document.querySelector('.cheat')?.classList.toggle('ex', on); return; }
   if (t.closest('[data-cheatprint]')) { window.print(); return; }
+  { const q = t.closest('[data-qsl],[data-qsall],[data-qst],[data-qsn],[data-qsf]');
+    if (q) { const s = qselGet(), d = q.dataset;
+      if (d.qsl) { const n = +d.qsl; s.l = s.l.includes(n) ? s.l.filter(x => x !== n) : [...s.l, n].sort((a, b) => a - b); }
+      else if (d.qsall) s.l = d.qsall === '1' ? QSEL0.l.slice() : [];
+      else if (d.qst) s.t = d.qst; else if (d.qsn) s.n = +d.qsn; else if (d.qsf) s[d.qsf] = !s[d.qsf];
+      store.set('qsel', s); qselSync(); return; } }
+  if (t.closest('[data-qreset]')) { if (!twice('qreset', 'Klikni znovu a pokrok v kvízu se smaže.')) return; store.set('qs', {}); state.qz = null; state.lchk = null; toast('Pokrok v kvízu je vynulovaný. Všechny otázky jsou zase nové.'); rerender(); return; }
+  if (t.closest('[data-qstart]')) { state.qz = null; go('kviz-mix'); return; }
   const g = t.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); return; }
   const ex = t.closest('[data-exam]'); if (ex) { store.set('examDate', ex.dataset.exam); rerender(); toast('Termín uložen v tomto prohlížeči.'); return; }
   const op = t.closest('[data-opt]');
