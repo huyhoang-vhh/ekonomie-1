@@ -1535,19 +1535,63 @@ mjx-container.fx:hover, mjx-container.fx:focus-visible { background: color-mix(i
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .opt.ok .ol, :root:not([data-theme="light"]) .opt.bad .ol { color: #000; } }
 :root[data-theme="dark"] .opt.ok .ol, :root[data-theme="dark"] .opt.bad .ol { color: #000; }
 
-/* výběr kvízu */
-.qsel { max-width: 860px; margin: 0 auto; background: var(--tile); border-radius: var(--r-card); box-shadow: var(--card-edge), var(--card-sh); padding: 24px 28px; display: flex; flex-direction: column; gap: 22px; }
-.qsel-row { display: flex; flex-direction: column; gap: 10px; }
-.qsel-row .h3 { font-size: 17px; margin: 0; }
-.qsel-row .muted.small { margin: 0; }
-.qsel-h { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
-.qsel .seg { margin-top: 0; flex-wrap: wrap; }
-.qsel .seg button { font-size: 14px; padding: 7px 14px; }
-.qsel-go { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--line); }
+/* výběr kvízu: dlaždice přednášek a typů (zaškrtávací kolečko), přepínače, lepivá lišta se spuštěním */
+.qsel { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+.qs-sec { display: flex; flex-direction: column; gap: 14px; }
+.qs-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; }
+.qs-h { font-size: 21px; font-weight: 600; letter-spacing: -.015em; margin: 0; }
+.qs-links { display: flex; gap: 18px; }
+.qs-lect { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.qs-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.qs-tile { all: unset; box-sizing: border-box; position: relative; cursor: pointer; background: var(--tile); border-radius: 16px; padding: 14px 16px 14px; box-shadow: var(--card-edge); display: flex; flex-direction: column; gap: 3px; min-height: 104px; transition: box-shadow .15s ease, transform .15s ease, background-color .15s ease; }
+.qs-tile:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
+.qs-tile:active { transform: scale(.98); }
+.qs-tile:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.qs-tile b { font-size: 16px; line-height: 1.25; letter-spacing: -.01em; padding-right: 22px; }
+.qs-no { font-size: 12px; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.qs-meta { font-size: 13px; color: var(--ink-2); line-height: 1.35; margin-top: auto; padding-top: 6px; }
+.qs-bar { display: block; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 6px; }
+.qs-bar i { display: block; height: 100%; background: var(--ok); }
+.qs-chk { position: absolute; top: 12px; right: 12px; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line); display: grid; place-items: center; color: transparent; transition: background-color .15s ease, box-shadow .15s ease, color .15s ease; }
+.qs-tile[aria-pressed="true"], .qs-tile[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--blue); }
+.qs-tile[aria-pressed="true"] .qs-chk, .qs-tile[aria-checked="true"] .qs-chk { background: var(--btn, var(--blue)); box-shadow: none; color: #fff; }
+.qs-type { min-height: 92px; }
+.qs-type b { font-size: 18px; }
+.qs-row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 40px; }
+.qs-row2 > div { display: flex; flex-direction: column; gap: 14px; }
+.qs-seg { margin-top: 0; padding: 4px; align-self: flex-start; }
+.qs-seg button { font-size: 15px; padding: 8px 18px; min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+.qs-seg button[aria-checked="true"] { background: var(--btn, var(--blue)); color: #fff; box-shadow: none; font-weight: 600; }
+.qs-note { margin: 0; font-size: 13px; color: var(--ink-2); }
+.qs-sw { display: flex; flex-direction: column; background: var(--tile); border-radius: 16px; box-shadow: var(--card-edge); }
+.qs-switch { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; min-height: 56px; }
+.qs-switch + .qs-switch { border-top: 1px solid var(--line); }
+.qs-switch:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 16px; }
+.qs-sl { display: flex; flex-direction: column; gap: 1px; }
+.qs-sl b { font-size: 15px; font-weight: 500; }
+.qs-sl span { font-size: 13px; color: var(--ink-2); }
+.qs-knob { flex: none; width: 44px; height: 26px; border-radius: 99px; background: var(--line); position: relative; transition: background-color .2s ease; }
+.qs-knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .2s ease; }
+.qs-switch[aria-checked="true"] .qs-knob { background: var(--ok); }
+.qs-switch[aria-checked="true"] .qs-knob::after { transform: translateX(18px); }
+.qs-go { position: sticky; bottom: 12px; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 14px 14px 14px 22px; border-radius: 20px; background: var(--nav); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: var(--card-edge), 0 12px 32px -16px rgba(0, 0, 0, .35); }
 .qsel-sum { margin: 0; font-size: 15px; color: var(--ink-2); font-variant-numeric: tabular-nums; flex: 1 1 260px; }
 .qsel-sum b { color: var(--ink); }
-@media (max-width: 600px) { .qsel { padding: 20px 18px; } .qsel-go .pill { width: 100%; justify-content: center; } }
-.qreset { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+.qs-go .pill { flex: none; }
+@media (max-width: 860px) { .qs-lect { grid-template-columns: repeat(3, minmax(0, 1fr)); } .qs-row2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .qsel { gap: 32px; }
+  .qs-lect { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .qs-types { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .qs-tile { min-height: 96px; padding: 12px 14px; }
+  .qs-type { min-height: 0; }
+  .qs-go { position: static; flex-direction: column; align-items: stretch; padding: 16px; box-shadow: var(--card-edge); }
+  .qsel-sum { flex: none; }
+  .qs-meta { font-size: 12px; }
+  .qs-go .pill { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .qs-tile, .qs-chk, .qs-knob, .qs-knob::after { transition: none; } }
+.qreset { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
 .qreset p { margin: 4px 0 0; }
 
 </style>
@@ -4668,26 +4712,26 @@ function qselSum(s) {
 function qselSync() {
   const s = qselGet(), root = document.getElementById('qsel'); if (!root) return;
   root.querySelectorAll('[data-qsl]').forEach(b => b.setAttribute('aria-pressed', s.l.includes(+b.dataset.qsl)));
-  root.querySelectorAll('[data-qst]').forEach(b => b.setAttribute('aria-pressed', s.t === b.dataset.qst));
-  root.querySelectorAll('[data-qsn]').forEach(b => b.setAttribute('aria-pressed', s.n === +b.dataset.qsn));
-  root.querySelectorAll('[data-qsf]').forEach(b => b.setAttribute('aria-pressed', !!s[b.dataset.qsf]));
+  root.querySelectorAll('[data-qst]').forEach(b => b.setAttribute('aria-checked', s.t === b.dataset.qst));
+  root.querySelectorAll('[data-qsn]').forEach(b => b.setAttribute('aria-checked', s.n === +b.dataset.qsn));
+  root.querySelectorAll('[data-qsf]').forEach(b => b.setAttribute('aria-checked', !!s[b.dataset.qsf]));
   document.getElementById('qsum').innerHTML = qselSum(s);
   root.querySelector('[data-qstart]').disabled = !qselPlan(s).total;
 }
 function viewQuizIndex() {
-  const s = qselGet(), qs = qStat(), nw = qWrong().length;
-  const per = n => { const ids = QB.map((q, i) => i).filter(i => QB[i][0] === n); return [ids.filter(i => qs[i] === 1).length, ids.length, ids.filter(qIsCalc).length]; };
+  const s = qselGet(), qs = qStat(), nw = qWrong().length, P = qselPlan(s);
+  const cnt = n => { const ids = QB.map((q, i) => i).filter(i => QB[i][0] === n); return [ids.filter(i => qs[i] === 1).length, ids.length, ids.filter(qIsCalc).length]; };
+  const chk = '<span class="qs-chk" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  const nT = QB.length - QB_CALC.size, types = [['all', 'Teorie i počty', `${QB.length} otázek + příklady`], ['t', 'Teoretické', `${nT} otázek: pojmy, grafy, souvislosti`], ['c', 'Početní', `${QB_CALC.size} otázek + příklady s novými čísly`]];
   return band('', `<span class="eyebrow">Kvíz</span><h1 class="h1">Sestav si kvíz</h1><p class="lead">Vyber přednášky a typ otázek. Po každé odpovědi uvidíš, proč je správně a proč ostatní ne.</p>`, 'center')
     + band('alt', `<div class="qsel" id="qsel">
-<div class="qsel-row"><div class="qsel-h"><h2 class="h3">Přednášky</h2><span><button type="button" class="linkbtn" data-qsall="1">Vybrat všechny</button><span class="muted"> · </span><button type="button" class="linkbtn" data-qsall="0">Zrušit výběr</button></span></div>
-<div class="chips">${THEORY.map(t => `<button type="button" class="chip" data-qsl="${t.n}" aria-pressed="${s.l.includes(t.n)}">${t.n}. ${t.short}</button>`).join('')}</div></div>
-<div class="qsel-row"><h2 class="h3">Typ otázek</h2><div class="seg" role="group" aria-label="Typ otázek">${[['all', 'Teorie i počty'], ['t', 'Teoretické'], ['c', 'Početní']].map(([v, l]) => `<button type="button" data-qst="${v}" aria-pressed="${s.t === v}">${l}</button>`).join('')}</div>
-<p class="muted small">Početní jsou výpočty jako na seminářích: ${QB_CALC.size} otázek z banky a k nim příklady, které mají pokaždé nová čísla.</p></div>
-<div class="qsel-row"><h2 class="h3">Počet otázek</h2><div class="seg" role="group" aria-label="Počet otázek">${[[10, '10'], [20, '20'], [35, '35 jako v testu'], [0, 'Všechny']].map(([v, l]) => `<button type="button" data-qsn="${v}" aria-pressed="${s.n === v}">${l}</button>`).join('')}</div></div>
-<div class="qsel-row"><h2 class="h3">Zúžit na</h2><div class="chips"><button type="button" class="chip" data-qsf="zk" aria-pressed="${s.zk}">Jen úroveň zkoušky</button><button type="button" class="chip" data-qsf="err" aria-pressed="${s.err}">Jen moje chyby (${nw})</button></div></div>
-<div class="qsel-go"><p class="qsel-sum" id="qsum" aria-live="polite">${qselSum(s)}</p><button type="button" class="pill" data-qstart${qselPlan(s).total ? '' : ' disabled'}>Spustit kvíz</button></div></div>`)
-    + band('', `<h2 class="h2">Pokrok podle přednášek</h2><p class="muted">Klepnutím spustíš všechny otázky dané přednášky.</p><div class="lgrid">${THEORY.map(t => { const [k, n, c] = per(t.n); return `<button class="lcard" data-go="kviz-${t.n}"><span class="no">Přednáška ${t.n}</span><b>${t.title}</b><span class="muted">umíš ${k} z ${n} · ${n - c} teoretických, ${c} početních</span><div class="meter"><i style="width:${n ? 100 * k / n : 0}%"></i></div></button>`; }).join('')}</div>
-<div class="qreset"><div><b>Začít od začátku</b><p class="muted small">Smaže, které otázky umíš a kde chybuješ (zatím zodpovězeno: ${Object.keys(qs).length}). Výsledky testů a označené přednášky zůstanou.</p></div><button type="button" class="pill ghost sm" data-qreset${Object.keys(qs).length ? '' : ' disabled'}>Vynulovat pokrok v kvízu</button></div>`);
+<section class="qs-sec"><div class="qs-head"><h2 class="qs-h">Přednášky</h2><div class="qs-links"><button type="button" class="linkbtn" data-qsall="1">Vybrat všechny</button><button type="button" class="linkbtn" data-qsall="0">Zrušit výběr</button></div></div>
+<div class="qs-lect">${THEORY.map(t => { const [k, n, c] = cnt(t.n); return `<button type="button" class="qs-tile" data-qsl="${t.n}" aria-pressed="${s.l.includes(t.n)}">${chk}<span class="qs-no">Přednáška ${t.n}</span><b>${t.short}</b><span class="qs-meta">${n} otázek · ${c} početních</span><span class="qs-bar" aria-label="Umíš ${k} z ${n}"><i style="width:${n ? 100 * k / n : 0}%"></i></span></button>`; }).join('')}</div></section>
+<section class="qs-sec"><h2 class="qs-h">Typ otázek</h2><div class="qs-types" role="radiogroup" aria-label="Typ otázek">${types.map(([v, l, d]) => `<button type="button" class="qs-tile qs-type" role="radio" data-qst="${v}" aria-checked="${s.t === v}">${chk}<b>${l}</b><span class="qs-meta">${d}</span></button>`).join('')}</div></section>
+<section class="qs-sec qs-row2"><div><h2 class="qs-h">Počet otázek</h2><div class="seg qs-seg" role="radiogroup" aria-label="Počet otázek">${[[10, '10'], [20, '20'], [35, '35'], [0, 'Všechny']].map(([v, l]) => `<button type="button" role="radio" data-qsn="${v}" aria-checked="${s.n === v}">${l}</button>`).join('')}</div><p class="qs-note">35 otázek má i skutečný test.</p></div>
+<div><h2 class="qs-h">Zúžit na</h2><div class="qs-sw">${[['zk', 'Jen úroveň zkoušky', 'těžší otázky jako u testu'], ['err', 'Jen moje chyby', nw ? `${nw} otázek máš naposledy špatně` : 'zatím žádné']].map(([k, l, d]) => `<button type="button" class="qs-switch" role="switch" data-qsf="${k}" aria-checked="${s[k]}"><span class="qs-sl"><b>${l}</b><span>${d}</span></span><span class="qs-knob" aria-hidden="true"></span></button>`).join('')}</div></div></section>
+<div class="qs-go"><p class="qsel-sum" id="qsum" aria-live="polite">${qselSum(s)}</p><button type="button" class="pill" data-qstart${P.total ? '' : ' disabled'}>Spustit kvíz</button></div></div>`)
+    + band('', `<div class="qreset"><div><h2 class="qs-h">Začít od začátku</h2><p class="muted small">Smaže, které otázky umíš a kde chybuješ (zatím zodpovězeno: ${Object.keys(qs).length}). Výsledky testů a označené přednášky zůstanou.</p></div><button type="button" class="pill ghost sm" data-qreset${Object.keys(qs).length ? '' : ' disabled'}>Vynulovat pokrok v kvízu</button></div>`, 'narrow');
 }
 /* vysvětlení po odpovědi: proč je správná správná a proč je každá špatná špatná (tvoje volba první) */
 function whyHTML(q, pick) {
