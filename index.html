@@ -1660,6 +1660,68 @@ details.semr > summary:focus-visible { outline: 2px solid var(--blue); outline-o
 .lsec .q + .q { margin-top: 0; }
 @media (max-width: 640px) { .semu { padding: 18px; } .semf { grid-template-columns: minmax(0, 1fr); } .semnav button { min-width: 34px; height: 34px; } }
 
+/* podrobné řešení příkladů */
+.sol { display: flex; flex-direction: column; gap: 10px; }
+.sol-how { padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--blue) 8%, transparent); box-shadow: inset 3px 0 0 var(--blue); }
+.sol-how b, .sol-lbl, .sol-trap b { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 2px; }
+.sol-how p { margin: 0; line-height: 1.55; }
+.sol .semsol { margin-top: 0; }
+.sol .semres { margin-top: 0; }
+.sol-trap { margin: 0; padding: 12px 14px; border-radius: 12px; line-height: 1.5; background: color-mix(in srgb, var(--new) 9%, transparent); box-shadow: inset 3px 0 0 var(--new); }
+
+/* =================== jednotný systém (2026-12-08): škála nadpisů, tlačítka, plynulé mezery ===================
+   Nadpisy jdou vždy h1 → h2 → h3 → h4 a stejná úroveň má všude stejnou velikost.
+   Mezery a velikosti se plynule mění s šířkou okna (clamp), takže stránka sedí od 320 px po 2560 px. */
+:root {
+  --fs-h1: clamp(32px, 2.8vw + 20px, 56px);
+  --fs-h2: clamp(24px, 1.5vw + 17px, 36px);
+  --fs-h3: clamp(19px, .4vw + 17px, 23px);
+  --fs-h4: clamp(17px, .2vw + 16px, 19px);
+  --gutter: clamp(16px, 3.2vw + 4px, 40px);
+  --sp-band: clamp(40px, 5vw + 22px, 96px);
+  --sp-band-tight: clamp(24px, 2.4vw + 14px, 48px);
+  --sp-gap: clamp(16px, 1.2vw + 11px, 28px);
+  --sp-stack: clamp(14px, .9vw + 10px, 22px);
+  --sp-sec: clamp(22px, 2vw + 14px, 44px);
+  --sp-card: clamp(16px, 1vw + 12px, 26px);
+  --sp-tile: clamp(24px, 2.2vw + 16px, 42px);
+}
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+.h1 { font-size: var(--fs-h1); }
+.h2, .topic h2.sh { font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -.025em; }
+.h3, .qs-h, .kostka h2, .abox-h h2, .semsec-h { font-size: var(--fs-h3); line-height: 1.22; letter-spacing: -.015em; font-weight: 600; }
+.kostka h2 { color: var(--ink); }
+h4, .semu-h .semu-t, .abox-s { font-size: var(--fs-h4); line-height: 1.3; letter-spacing: -.012em; font-weight: 600; color: var(--ink); }
+.tile .tile-t { font-size: clamp(22px, 1vw + 17px, 30px); line-height: 1.12; letter-spacing: -.02em; font-weight: 700; }
+
+/* pásy a mezery */
+.band { padding-block: var(--sp-band); padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.band.tight { padding-block: var(--sp-band-tight); }
+.inner { gap: var(--sp-gap); }
+.tile { padding: var(--sp-tile) calc(var(--sp-tile) - 4px); }
+.q, .semu { padding: var(--sp-card) calc(var(--sp-card) + 2px); }
+.lwrap { gap: clamp(28px, 3vw + 8px, 56px); }
+.lwrap .topic { gap: var(--sp-stack); }
+.lsec { gap: var(--sp-stack); }
+.lsec + .lsec { padding-top: var(--sp-sec); margin-top: calc(var(--sp-sec) - var(--sp-stack)); }
+.semsec { display: flex; flex-direction: column; gap: var(--sp-stack); }
+.semsec + .semsec { margin-top: calc(var(--sp-sec) * .6); }
+.ltoc .lsub { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin: 8px 0 2px; padding-left: 10px; }
+
+/* tlačítka: hlavní = .pill, vedlejší = .pill.ghost, malé = 34 px; stejné tvary i u přepínačů a rozbalení řešení */
+.semnav button { height: var(--btn-h-sm); min-width: var(--btn-h-sm); }
+details.semr > summary { min-height: var(--btn-h-sm); padding: 0 16px; font-weight: 600; background: var(--btn-2); }
+details.semr > summary:hover { background: var(--btn-2h); }
+@media (max-width: 480px) { .ctas .pill { flex: 1 1 auto; } }
+.chip, .fplay, .fstep { min-height: var(--btn-h-sm); }
+/* horní lišta na tabletu (735–1023 px): položky se musí vejít i se Semináři a přepínačem IES */
+@media (min-width: 735px) and (max-width: 1023px) {
+  .links { gap: 0; margin-left: 2px; }
+  .nv-b { padding: 0 8px; font-size: 13.5px; gap: 4px; }
+  .has-dd > .nv-b { padding-right: 6px; }
+}
+mjx-container.fx { padding-block: 3px; margin-block: -3px; }
+
 </style>
 
 <header class="gnav"><div class="gnav-in">
@@ -4155,7 +4217,7 @@ function problemAsMC(p, r) {
   (p.wrong || []).forEach((w, i) => { const s = fmt(w); if (isFinite(w) && !opts.includes(s) && opts.length < 5) { opts.push(s); if (p.wy && p.wy[i]) xw[s] = p.wy[i]; } });
   let k = 1; while (opts.length < 5 && k < 50) { const f = [1.5, 0.5, 2, 0.75, 1.25, 3][k % 6] * (k > 6 ? 1 + k / 20 : 1), s = fmt(p.ans === 0 ? k : p.ans * f); if (!opts.includes(s)) { opts.push(s); xw[s] = 'K tomuhle číslu nevede žádný správný ani typicky chybný postup. Správný postup je výše.'; } k++; }
   const sh = r.shuffle(opts);
-  return { l: p.l, q: p.task, o: sh, a: sh.indexOf(right), why: `<ol>${p.sol.map(s => `<li>${s}</li>`).join('')}</ol>`, num: true, xw };
+  return { l: p.l, q: p.task, o: sh, a: sh.indexOf(right), why: `${typeof HOW !== 'undefined' && HOW[p.id] ? `<p>${HOW[p.id]}</p>` : ''}<ol>${p.sol.map(s => `<li>${s}</li>`).join('')}</ol>`, num: true, xw };
 }
 window.selfTest = function (seeds = 60) {
   const bad = [];
@@ -4421,6 +4483,270 @@ fam('V6', 9, 'Výstup a zisk z TR, AC a MC', r => {
 /* nové typy do společného seznamu */
 FAM_IDS.push(...Object.keys(FAM).filter(id => !FAM_IDS.includes(id)));
 
+/* ---------- další typy příkladů k seminářům (2. várka) ----------
+   Stejný formát jako gen.js a gen2.js. dist() hlídá, aby se nabídnuté odpovědi nepřekrývaly. */
+const dist = (...xs) => new Set(xs.map(x => Math.round(x * 1000))).size === xs.length;
+
+/* --- seminář 1: náklady volby --- */
+fam('A1', 1, 'Utopené náklady: co tě stojí koncert', r => {
+  let T, W, V; do { T = r.pick([600, 800, 900, 1200, 1500]); W = r.int(4, 12) * 100; V = r.int(10, 30) * 100; } while (!dist(W, T, T + W, V, V - W) || V - W <= 0);
+  return { task: `Za vstupenku na koncert jsi zaplatil ${num(T)} Kč, vrátit ani prodat ji nejde. Na stejný večer ti kamarád nabídl brigádu za ${num(W)} Kč. Koncert by sis cenil na ${num(V)} Kč. Jaké jsou ekonomické náklady toho, že na koncert půjdeš?`,
+    ans: W, unit: 'Kč', dp: 0,
+    sol: ['Vstupenka je utopený náklad: je zaplacená, ať půjdeš, nebo ne, takže rozhodnutí neovlivní.', `Když půjdeš, přijdeš o výdělek z brigády. To je nejlepší obětovaná možnost: \\(${tn(W, 0)}\\) Kč.`, `Jít se vyplatí, protože přínos ${num(V)} Kč je vyšší než náklady ${num(W)} Kč.`],
+    wrong: [T, T + W, V, V - W], wy: ['Vstupenka je už zaplacená a nevratná (utopený náklad). Na rozhodnutí nemá vliv.', 'Utopenou vstupenku nepočítej, zaplatil jsi ji v obou případech.', 'To je přínos koncertu (kolik ti stojí za to), ne náklad.', 'To je čistý přínos rozhodnutí, ne jeho náklady.'],
+    check: () => W > 0 };
+});
+fam('A2', 1, 'Ekonomické náklady studia', r => {
+  let n, T, B, W, L; do { n = r.pick([3, 4, 5]); T = r.pick([0, 20000, 40000, 60000]); B = r.int(3, 9) * 1000; W = r.int(20, 40) * 10000; L = r.int(8, 15) * 10000; } while (!dist(n * (T + B + W), n * (T + B), n * (T + B + W + L), n * (T + B + L), T + B + W));
+  const c = n * (T + B + W);
+  return { task: `Studium trvá ${n === 5 ? '5 let' : n + ' roky'}. ${T ? `Školné je ${num(T)} Kč ročně, knihy` : 'Školné se neplatí, knihy'} ${num(B)} Kč ročně. Místo studia bys mohl pracovat za ${num(W)} Kč ročně. Bydlení a jídlo stojí ${num(L)} Kč ročně, platil bys je i při práci. Jaké jsou ekonomické náklady celého studia?`,
+    ans: c, unit: 'Kč', dp: 0,
+    sol: ['Do nákladů patří, co platíš kvůli studiu (školné, knihy), a ušlý plat jako náklad příležitosti.', `Bydlení a jídlo platíš tak jako tak, do nákladů studia nepatří.`, `\\(${n}\\cdot(${tn(T, 0)} + ${tn(B, 0)} + ${tn(W, 0)}) = ${tn(c, 0)}\\) Kč`],
+    wrong: [n * (T + B), n * (T + B + W + L), n * (T + B + L), T + B + W], wy: ['To jsou jen výdaje (účetní pohled). Chybí ušlý plat, který je hlavní položkou.', 'Bydlení a jídlo bys platil i při práci, nejsou to náklady studia.', 'Bydlení patří ven a ušlý plat dovnitř, tady je to naopak.', 'To jsou náklady jednoho roku, studium trvá ' + (n === 5 ? '5 let.' : n + ' roky.')],
+    check: () => near(c, n * T + n * B + n * W) };
+});
+
+/* --- seminář 2: PPF --- */
+fam('C3', 2, 'Přímková PPF: kolik zbude na druhý statek', r => {
+  let X, Y, x; do { X = r.pick([20, 40, 50, 80, 100]); Y = r.pick([30, 60, 90, 120, 200]); x = X * r.pick([.2, .25, .4, .5, .6, .75]); } while (!dist(Y * (1 - x / X), Y * x / X, Y - x, Y, Y / X));
+  const y = Y * (1 - x / X);
+  return { task: `Ekonomika umí vyrobit nejvýš ${X} t obilí, nebo nejvýš ${Y} strojů. PPF je přímka. Kolik strojů nejvýš vyrobí, když vyrobí ${tn(x)} t obilí?`,
+    ans: y, unit: 'strojů', dp: 2,
+    sol: [`Na přímkové PPF jsou náklady příležitosti stálé: 1 t obilí stojí \\(${Y}/${X} = ${tn(Y / X)}\\) strojů.`, `${tn(x)} t obilí tedy stojí \\(${tn(x)}\\cdot ${tn(Y / X)} = ${tn(Y - y)}\\) strojů.`, `Zbude \\(${Y} - ${tn(Y - y)} = ${tn(y)}\\) strojů.`],
+    wrong: [Y * x / X, Y - x, Y, Y / X], wy: ['To jsou stroje, kterých se ekonomika vzdá, ne které vyrobí.', 'Tuny obilí a stroje nejde odečítat přímo, je potřeba přepočet přes náklady příležitosti.', 'Maximum strojů jde jen tehdy, když se nevyrábí žádné obilí.', 'To jsou náklady příležitosti jedné tuny obilí, ne výsledné množství.'],
+    check: () => near(x / X + y / Y, 1) };
+});
+fam('C4', 2, 'Náklady příležitosti z pracovních hodin', r => {
+  let a, b, H; do { a = r.int(2, 9); b = r.int(1, 8); H = r.pick([40, 60, 72, 120]); } while (a === b || !dist(a / b, b / a, a * b, H / a, H / b));
+  return { task: `Pekař upeče dort za ${a} h a bochník chleba za ${b} h. Týdně pracuje ${H} hodin. Kolik bochníků chleba ho stojí jeden dort?`,
+    ans: a / b, unit: 'bochníků', dp: 2,
+    sol: [`Hodiny, které stráví dortem, nemůže dát chlebu.`, `Za ${a} h by upekl \\(${a}/${b} = ${tn(a / b)}\\) bochníků.`, `Náklady příležitosti 1 dortu jsou ${tn(a / b)} bochníků (počet hodin týdně na tom nezávisí).`],
+    wrong: [b / a, a * b, H / a, H / b], wy: ['Obráceně: to jsou náklady jednoho bochníku v dortech.', 'Hodiny se dělí, ne násobí: kolik bochníků se vejde do času na jeden dort.', 'To je maximální počet dortů za týden, ne náklady příležitosti.', 'To je maximální počet bochníků za týden.'],
+    check: () => near(a / b * b, a) };
+});
+
+/* --- seminář 3 --- */
+fam('D2', 3, 'Rovnice poptávky ze dvou bodů', r => {
+  let b, a, p1, p2; do { b = r.int(1, 6); p1 = r.int(2, 10); p2 = p1 + r.int(2, 8); a = b * p2 + r.int(5, 60); } while (!dist(a, a - b * p1, b, a / b, b * p1));
+  const q1 = a - b * p1, q2 = a - b * p2;
+  return { task: `Při ceně ${p1} Kč se poptává ${q1} kusů, při ceně ${p2} Kč ${q2} kusů. Poptávka je lineární, \\(Q = a - b\\,p\\). Kolik je \\(a\\)?`,
+    ans: a, dp: 2,
+    sol: [`Sklon: \\(b = \\dfrac{${q1} - ${q2}}{${p2} - ${p1}} = ${b}\\)`, `Dosazení prvního bodu: \\(${q1} = a - ${b}\\cdot ${p1} \\Rightarrow a = ${a}\\)`, `Poptávka: \\(Q = ${a} - ${co(b)}p\\). Kontrola: \\(${a} - ${b}\\cdot ${p2} = ${q2}\\).`],
+    wrong: [q1, b, a / b, b * p1], wy: ['To je množství při první ceně, ne úsek při nulové ceně.', 'To je sklon b, ptáme se na úsek a.', 'To je cena, při které poptávka klesne na nulu (úsek na ose ceny).', 'K množství je potřeba přičíst b·p, nejen ho spočítat.'],
+    check: () => near(a - b * p1, q1) && near(a - b * p2, q2) };
+});
+fam('E6', 3, 'Důchodová elasticita', r => {
+  let i, q; do { i = r.pick([4, 5, 8, 10, 20]); q = r.pick([-12, -6, -4, -2, 2, 3, 4, 6, 9, 12, 16, 25, 30]); } while (Math.abs(q) === i || !dist(q / i, i / q, q - i, -q / i, q * i / 100));
+  const e = q / i;
+  return { task: `Důchody domácností vzrostly o ${i} %. Poptávané množství statku se změnilo o ${q > 0 ? '+' : '−'}${Math.abs(q)} %. Jaká je důchodová elasticita poptávky (se znaménkem)?`,
+    ans: e, dp: 2,
+    sol: [`\\(\\varepsilon_I = \\dfrac{\\%\\Delta Q}{\\%\\Delta I} = \\dfrac{${q}}{${i}} = ${tn(e)}\\)`, e < 0 ? 'Záporná: statek je méněcenný, s vyšším důchodem se ho kupuje méně.' : e > 1 ? 'Větší než 1: normální statek, a to luxusní (podíl výdajů na něj roste).' : 'Mezi 0 a 1: normální statek, nezbytnost.'],
+    wrong: [i / q, q - i, -q / i, q * i / 100], wy: ['Obráceně: změna množství patří do čitatele.', 'Elasticita je podíl, ne rozdíl procentních změn.', 'U důchodové elasticity se znaménko nemění, právě podle něj se pozná méněcenný statek.', 'Procentní změny se dělí, ne násobí.'],
+    check: () => near(e * i, q) };
+});
+
+/* --- seminář 4 --- */
+fam('G4', 4, 'Dotace výrobcům na kus', r => {
+  let b, d, pb, s, Q, a, c, P0, Q0, ask; do { b = r.int(1, 4); d = r.int(1, 4); pb = r.int(5, 20); s = r.int(1, 5) * 2; Q = r.int(20, 80); a = Q + b * pb; c = Q - d * (pb + s); P0 = (a - c) / (b + d); Q0 = a - b * P0; ask = r() < .5 ? 'pb' : 'cost'; }
+  while (ask === 'pb' ? !dist(pb, pb + s, P0, P0 - s, (a - c + d * s) / (b + d)) : !dist(s * Q, s * Q0, Q, s * Q / 2, (pb + s - P0) * Q));
+  const qs = qTerm(c, d);
+  return ask === 'pb' ? {
+    task: `Poptávka \\(Q_D = ${a} - ${co(b)}p\\), nabídka \\(Q_S = ${qs}\\). Stát dá výrobcům dotaci ${s} Kč na každý prodaný kus. Jakou cenu teď platí kupující?`, ans: pb, unit: 'Kč', dp: 2,
+    sol: [`Prodávající dostanou cenu kupujících plus dotaci: \\(p_s = p_b + ${s}\\).`, `\\(${a} - ${b}p_b = ${c} + ${d}(p_b + ${s}) \\Rightarrow ${b + d}p_b = ${a - c - d * s}\\)`, `\\(p_b = ${tn(pb)}\\) Kč (bez dotace byla cena \\(${tn(P0)}\\)), prodávající dostanou \\(${tn(pb + s)}\\) Kč.`],
+    wrong: [pb + s, P0, P0 - s, (a - c + d * s) / (b + d)], wy: ['To je cena, kterou dostanou prodávající (včetně dotace).', 'To je cena bez dotace.', 'Kupující neušetří celou dotaci, dělí se o ni s prodávajícími podle sklonů křivek.', 'Chyba ve znaménku: dotace posouvá nabídku doprava, cena kupujících klesá.'],
+    check: () => near(a - b * pb, c + d * (pb + s)) } : {
+    task: `Poptávka \\(Q_D = ${a} - ${co(b)}p\\), nabídka \\(Q_S = ${qs}\\). Stát dá výrobcům dotaci ${s} Kč na každý prodaný kus. Kolik ho dotace bude stát?`, ans: s * Q, unit: 'Kč', dp: 2,
+    sol: [`Nová rovnováha: \\(${a} - ${b}p_b = ${c} + ${d}(p_b + ${s}) \\Rightarrow p_b = ${tn(pb)}\\), \\(Q = ${Q}\\).`, `Stát platí dotaci z každého prodaného kusu při novém množství.`, `\\(${s}\\cdot ${Q} = ${s * Q}\\) Kč`],
+    wrong: [s * Q0, Q, s * Q / 2, (pb + s - P0) * Q], wy: ['Dotace zvýší prodané množství, platí se z nového množství ' + Q + ', ne z původního.', 'To je jen množství, chybí dotace na kus.', 'Polovina se počítá u trojúhelníku ztráty, výdaj státu je celý obdélník s·Q.', 'Stát platí celou dotaci, ne jen část, o kterou si polepšili prodávající.'],
+    check: () => near(a - b * pb, c + d * (pb + s)) };
+});
+fam('R6', 4, 'Jak se změní tržby při zdražení', r => {
+  let p, e; do { p = r.pick([5, 10, 15, 20]); e = r.pick([0.2, 0.4, 0.5, 0.8, 1.5, 2, 2.5]); } while (!dist(((1 + p / 100) * (1 - e * p / 100) - 1) * 100, p - e * p, -e * p, p, p * (1 + e)) || e * p >= 100);
+  const tr = ((1 + p / 100) * (1 - e * p / 100) - 1) * 100;
+  return { task: `Cena vzroste o ${p} %. Cenová elasticita poptávky je \\(|\\varepsilon| = ${tn(e)}\\) (ber ji jako stálou). O kolik procent se změní tržby? Zadej se znaménkem.`,
+    ans: tr, unit: '%', dp: 2,
+    sol: [`Množství: \\(\\%\\Delta Q = -${tn(e)}\\cdot ${p} = ${tn(-e * p)}\\,\\%\\)`, `\\(TR = p\\cdot Q\\): \\(${tn(1 + p / 100)}\\cdot ${tn(1 - e * p / 100)} = ${tn(1 + tr / 100, 4)}\\)`, `Tržby se změní o \\(${tn(tr)}\\,\\%\\): ${e < 1 ? 'poptávka je neelastická, zdražení tržby zvýší' : 'poptávka je elastická, zdražení tržby sníží'}.`],
+    wrong: [p - e * p, -e * p, p, p * (1 + e)], wy: ['To je jen přibližný součet procent. Přesně se násobí (1 + %Δp)·(1 + %ΔQ).', 'To je změna množství, ne tržeb.', 'Tržby nerostou stejně jako cena, prodá se méně kusů.', 'Množství při zdražení klesá, jeho změna se má odečíst.'],
+    check: () => near(1 + tr / 100, (1 + p / 100) * (1 - e * p / 100)) };
+});
+
+/* --- seminář 5 --- */
+fam('U5', 5, 'Rozpočtová přímka: kolik zbude na druhý statek', r => {
+  let I, px, py, x; do { px = r.int(10, 30) * 10; py = r.int(8, 16) * 10; x = r.int(1, 6); I = px * x + py * r.int(5, 25); } while (!dist((I - px * x) / py, I / py, (I - x) / py, (I - px * x) / px, I / (px + py)));
+  const y = (I - px * x) / py;
+  return { task: `Student má na měsíc ${num(I)} Kč. Lístek do kina stojí ${px} Kč, oběd ${py} Kč. Kolik obědů si nejvýš koupí, když půjde ${x}× do kina?`,
+    ans: y, unit: 'obědů', dp: 2,
+    sol: [`Rozpočtová přímka: \\(${px}x + ${py}y = ${tn(I, 0)}\\)`, `Na kino padne \\(${px}\\cdot ${x} = ${px * x}\\) Kč, zbude \\(${tn(I - px * x, 0)}\\) Kč.`, `\\(y = ${tn(I - px * x, 0)}/${py} = ${tn(y)}\\)`],
+    wrong: [I / py, (I - x) / py, (I - px * x) / px, I / (px + py)], wy: ['To je maximum obědů bez kina.', 'Odečíst se má útrata za kino (cena × počet), ne jen počet návštěv.', 'Zbylé peníze se dělí cenou oběda, ne lístku.', 'Ceny se nesčítají, rozpočet se dělí mezi oba statky podle zvoleného x.'],
+    check: () => near(px * x + py * y, I) };
+});
+
+/* --- seminář 6 --- */
+fam('P5', 6, 'Výnosy z rozsahu u Cobb-Douglasovy funkce', r => {
+  let a, b, k; do { a = r.pick([.2, .3, .4, .5, .6, .7, .8]); b = r.pick([.2, .3, .4, .5, .6, .7]); k = r.pick([2, 3]); } while (!dist(Math.pow(k, a + b), k * (a + b), k, a + b, Math.pow(k, a) + Math.pow(k, b)));
+  const f = Math.pow(k, a + b), s = a + b;
+  return { task: `Produkční funkce je \\(Q = 10\\,L^{${tn(a, 1)}}K^{${tn(b, 1)}}\\). Firma ${k === 2 ? 'zdvojnásobí' : 'ztrojnásobí'} práci i kapitál. Kolikrát vzroste výstup?`,
+    ans: f, unit: '×', dp: 2,
+    sol: [`\\(10(${k}L)^{${tn(a, 1)}}(${k}K)^{${tn(b, 1)}} = ${k}^{${tn(a, 1)} + ${tn(b, 1)}}\\cdot Q = ${k}^{${tn(s, 1)}}\\cdot Q\\)`, `\\(${k}^{${tn(s, 1)}} = ${tn(f)}\\)`, s > 1 ? 'Součet exponentů je větší než 1: rostoucí výnosy z rozsahu.' : s < 1 ? 'Součet exponentů je menší než 1: klesající výnosy z rozsahu.' : 'Součet exponentů je 1: konstantní výnosy z rozsahu.'],
+    wrong: [k * s, k, s, Math.pow(k, a) + Math.pow(k, b)], wy: ['Exponenty se sčítají v mocnině, ne násobí násobkem.', 'Výstup vzroste ' + k + '× jen při konstantních výnosech (součet exponentů 1).', 'To je součet exponentů, ne násobek výstupu.', 'Mocniny se násobí, ne sčítají: k^a·k^b = k^(a+b).'],
+    check: () => near(Math.pow(k, a) * Math.pow(k, b), f) };
+});
+fam('P6', 6, 'MRTS u Cobb-Douglasovy funkce', r => {
+  let a, b, L, K; do { a = r.pick([.25, .3, .4, .5, .6, .75]); b = r.pick([.25, .4, .5, .6, .75]); L = r.int(2, 20) * 2; K = r.int(2, 20) * 2; } while (K / L < .25 || K / L > 4 || !dist(a / b * K / L, b / a * K / L, a / b * L / K, K / L, a / b));
+  const m = a / b * K / L;
+  return { task: `\\(Q = L^{${tn(a)}}K^{${tn(b)}}\\), firma používá \\(L = ${L}\\) a \\(K = ${K}\\). Jaká je mezní míra technické substituce \\(MRTS = MP_L/MP_K\\)?`,
+    ans: m, dp: 2,
+    sol: [`\\(MP_L = ${tn(a)}\\dfrac{Q}{L}\\), \\(MP_K = ${tn(b)}\\dfrac{Q}{K}\\)`, `\\(MRTS = \\dfrac{MP_L}{MP_K} = \\dfrac{${tn(a)}}{${tn(b)}}\\cdot\\dfrac{K}{L} = \\dfrac{${tn(a)}}{${tn(b)}}\\cdot\\dfrac{${K}}{${L}} = ${tn(m)}\\)`, `Jednou jednotkou práce firma nahradí ${tn(m)} jednotky kapitálu a výstup se nezmění.`],
+    wrong: [b / a * K / L, a / b * L / K, K / L, a / b], wy: ['Obráceně: MP_L patří do čitatele, takže exponent u L nahoře.', 'Ve zlomku je K/L, ne L/K (MP_L má Q/L, MP_K má Q/K).', 'Chybí poměr exponentů a/b.', 'Chybí poměr vstupů K/L.'],
+    check: () => near(m * b * L, a * K) };
+});
+
+/* --- seminář 7 --- */
+fam('F4', 7, 'Kolik pracovníků najmout (MRP = w)', r => {
+  let Ls, n, P, m, w; do { Ls = r.int(3, 20); n = r.pick([1, 2, 4, 5]); P = r.pick([2, 4, 5, 10]); m = n * Ls + r.int(2, 30); w = P * (m - n * Ls); } while (!dist(Ls, m / n, (m - w) / n, (P * m - w) / n, Ls / 2));
+  return { task: `Mezní produkt práce je \\(MP_L = ${m} - ${co(n)}L\\) kusů za den. Výrobek se prodává za ${P} Kč v dokonalé konkurenci, denní mzda je ${w} Kč. Kolik pracovníků firma najme?`,
+    ans: Ls, unit: 'pracovníků', dp: 2,
+    sol: ['Pracovníka se vyplatí najmout, dokud jeho mezní příjmový produkt pokryje mzdu: \\(MRP_L = P\\cdot MP_L = w\\).', `\\(${P}(${m} - ${n}L) = ${w} \\Rightarrow ${m} - ${n}L = ${tn(w / P)}\\)`, `\\(L = ${Ls}\\)`],
+    wrong: [m / n, (m - w) / n, (P * m - w) / n, Ls / 2], wy: ['Tam je MP_L = 0, tolik lidí se nevyplatí, protože mzda je kladná.', 'Mzda se porovnává s P·MP_L, ne s MP_L samotným.', 'Celou rovnici je potřeba vydělit P·n, nejen n.', 'MRP = w se řeší přímo, nic se nepůlí.'],
+    check: () => near(P * (m - n * Ls), w) && w > 0 };
+});
+fam('F6', 7, 'Nejlevnější kombinace vstupů pro rozpočet', r => {
+  let a, b, C, w, rr, ask; do { a = r.pick([1, 1, 2, 3]); b = r.pick([1, 2, 3]); w = r.pick([10, 20, 25, 50]); rr = r.pick([10, 20, 40, 50]); C = (a + b) * r.int(2, 20) * 100; ask = r() < .5 ? 'L' : 'K'; } while (!dist(...(ask === 'L' ? [a / (a + b) * C / w, C / w, C / (2 * w), b / (a + b) * C / w, a / (a + b) * C / rr] : [b / (a + b) * C / rr, C / rr, C / (2 * rr), a / (a + b) * C / rr, b / (a + b) * C / w])));
+  const L = a / (a + b) * C / w, K = b / (a + b) * C / rr, e = x => x === 1 ? '' : `^{${x}}`;
+  const ans = ask === 'L' ? L : K, v = ask === 'L' ? w : rr, sh = ask === 'L' ? a : b;
+  return { task: `Produkční funkce je \\(Q = L${e(a)}K${e(b)}\\). Mzda je ${w} Kč, cena kapitálu ${rr} Kč, firma má na vstupy ${num(C)} Kč. Kolik ${ask === 'L' ? 'práce (L)' : 'kapitálu (K)'} nakoupí, aby vyrobila co nejvíc?`,
+    ans, dp: 2,
+    sol: [`Optimum: \\(\\dfrac{MP_L}{w} = \\dfrac{MP_K}{r}\\). U Cobb-Douglasovy funkce to znamená \\(\\dfrac{${a}}{L\\cdot ${w}} = \\dfrac{${b}}{K\\cdot ${rr}}\\), tedy \\(${a}\\cdot ${rr}K = ${b}\\cdot ${w}L\\).`, `Na každý vstup jde podíl rozpočtu podle exponentu: ${ask === 'L' ? 'na práci' : 'na kapitál'} \\(\\tfrac{${sh}}{${a + b}}\\cdot ${tn(C, 0)} = ${tn(sh / (a + b) * C)}\\) Kč.`, `\\(${ask} = ${tn(sh / (a + b) * C)}/${v} = ${tn(ans)}\\)`],
+    wrong: ask === 'L' ? [C / w, C / (2 * w), b / (a + b) * C / w, a / (a + b) * C / rr] : [C / rr, C / (2 * rr), a / (a + b) * C / rr, b / (a + b) * C / w],
+    wy: ['Celý rozpočet na jeden vstup: druhý by chyběl a výstup by byl nulový.', 'Půl napůl platí jen při stejných exponentech. Podíl rozpočtu je exponent / součet exponentů.', 'Spletené exponenty: na vstup jde podíl podle jeho vlastního exponentu.', 'Výdaj na vstup se dělí jeho vlastní cenou.'],
+    check: () => near(w * L + rr * K, C) && near(a * rr * K, b * w * L) };
+});
+
+/* --- seminář 8 --- */
+fam('N4', 8, 'Bod zvratu: kolik kusů pokryje fixní náklady', r => {
+  let F, P, v, Q; do { v = r.int(2, 30) * 5; P = v + r.int(1, 10) * 5; Q = r.int(10, 200) * 10; F = (P - v) * Q; } while (!dist(Q, F / P, F / v, F / (P + v), (F + v) / P));
+  return { task: `Fixní náklady dílny jsou ${num(F)} Kč měsíčně, průměrné variabilní náklady stálé ${v} Kč na kus. Výrobek se prodává za ${P} Kč. Kolik kusů musí prodat, aby nebyla ve ztrátě?`,
+    ans: Q, unit: 'kusů', dp: 2,
+    sol: [`Bod zvratu: \\(TR = TC\\), tedy \\(P\\cdot Q = FC + AVC\\cdot Q\\).`, `Každý kus přispěje na fixní náklady \\(${P} - ${v} = ${P - v}\\) Kč.`, `\\(Q = ${tn(F, 0)}/${P - v} = ${tn(Q, 0)}\\) kusů`],
+    wrong: [F / P, F / v, F / (P + v), (F + v) / P], wy: ['Z ceny se nejdřív musí pokrýt variabilní náklady kusu. Na fixní jde jen P − AVC.', 'Fixní náklady se dělí příspěvkem P − AVC, ne variabilními náklady.', 'AVC se od ceny odečítá, ne přičítá.', 'AVC je na kus, nepřičítá se k fixním nákladům jednou.'],
+    check: () => near(P * Q, F + v * Q) };
+});
+fam('N5', 8, 'Dlouhodobá cena v dokonalé konkurenci (min AC)', r => {
+  let d, q, c, F, ask; do { d = r.pick([1, 2, 4, 5]); q = r.int(2, 20); c = r.int(1, 30); F = d * q * q; ask = r() < .6 ? 'p' : 'q'; } while (ask === 'p' ? !dist(c + 2 * d * q, c, c + d * q, F / q, c + F / q + 2 * d * q) : !dist(q, F / d, 2 * q, q * q, Math.sqrt(F)));
+  const P = c + 2 * d * q;
+  return { task: `Všechny firmy v odvětví mají v dlouhém období \\(TC = ${tn(F, 0)} + ${c}q + ${co(d)}q^2\\). Trh je dokonale konkurenční. ${ask === 'p' ? 'Jaká bude dlouhodobá rovnovážná cena?' : 'Kolik bude vyrábět jedna firma v dlouhodobé rovnováze?'}`,
+    ans: ask === 'p' ? P : q, unit: ask === 'p' ? 'Kč' : 'kusů', dp: 2,
+    sol: [`V dlouhém období je zisk nulový a cena se ustálí na minimu AC: \\(AC = \\dfrac{${tn(F, 0)}}{q} + ${c} + ${d === 1 ? '' : d}q\\).`, `Minimum: \\(-\\dfrac{${tn(F, 0)}}{q^2} + ${d} = 0 \\Rightarrow q = \\sqrt{${tn(F / d, 0)}} = ${q}\\)`, `\\(P = AC(${q}) = ${tn(F / q)} + ${c} + ${d * q} = ${tn(P)}\\) Kč (rovná se i MC v tomto bodě).`],
+    wrong: ask === 'p' ? [c, c + d * q, F / q, c + F / q + 2 * d * q] : [F / d, 2 * q, q * q, Math.sqrt(F)],
+    wy: ask === 'p' ? ['To je jen konstanta AVC, chybí fixní náklady a rostoucí část.', 'To je AVC v optimu, ne AC. Chybí AFC.', 'To je jen AFC v optimu.', 'Člen d·q tam má být jednou (AC), ne 2d·q navíc k AFC.'] : ['Je potřeba odmocnina: q² = F/d.', 'Bez dvojky: z derivace AC vychází F/q² = d.', 'To je q², ne q.', 'Pod odmocninou je F/d, ne samotné F.'],
+    check: () => near(F / q + c + d * q, P) };
+});
+
+/* --- seminář 9 --- */
+fam('V7', 9, 'Kolik firem bude v odvětví v dlouhém období', r => {
+  let n, q, P, b, a; do { n = r.int(10, 80); q = r.int(2, 20) * 5; P = r.int(5, 40); b = r.int(1, 20) * 5; a = n * q + b * P; } while (!dist(n, a / q, n * q, n * q / P, q));
+  return { task: `V odvětví s dokonalou konkurencí má každá firma minimum dlouhodobých AC ${P} Kč při výstupu ${q} kusů. Tržní poptávka je \\(Q = ${tn(a, 0)} - ${co(b)}P\\). Kolik firem bude v odvětví v dlouhém období?`,
+    ans: n, unit: 'firem', dp: 2,
+    sol: [`V dlouhém období \\(P = \\min AC = ${P}\\) Kč a každá firma vyrábí ${q} kusů.`, `Trh poptá \\(Q = ${tn(a, 0)} - ${b}\\cdot ${P} = ${tn(n * q, 0)}\\) kusů.`, `Počet firem: \\(${tn(n * q, 0)}/${q} = ${n}\\)`],
+    wrong: [a / q, n * q, n * q / P, q], wy: ['Úsek poptávky platí při nulové ceně. Dosaď cenu ' + P + ' Kč.', 'To je celkové množství na trhu, ne počet firem.', 'Množství se dělí výstupem jedné firmy, ne cenou.', 'To je výstup jedné firmy.'],
+    check: () => near(n * q, a - b * P) };
+});
+fam('V8', 9, 'Zisk monopolu s fixními náklady', r => {
+  let b, c, Q, a, F; do { b = r.pick([1, 2, 0.5]); c = r.int(2, 30); Q = r.int(4, 40) * 2; a = c + 2 * b * Q; F = r.int(1, 20) * 50; } while (!dist(((a + c) / 2 - c) * Q - F, ((a + c) / 2 - c) * Q, (a + c) / 2 * Q - F, -F, ((a + c) / 2 - c) * Q / 2 - F));
+  const P = (a + c) / 2, pi = (P - c) * Q - F;
+  return { task: `Monopol čelí poptávce \\(P = ${a} - ${b === 1 ? '' : tn(b)}Q\\), má stálé mezní náklady ${c} Kč a fixní náklady ${F} Kč. Jaký je jeho maximální zisk?`,
+    ans: pi, unit: 'Kč', dp: 2,
+    sol: [`\\(MR = ${a} - ${2 * b === 1 ? '' : tn(2 * b)}Q = ${c} \\Rightarrow Q = ${Q}\\)`, `Cena z poptávky: \\(P = ${a} - ${tn(b)}\\cdot ${Q} = ${tn(P)}\\)`, `\\(\\pi = (${tn(P)} - ${c})\\cdot ${Q} - ${F} = ${tn(pi)}\\) Kč`],
+    wrong: [(P - c) * Q, P * Q - F, -F, (P - c) * Q / 2 - F], wy: ['Chybí odečíst fixní náklady.', 'Od tržeb se odečítají i variabilní náklady c·Q.', 'To je zisk při P = MC (jako v dokonalé konkurenci), monopol volí MR = MC.', 'Zisk je obdélník (P − MC)·Q, ne trojúhelník.'],
+    check: () => near(a - 2 * b * Q, c) && near(pi, (a - b * Q) * Q - c * Q - F) };
+});
+
+FAM_IDS.push(...Object.keys(FAM).filter(id => !FAM_IDS.includes(id)));
+
+/* ---------- podrobné vysvětlení postupu u každého typu příkladu ----------
+   HOW[id] = úvaha „jak na to“ (co hledáš, podle čeho se to pozná, jaký vztah použít).
+   solHTML(p) skládá řešení: jak na to → kroky → výsledek → častá chyba. */
+const HW = String.raw;
+const HOW = {
+  /* přednáška 1 a 2 */
+  O1: HW`Ekonomické náklady nejsou jen peníze z peněženky. Patří do nich i hodnota toho, čeho se vzdáš, tady času stráveného na cestě: \(\text{náklady} = \text{cena} + \text{hodiny}\cdot w\), kde \(w\) je hodnota tvé hodiny. Když hledáš, kdy vyjdou obě možnosti stejně, polož náklady obou do rovnosti a vyřeš \(w\).`,
+  A1: HW`Rozhoduješ se jen podle toho, co se tím rozhodnutím změní. Co je zaplacené a nevratné (utopený náklad), je stejné v obou variantách, takže ho vynech. Náklady volby jsou hodnota nejlepší možnosti, kterou tím odmítneš.`,
+  A2: HW`Ekonomické náklady = výdaje, které vzniknou kvůli rozhodnutí, plus ušlý příjem (náklady příležitosti). Položky, které platíš v každé variantě (bydlení, jídlo), do nákladů rozhodnutí nepatří. Nakonec vynásob počtem let.`,
+  C1: HW`Náklady příležitosti jednotky X jsou množství Y, kterého se musíš vzdát, když vyrobíš o jednotku X víc. Na PPF je to pokles Y mezi dvěma sousedními body: \(\text{NP} = Y_{\text{před}} - Y_{\text{po}}\). U konkávní PPF tyto náklady rostou.`,
+  C2: HW`Nejdřív si představ, že je PPF přímka mezi krajními body. Pak by prostřední bod ležel přesně na ní: \(X = X_{\max}\cdot(1 - f/F)\). Konkávní PPF je vyklenutá ven, proto prostřední bod musí ležet nad přímkou. Výpočet z přímky dává dolní mez, maximum dává horní mez.`,
+  C3: HW`Na přímkové PPF jsou náklady příležitosti stálé: 1 jednotka prvního statku stojí vždy \(Y_{\max}/X_{\max}\) jednotek druhého. Spočítej, kolik druhého statku obětuješ, a odečti to od jeho maxima. Ekvivalentně: \(y = Y_{\max}\cdot(1 - x/X_{\max})\).`,
+  C4: HW`Náklady příležitosti se počítají přes čas: hodiny strávené jedním výrobkem chybí u druhého. Když jeden výrobek trvá \(a\) hodin a druhý \(b\) hodin, stojí první výrobek \(a/b\) kusů druhého. Celkový počet hodin na tom nic nemění.`,
+  T1: HW`Spočítej náklady příležitosti 1 X u obou výrobců (kolik Y obětuje). Kdo je má nižší, má komparativní výhodu v X a vyrábí X. Směna se vyplatí oběma, když cena 1 X v jednotkách Y leží mezi náklady příležitosti obou výrobců: nižší je dolní mez, vyšší horní mez.`,
+  /* přednáška 3 */
+  R1: HW`V rovnováze se poptávané množství rovná nabízenému: \(Q_D = Q_S\). Polož obě rovnice do rovnosti, vyřeš cenu a dosazením do kterékoli z nich dostaneš množství.`,
+  R5: HW`Když jsou křivky zadané jako \(P = \dots\), je v rovnováze cena kupujících rovna ceně prodávajících. Polož pravé strany do rovnosti, vyřeš \(Q\) a cenu dopočítej dosazením. Pozor na znaménka: \(Q\) je na obou stranách, sklony se proto sčítají.`,
+  D1: HW`Tržní poptávka je vodorovný součet: při dané ceně sečti množství všech spotřebitelů. Kdo by při té ceně měl záporné množství, nekupuje nic a počítá se nulou.`,
+  D2: HW`Lineární poptávka \(Q = a - b\,p\) je určená dvěma body. Sklon \(b\) je změna množství děleno změnou ceny (bez znaménka). Úsek \(a\) dopočítáš dosazením jednoho bodu: \(a = Q_1 + b\,p_1\). Kontrolu udělej druhým bodem.`,
+  E1: HW`Elasticita říká, o kolik procent se změní množství při změně ceny o 1 %. Proto \(\%\Delta Q = -|\varepsilon|\cdot\%\Delta p\): zdražení snižuje množství, odtud mínus.`,
+  E2: HW`Středová metoda vztahuje změny k průměru obou bodů, takže vyjde stejně oběma směry: \(\varepsilon = \dfrac{\Delta Q / \bar Q}{\Delta p / \bar p}\), kde \(\bar Q\) a \(\bar p\) jsou průměry. Nakonec vezmi absolutní hodnotu.`,
+  E3: HW`Na lineární poptávce \(Q = a - b\,p\) se elasticita mění podél křivky: \(|\varepsilon| = b\cdot\dfrac{p}{Q}\). Nejdřív dosaď cenu a spočítej \(Q\), pak dosaď do vzorce. Uprostřed přímky je \(|\varepsilon| = 1\), výš je elastická, níž neelastická.`,
+  E4: HW`Metoda z přednášky: procentní změny vztahuj k výchozímu bodu A. \(\%\Delta Q = (Q_B - Q_A)/Q_A\), \(\%\Delta p = (p_B - p_A)/p_A\), elasticita je jejich podíl (záporná, protože cena a množství jdou proti sobě).`,
+  E6: HW`Důchodová elasticita = procentní změna množství děleno procentní změnou důchodu. Znaménko tu je důležité: záporná znamená méněcenný statek, mezi 0 a 1 nezbytnost, nad 1 luxusní statek.`,
+  /* přednáška 4 */
+  R2: HW`Daň vrazí klín mezi cenu kupujících a prodávajících: \(p_D - p_S = t\). Je jedno, komu je daň uložena. Do poptávky dosaď \(p_D\), do nabídky \(p_D - t\), polož \(Q_D = Q_S\) a vyřeš.`,
+  R3: HW`Ztráta mrtvé váhy je trojúhelník mezi poptávkou a nabídkou od nového množství po původní: \(\text{DWL} = \tfrac12\cdot t\cdot(Q^* - Q_t)\). Potřebuješ tedy rovnovážné množství bez daně a s daní.`,
+  R4: HW`Strop pod rovnovážnou cenou trh váže: platí cena stropu. Spočítej při ní poptávané a nabízené množství. Nedostatek je rozdíl \(Q_D - Q_S\). Strop nad rovnováhou by neměl žádný účinek.`,
+  S1: HW`Přebytek spotřebitele je rozdíl mezi tím, kolik je kupující ochoten zaplatit, a cenou, kterou opravdu zaplatí. Koupí jen ti, jejichž ochota platit je aspoň cena. Jejich rozdíly sečti.`,
+  E5: HW`Tržby jsou \(TR = p\cdot Q\), takže \((1 + \%\Delta TR) = (1 + \%\Delta p)(1 + \%\Delta Q)\). Z toho dopočítáš změnu ceny a elasticitu jako \(|\%\Delta Q| / \%\Delta p\). Když tržby při zdražení rostou, je poptávka neelastická.`,
+  R6: HW`Nejdřív spočítej změnu množství: \(\%\Delta Q = -|\varepsilon|\cdot\%\Delta p\). Tržby jsou součin ceny a množství, proto se násobí: \(1 + \%\Delta TR = (1 + \%\Delta p)(1 + \%\Delta Q)\). Při \(|\varepsilon| < 1\) zdražení tržby zvyšuje, při \(|\varepsilon| > 1\) snižuje.`,
+  G1: HW`Výkupní cena nad rovnováhou vytvoří přebytek: výrobci nabídnou víc, než si kupující koupí. Spočítej \(Q_S\) a \(Q_D\) při výkupní ceně. Stát přebytek \(Q_S - Q_D\) vykoupí za výkupní cenu, takže zaplatí \((Q_S - Q_D)\cdot p_{\text{výkup}}\).`,
+  G2: HW`Po otevření trhu se nabídky domácích a dovozců sčítají vodorovně. Přepiš obě nabídky na tvar \(Q = \dots\), sečti je (dovozci nabízejí až od své minimální ceny), polož rovno poptávce a najdi novou cenu. Dovoz je množství, které při té ceně nabídnou dovozci.`,
+  G3: HW`Procentní daň z ceny znamená, že prodávající dostanou jen část ceny kupujících: \(P_s = (1 - t)\,P_b\). Dosaď do nabídky a polož ji rovno poptávce. Nevzniká tu pevný rozdíl cen jako u daně na kus.`,
+  G4: HW`Dotace je opak daně: prodávající dostanou cenu kupujících plus dotaci, \(p_s = p_b + s\). Dosaď do nabídky, polož rovno poptávce a vyřeš \(p_b\). Výdaj státu je dotace krát nové (vyšší) množství.`,
+  /* přednáška 5 */
+  U1: HW`U Cobb-Douglasova užitku \(U = x_1^a x_2^b\) dává podmínka \(MRS = p_1/p_2\) s rozpočtem jednoduchý výsledek: na statek 1 jde vždy podíl \(\tfrac{a}{a+b}\) důchodu. Takže \(x_1 = \tfrac{a}{a+b}\cdot\tfrac{Y}{p_1}\).`,
+  U2: HW`Mezní užitek je přírůstek celkového užitku z další jednotky, tedy derivace: \(MU = \dfrac{dTU}{dX}\). Zderivuj a dosaď množství.`,
+  U3: HW`Spotřebitel je v optimu, když mu každá koruna přinese stejný mezní užitek u všech statků. Polož \(MU_X/p_X\) rovno mezní užitečnosti koruny u ostatních statků a vyřeš \(X\).`,
+  U4: HW`Optimum splňuje dvě podmínky: stejný mezní užitek na korunu, \(MU_X/p_X = MU_Y/p_Y\), a utracení celého důchodu, \(p_X X + p_Y Y = I\). Z první vyjádři jednu proměnnou přes druhou a dosaď do rozpočtu.`,
+  U5: HW`Rozpočtová přímka říká, že útrata za oba statky se rovná důchodu: \(p_x x + p_y y = I\). Odečti útratu za první statek a zbytek vyděl cenou druhého.`,
+  U6: HW`V optimu je mezní užitek na korunu u obou statků stejný: \(\dfrac{MU_X}{p_X} = \dfrac{MU_Y}{p_Y}\). Odtud \(MU_X = p_X\cdot\dfrac{MU_Y}{p_Y}\).`,
+  /* přednáška 6 */
+  P1: HW`Mezní produkt je přírůstek výstupu z dalšího pracovníka, \(MP_L = dQ/dL\). Průměrný produkt je výstup na pracovníka, \(AP_L = Q/L\). Podle otázky zderivuj, nebo vyděl \(L\), a dosaď.`,
+  P2: HW`Klesající výnosy z variabilního vstupu začínají tam, kde mezní produkt přestane růst, tedy v jeho maximu. Zderivuj \(MP_L\) a polož rovno nule.`,
+  P3: HW`Izokvanta je množina kombinací vstupů se stejným výstupem. Dosaď do produkční funkce zadaný výstup a známý vstup a dopočítej chybějící.`,
+  P4: HW`Mezní produkt \(n\)-tého pracovníka je rozdíl výstupu s ním a bez něj: \(MP_n = Q_n - Q_{n-1}\). Průměrný produkt je \(Q_n / n\).`,
+  P5: HW`Když vynásobíš oba vstupy číslem \(k\), u \(Q = A L^a K^b\) se výstup vynásobí \(k^{a+b}\). Součet exponentů určuje výnosy z rozsahu: nad 1 rostoucí, 1 konstantní, pod 1 klesající.`,
+  P6: HW`MRTS říká, kolik kapitálu nahradí jedna jednotka práce: \(MRTS = MP_L/MP_K\). U \(Q = L^a K^b\) je \(MP_L = aQ/L\) a \(MP_K = bQ/K\), takže \(MRTS = \dfrac{a}{b}\cdot\dfrac{K}{L}\).`,
+  /* přednáška 7 */
+  F1: HW`Zisk je maximální, kde se mezní příjem rovná mezním nákladům: \(MR = MC\). Z poptávky sestav \(TR = P\cdot Q\) a zderivuj, z TC zderivuj MC. Najdi \(Q\), cenu přečti z poptávky a zisk spočítej jako \(TR - TC\).`,
+  F2: HW`Pravidlo nejmenších nákladů: koruna musí přinést stejný mezní produkt u všech vstupů, \(MP_A/p_A = MP_B/p_B\). Když jeden vstup dává víc na korunu, vyplatí se jím nahrazovat druhý. Spočítej, kolik ho musíš dokoupit, aby výstup zůstal, a porovnej útraty.`,
+  F3: HW`Účetní zisk = tržby − explicitní náklady (skutečně zaplacené). Ekonomický zisk odečte navíc implicitní náklady: ušlou mzdu majitele a ušlý výnos vlastního kapitálu. Ekonomický zisk 0 znamená, že podnikání vynáší stejně jako nejlepší alternativa.`,
+  F4: HW`Pracovníka se vyplatí najmout, dokud přinese aspoň tolik, kolik stojí. Jeho přínos je mezní příjmový produkt \(MRP_L = P\cdot MP_L\) (v dokonalé konkurenci). Polož \(P\cdot MP_L = w\) a vyřeš \(L\).`,
+  F6: HW`Nejvíc vyrobíš, když koruna přinese stejný mezní produkt u obou vstupů: \(MP_L/w = MP_K/r\). U Cobb-Douglasovy funkce to vede k jednoduchému pravidlu: na každý vstup jde podíl rozpočtu daný jeho exponentem, \(\tfrac{a}{a+b}C\) na práci a \(\tfrac{b}{a+b}C\) na kapitál. Výdaj pak vyděl cenou vstupu.`,
+  /* přednáška 8 */
+  K1: HW`Firma v krátkém období zavře, když cena nepokryje ani variabilní náklady. Bod uzavření je minimum AVC: \(AVC = VC/q\), zderivuj, polož rovno nule a dosaď zpět. Fixní náklady platí tak jako tak, proto rozhodují jen variabilní.`,
+  K3: HW`Rozděl TC na fixní část (člen bez \(q\)) a variabilní část. Pak \(AFC = FC/q\), \(AVC = VC/q\), \(AC = TC/q\) a mezní náklady jsou derivace \(MC = dTC/dq\). Dosaď požadované \(q\).`,
+  N1: HW`Fixní náklady jsou člen bez \(Q\), zbytek jsou variabilní náklady. Průměrné náklady dostaneš vydělením \(Q\): \(AFC = FC/Q\), \(AVC = VC/Q\), \(AC = AFC + AVC\).`,
+  N2: HW`Klesající výnosy z variabilního vstupu se projeví tak, že mezní náklady začnou růst. Hledáš tedy minimum MC: zderivuj MC a polož rovno nule.`,
+  N3: HW`Firma v dokonalé konkurenci vyrábí, kde \(P = MC\), a to na rostoucí části MC nad minimem AVC. Kvadratická rovnice má často dva kořeny, platí ten větší. Zisk je \(P\cdot Q - TC\).`,
+  N4: HW`Bod zvratu je výstup, kdy tržby právě pokryjí všechny náklady: \(P\cdot Q = FC + AVC\cdot Q\). Každý kus přispěje na fixní náklady částkou \(P - AVC\), proto \(Q = FC/(P - AVC)\).`,
+  N5: HW`V dlouhém období do dokonale konkurenčního odvětví vstupují firmy, dokud je zisk kladný. Cena se ustálí na minimu průměrných nákladů. Najdi minimum \(AC = TC/q\) derivací a dosaď zpět, tím dostaneš cenu i výstup firmy.`,
+  /* přednáška 9 a 10 */
+  K2: HW`Firma v dokonalé konkurenci bere cenu jako danou a vyrábí, kde \(P = MC\). Zisk je \(\pi = P\cdot q - TC(q)\).`,
+  V1: HW`Firma v dokonalé konkurenci maximalizuje zisk při \(P = MC\). Když znáš výstup, stačí spočítat mezní náklady v tom bodě: to je tržní cena.`,
+  V4: HW`Nabídka firmy v dokonalé konkurenci je její MC. Nabídka odvětví je součet: \(Q = n\cdot q(P)\). Polož ji rovno poptávce, najdi cenu a množství. Přebytek spotřebitelů je trojúhelník \(\tfrac12(P_{\max} - P)\cdot Q\).`,
+  V6: HW`V optimu firmy v dokonalé konkurenci \(P = MC\). Množství dostaneš z tržeb: \(q = TR/P\). Zisk je \((P - AC)\cdot q\).`,
+  V7: HW`V dlouhém období je cena rovna minimu AC a každá firma vyrábí výstup, při kterém je AC minimální. Z poptávky spočítej, kolik trh při této ceně koupí, a vyděl výstupem jedné firmy.`,
+  M1: HW`Monopol vyrábí, kde \(MR = MC\). U lineární poptávky \(P = a - bQ\) je \(MR = a - 2bQ\) (dvojnásobný sklon). Najdi \(Q\) a cenu přečti z poptávky, ne z MC.`,
+  M2: HW`Porovnej monopol (\(MR = MC\)) s dokonalou konkurencí (\(P = MC\)). Ztráta mrtvé váhy je trojúhelník mezi poptávkou a MC od \(Q_M\) do \(Q_{DK}\): \(\tfrac12(P_M - MC)(Q_{DK} - Q_M)\).`,
+  V2: HW`Firma v monopolistické konkurenci se krátkodobě chová jako monopol: \(MR = MC\). AR je poptávka, takže \(TR = AR\cdot q\) a MR je její derivace. Zisk \(= TR - TC\).`,
+  V3: HW`Mezní příjem jde vyjádřit přes elasticitu: \(MR = P\left(1 - \tfrac{1}{|\varepsilon|}\right)\). V optimu \(MR = MC\), takže \(P = \dfrac{MC}{1 - 1/|\varepsilon|}\). Monopol proto vyrábí jen v elastické části poptávky.`,
+  V8: HW`Monopol volí \(MR = MC\), u lineární poptávky \(MR = a - 2bQ\). Cenu přečti z poptávky. Zisk je \((P - MC)\cdot Q - FC\): fixní náklady optimum nemění, ale snižují zisk.`,
+  L1: HW`Lernerův index měří tržní sílu jako přirážku ceny nad mezní náklady: \(L = \dfrac{P - MC}{P}\). V dokonalé konkurenci je 0. U monopolu v optimu platí \(L = 1/|\varepsilon|\).`,
+  H1: HW`Koncentrační poměr \(CR_n\) je součet podílů \(n\) největších firem. Herfindahlův index je součet čtverců podílů všech firem (v procentech): \(HHI = \sum s_i^2\), maximum 10 000 má monopol.`
+};
+
+const solHTML = p => {
+  const how = HOW[p.id], k = (p.wrong || []).findIndex((w, i) => isFinite(w) && p.wy && p.wy[i] && num(w, p.dp ?? 2) !== num(p.ans, p.dp ?? 2)), u = p.unit ? ' ' + p.unit : '';
+  return `<div class="sol">${how ? `<div class="sol-how"><b>Jak na to</b><p>${how}</p></div>` : ''}<b class="sol-lbl">Výpočet krok za krokem</b><ol class="semsol">${p.sol.map(s => `<li>${s}</li>`).join('')}</ol><p class="semres"><b>Výsledek</b><span>${num(p.ans, p.dp ?? 2)}${p.unit ? ' ' + p.unit : ''}</span></p>${k >= 0 ? `<p class="sol-trap"><b>Častá chyba: vyjde ${num(p.wrong[k], p.dp ?? 2)}${u}</b><span>${p.wy[k]}</span></p>` : ''}</div>`;
+};
+window.howCheck = () => FAM_IDS.filter(id => !HOW[id]);
+
 /* ---------- Semináře: početní úlohy krok za krokem ----------
    Ke každému semináři 1–9: V kostce (vzorce), Postup, vyřešené úlohy ze zadání semináře (přeformulované
    vlastními slovy, čísla ze zadání) a nové příklady na procvičení z generátorů (gen.js + gen2.js). */
@@ -4435,7 +4761,7 @@ const SEMS = [
         s: ['Povinná služba: přijde o 250 000 Kč výdělku. Náklady nese on sám.', 'Profesionální armáda: daňoví poplatníci zaplatí 250 000 Kč mzdy. On o nic nepřijde.', 'Pro společnost je v obou případech ztráta stejná: rok práce v civilu v hodnotě 250 000 Kč.'], r: 'Náklady příležitosti jsou v obou systémech 250 000 Kč. Liší se jen to, kdo je nese.' }
     ],
     pozor: ['Ušlý příjem (mzda, nájem, úrok) je náklad, i když ho nikdo nefakturuje.', 'Počítá se jen nejlepší odmítnutá možnost.'],
-    fams: ['O1'] },
+    fams: ['O1', 'A1', 'A2'] },
 
   { n: 2, l: 2, title: 'Ekonomie jako věda: PPF', lead: 'Z tabulky PPF počítáš náklady příležitosti a podle tvaru poznáš, jestli rostou.',
     kostka: [['Náklady příležitosti další jednotky X', '\\(\\dfrac{|\\Delta Y|}{\\Delta X}\\), kolik Y obětuješ za jednotku X'], ['Konkávní PPF', 'náklady příležitosti rostou (zákon klesajících výnosů, zdroje nejsou stejně vhodné)'], ['Přímková PPF', 'náklady příležitosti konstantní (konstantní výnosy)'], ['Bod uvnitř PPF', 'neefektivní: dá se vyrobit víc obojího'], ['Technický pokrok v X', 'PPF se otočí kolem průsečíku s osou Y směrem ven']],
@@ -4449,7 +4775,7 @@ const SEMS = [
         s: ['Zdroje jsou pro oba statky stejně vhodné, každá přesunutá jednotka dá stejně.', 'PPF je přímka a její sklon je všude stejný.'], r: 'Nemění se.' }
     ],
     pozor: ['Náklady příležitosti X se vyjadřují v jednotkách Y a naopak. Nepleť směr.', 'Body uvnitř PPF jsou dosažitelné, ale neefektivní. Body vně nejsou dosažitelné.'],
-    fams: ['C1', 'C2', 'T1'] },
+    fams: ['C1', 'C2', 'T1', 'C3', 'C4'] },
 
   { n: 3, l: 3, title: 'Nabídka, poptávka a elasticita', lead: 'Rovnováha z tabulky nebo rovnic a cenová elasticita třemi způsoby.',
     kostka: [['Rovnováha', '\\(Q_D(p) = Q_S(p)\\). Pro \\(Q_D = a - bp\\), \\(Q_S = c + dp\\): \\(p^* = \\dfrac{a - c}{b + d}\\)'], ['Z inverzních funkcí', '\\(P = a - bQ\\), \\(P = c + dQ\\): \\(Q^* = \\dfrac{a - c}{b + d}\\)'], ['Rovnice z tabulky', 'sklon = \\(\\Delta Q/\\Delta p\\) mezi dvěma řádky, úsek dopočítáš z jednoho bodu'], ['Elasticita z výchozího bodu', '\\(\\varepsilon = \\dfrac{\\Delta Q/Q_1}{\\Delta p/p_1}\\)'], ['Středová metoda', '\\(\\varepsilon = \\dfrac{\\Delta Q/\\bar Q}{\\Delta p/\\bar p}\\), stejný výsledek oběma směry'], ['Odhad změny množství', '\\(\\%\\Delta Q = \\varepsilon\\cdot\\%\\Delta p\\)']],
@@ -4471,7 +4797,7 @@ const SEMS = [
         s: ['Světová nabídka klesla asi o \\(\\tfrac13\\cdot 75\\,\\% = 25\\,\\%\\).', '\\(|\\varepsilon| \\approx 25/400\\)'], r: 'Asi 0,06. Poptávka je velmi neelastická: káva nemá blízký substitut a v krátkém období se zvyky nemění.' }
     ],
     pozor: ['Elasticita z výchozího bodu vyjde jinak pro zdražení a pro zlevnění.', 'Když ceny i důchod vzrostou o stejné procento, reálně se nic nezmění.'],
-    fams: ['R1', 'R5', 'E1', 'E2', 'E3', 'E4', 'D1'] },
+    fams: ['R1', 'R5', 'E1', 'E2', 'E3', 'E4', 'D1', 'D2', 'E6'] },
 
   { n: 4, l: 4, title: 'Vládní zásahy a elasticita v praxi', lead: 'Elasticita a tržby, daně (kdo je platí a kolik se ztratí), strop, výkupní cena a dovoz.',
     kostka: [['Elasticita a tržby', '\\(|\\varepsilon| < 1\\): tržby se mění s cenou. \\(|\\varepsilon| > 1\\): opačně. \\(|\\varepsilon| = 1\\): maximum tržeb'], ['Lineární poptávka', '\\(|\\varepsilon| = \\left|\\dfrac{dQ}{dP}\\right|\\cdot\\dfrac{P}{Q}\\)'], ['Daň t na jednotku', '\\(P_b - P_s = t\\), nové Q z poptávky a nabídky'], ['Výnos daně', '\\(t\\cdot Q_t\\)'], ['Břemeno', 'kupující \\(P_b - P^*\\), prodávající \\(P^* - P_s\\) (na jednotku)'], ['Ztráta mrtvé váhy', '\\(\\tfrac12\\cdot t\\cdot(Q^* - Q_t)\\)'], ['Strop pod rovnováhou', 'nedostatek \\(Q_D - Q_S\\)'], ['Výkupní cena nad rovnováhou', 'přebytek \\(Q_S - Q_D\\), stát platí přebytek × cena']],
@@ -4501,7 +4827,7 @@ const SEMS = [
         s: ['Bez dovozu: \\(300 - P = (P - 60)/2 \\Rightarrow P = 220\\), \\(Q = 80\\).', 'S dovozem: \\((P - 60)/2 + (P - 80)/4 = 300 - P \\Rightarrow P = 200\\).', 'Domácí \\(70\\), dovoz \\(30\\), celkem \\(100\\).'], r: 'Cena klesne o 20 Kč, množství vzroste o 20. Domácí výrobci dodají 70, dovozci 30.' }
     ],
     pozor: ['Je jedno, jestli je daň „na kupující“, nebo „na prodávající“. Výsledek je stejný.', 'Strop nad rovnovážnou cenou ani výkupní cena pod ní nic nemění.', 'U procentní daně se mění sklon, nejen poloha křivky.'],
-    fams: ['E5', 'R2', 'R3', 'R4', 'G1', 'G2', 'G3', 'S1'] },
+    fams: ['E5', 'R2', 'R3', 'R4', 'G1', 'G2', 'G3', 'S1', 'G4', 'R6'] },
 
   { n: 5, l: 5, title: 'Spotřebitel: užitek a optimum', lead: 'Mezní užitek z funkce, pravidlo stejného užitku na korunu a optimum s rozpočtem.',
     kostka: [['Mezní užitek', '\\(MU = \\dfrac{dTU}{dX}\\). TU klesá, když \\(MU < 0\\)'], ['Optimum (kardinálně)', '\\(\\dfrac{MU_X}{p_X} = \\dfrac{MU_Y}{p_Y}\\) a \\(p_X X + p_Y Y = I\\)'], ['Optimum (ordinálně)', '\\(MRS = \\dfrac{p_X}{p_Y}\\), sklon indiferenční křivky = sklon rozpočtu'], ['Rozpočtová přímka', 'průsečíky \\(I/p_X\\) a \\(I/p_Y\\), sklon \\(-p_X/p_Y\\)'], ['Vše × stejné %', 'ceny i důchod o stejné procento: přímka se nezmění']],
@@ -4521,7 +4847,7 @@ const SEMS = [
         s: ['V optimu \\(X^2/200 = 30/60 \\Rightarrow X^2 = 100 \\Rightarrow X = 10\\).', 'Rozpočet: \\(30\\cdot 10 + 60Y = 600 \\Rightarrow Y = 5\\).'], r: '\\(X = 10\\), \\(Y = 5\\)' }
     ],
     pozor: ['V optimu se nerovnají mezní užitky, ale mezní užitky na korunu.', 'Rovnost MU/p nestačí, musí platit i rozpočet.'],
-    fams: ['U1', 'U2', 'U3', 'U4', 'U6'] },
+    fams: ['U1', 'U2', 'U3', 'U4', 'U6', 'U5'] },
 
   { n: 6, l: 6, title: 'Produkční funkce', lead: 'Mezní a průměrný produkt z rovnice i z tabulky a odkud začínají klesající výnosy.',
     kostka: [['Mezní produkt', '\\(MP_L = \\dfrac{dQ}{dL}\\), v tabulce \\(Q_L - Q_{L-1}\\)'], ['Průměrný produkt', '\\(AP_L = Q/L\\)'], ['Klesající výnosy z variabilního vstupu', 'od maxima MP: \\(\\dfrac{dMP}{dL} = 0\\)'], ['MP a AP', 'MP protíná AP v jeho maximu'], ['Izokvanta', 'všechny kombinace (K, L) pro stejné Q'], ['Výnosy z rozsahu', 'všechny vstupy ×k: výstup roste víc / stejně / méně než ×k']],
@@ -4537,7 +4863,7 @@ const SEMS = [
         s: ['MP: 10, 7, 5, 3, 1, −1, −2', 'AP: 10; 8,5; 7,33; 6,25; 5,2; 4,17; 3,29'], r: 'Klesající výnosy od druhého pracovníka. Od šestého je MP záporný: lidé si překážejí a strojů je málo.' }
     ],
     pozor: ['Klesající výnosy začínají v maximu MP, ne v maximu Q (tam je MP = 0).', 'Krátké období = aspoň jeden vstup fixní. Klesající výnosy z rozsahu jsou pojem dlouhého období.'],
-    fams: ['P1', 'P2', 'P3', 'P4'] },
+    fams: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6'] },
 
   { n: 7, l: 7, title: 'Maximalizace zisku a náklady', lead: 'MR = MC, pravidlo nejmenších nákladů a rozdíl mezi účetním a ekonomickým ziskem.',
     kostka: [['Maximum zisku', '\\(MR = MC\\) (platí pro každou tržní strukturu)'], ['Lineární poptávka', '\\(P = a - bQ \\Rightarrow MR = a - 2bQ\\)'], ['Najímání vstupu', 'vyplatí se, dokud \\(MRP = MR\\cdot MP\\) je vyšší než cena vstupu'], ['Nejmenší náklady', '\\(\\dfrac{MP_A}{p_A} = \\dfrac{MP_B}{p_B}\\)'], ['Účetní zisk', 'tržby − explicitní náklady'], ['Ekonomický zisk', 'účetní zisk − implicitní náklady (normální zisk)']],
@@ -4557,7 +4883,7 @@ const SEMS = [
         s: ['\\(TC = 20 + 30 + 60 = 110\\) Kč.', 'MP/p: A 1, B 3, C 1/3. Nejsou stejné, náklady nejsou minimální.', 'Poslední jednotka B přidá 3 kusy, jeden kus tedy stojí 1/3 Kč = 33 haléřů.', 'Ubrat 3 jednotky C (−3 kusy, −9 Kč) a přidat 1 jednotku B (+3 kusy, +1 Kč).'], r: 'Náklady klesnou ze 110 na 102 Kč. Víc B, méně C.' }
     ],
     pozor: ['MR = MC je nutná podmínka. Při rostoucím MC hledej průsečík, kde MC roste.', 'Normální zisk je náklad. Nulový ekonomický zisk není ztráta.'],
-    fams: ['F1', 'F2', 'F3', 'O1', 'M1'] },
+    fams: ['F1', 'F2', 'F3', 'O1', 'M1', 'F4', 'F6'] },
 
   { n: 8, l: 8, title: 'Nákladové funkce', lead: 'Rozklad TC na fixní a variabilní část, průměrné a mezní náklady, bod uzavření a nabídka firmy.',
     kostka: [['FC', 'člen bez Q (nemění se s výstupem)'], ['AFC, AVC, AC', '\\(FC/Q\\), \\(VC/Q\\), \\(AC = AFC + AVC\\)'], ['MC', '\\(dTC/dQ\\) (fixní náklady vypadnou)'], ['Klesající výnosy', 'od minima MC'], ['Bod uzavření', '\\(P = \\min AVC\\)'], ['Bod zvratu', '\\(P = \\min AC\\)'], ['Nabídka firmy v DK', '\\(P = MC\\) nad minimem AVC']],
@@ -4577,7 +4903,7 @@ const SEMS = [
         s: ['Má fixní náklady 300, jde o krátké období.', '\\(AFC = 300/Q\\), \\(AVC = 40 - 8Q + \\tfrac23 Q^2\\)', '\\(AC(60) = 5 + 40 - 480 + 2\\,400 = 1\\,965\\)', '\\(MC = 40 - 16Q + 2Q^2\\), \\(MC(60) = 6\\,280 > AC\\), takže AC dál roste.', 'Minimum AVC: \\(-8 + \\tfrac43 Q = 0 \\Rightarrow Q = 6\\), \\(AVC = 16\\). Minimum MC: \\(Q = 4\\).'], r: 'AC(60) = 1 965, MC(60) = 6 280, min AVC = 16 Kč, klesající výnosy od Q = 4.' }
     ],
     pozor: ['Fixní náklady jsou stejné při 1 000 i 2 000 kusech, mění se jen AFC.', 'Bod uzavření je minimum AVC, ne AC.', 'P = MC má často dva kořeny. Nabídka je ten na rostoucí části MC.'],
-    fams: ['K1', 'K3', 'N1', 'N2', 'N3'] },
+    fams: ['K1', 'K3', 'N1', 'N2', 'N3', 'N4', 'N5'] },
 
   { n: 9, l: 9, title: 'Dokonalá a nedokonalá konkurence', lead: 'Nabídka firmy a odvětví, přebytky, monopol (cena, ztráta mrtvé váhy) a monopolistická konkurence.',
     kostka: [['Firma v DK', '\\(P = MR = MC\\). Nabídka = MC nad minimem AVC'], ['Nabídka odvětví', 'součet nabídek firem: \\(Q = n\\cdot q(P)\\)'], ['Dlouhé období DK', '\\(P = \\min AC\\), ekonomický zisk 0'], ['Monopol', '\\(MR = MC\\), cena z poptávky. \\(P = a - bQ \\Rightarrow MR = a - 2bQ\\)'], ['Monopol a elasticita', '\\(P = \\dfrac{MC}{1 - 1/|\\varepsilon|}\\), vyrábí jen tam, kde \\(|\\varepsilon| > 1\\)'], ['Přebytky', 'spotřebitelé \\(\\tfrac12(P_{max} - P)Q\\), výrobci plocha nad nabídkou pod cenou'], ['Ztráta mrtvé váhy monopolu', 'trojúhelník mezi poptávkou a MC od \\(Q_M\\) do \\(Q_{DK}\\)']],
@@ -4607,46 +4933,377 @@ const SEMS = [
         s: ['Zisk 10 Kč na jídlo přiláká nové restaurace, poptávka po jídlech této firmy klesá.', 'Konec: poptávka se dotkne AC, zisk 0, cena mezi 20 a 40 Kč (nad minimem AC kvůli nevyužité kapacitě).'], r: 'Teď rovnováha není. V dlouhém období klesne cena i výstup pod milion a zisk na nulu.' }
     ],
     pozor: ['Monopol nemá nabídkovou křivku, cenu čte z poptávky v bodě MR = MC.', 'Při dokonale elastické poptávce je přebytek spotřebitelů nulový.'],
-    fams: ['K2', 'V1', 'V6', 'V4', 'M1', 'M2', 'V3', 'V2', 'L1', 'H1'] }
+    fams: ['K2', 'V1', 'V6', 'V4', 'M1', 'M2', 'V3', 'V2', 'L1', 'H1', 'V7', 'V8'] }
 ];
 const SEM_RE = /^seminare-([1-9])$/;
 
 /* karta příkladu s kontrolou (stejná jako v Příkladech) */
 const probCard = (p, key, tag) => `<article class="q"><div class="q-h"><span class="tag">${tag}</span><span class="muted small">${p.title}</span></div><div class="q-t">${p.task}</div>
 <div class="numin"><input type="text" inputmode="decimal" placeholder="Tvůj výsledek" aria-label="Výsledek" id="in-${key}" data-ans="${p.ans}" data-dp="${p.dp ?? 2}"><button class="pill sm" data-chk>Zkontrolovat</button><span class="chk-out small"></span></div>
-<details><summary class="more">Postup řešení</summary><div class="sol"><ol>${p.sol.map(s => `<li>${s}</li>`).join('')}</ol><p><b>Výsledek: ${num(p.ans, p.dp ?? 2)}${p.unit ? ' ' + p.unit : ''}</b></p></div></details></article>`;
+<details><summary class="more">Postup řešení</summary>${solHTML(p)}</details></article>`;
 
+const SEM_NP = 6;
 const semPl = (n, a, b, c) => n + ' ' + (n === 1 ? a : n < 5 ? b : c);
 const semKey = S => S.kostka.slice(0, 3).map(k => k[0]).join(' · ');
 function viewSeminars() {
-  return band('', `<span class="eyebrow">Semináře</span><h1 class="h1">Početní semináře krok za krokem</h1><p class="lead">Ke každému semináři vzorce v kostce, postup, vyřešené úlohy ze zadání a nové příklady na procvičení.</p>`, 'center')
-    + band('alt', `<div class="lgrid semgrid">${SEMS.map(s => `<button class="lcard semcard" data-go="seminare-${s.n}"><span class="semno" aria-hidden="true">${s.n}</span><span class="semct"><b>${s.title}</b><span class="lmeta">${semKey(s)}</span><span class="muted">${semPl(s.ulohy.length, 'vyřešená úloha', 'vyřešené úlohy', 'vyřešených úloh')} · ${semPl(s.fams.length, 'typ příkladů', 'typy příkladů', 'typů příkladů')}</span></span></button>`).join('')}</div>`);
+  return band('', `<span class="eyebrow">Semináře</span><h1 class="h1">Početní semináře krok za krokem</h1><p class="lead">Ke každému semináři vzorce v kostce, postup, celé zadání s řešením a nové příklady na procvičení.</p>`, 'center')
+    + band('alt', `<div class="lgrid semgrid">${SEMS.map(s => `<button class="lcard semcard" data-go="seminare-${s.n}"><span class="semno" aria-hidden="true">${s.n}</span><span class="semct"><b>${s.title}</b><span class="lmeta">${semKey(s)}</span><span class="muted">${semPl(s.ulohy.length, 'úloha ze zadání', 'úlohy ze zadání', 'úloh ze zadání')} · ${semPl(s.fams.length, 'typ příkladů', 'typy příkladů', 'typů příkladů')}</span></span></button>`).join('')}</div>`);
 }
 function viewSeminar(n) {
   const S = SEMS[n - 1], b = (state.sb || 0), prev = SEMS[n - 2], next = SEMS[n];
-  const items = []; for (let k = 0; k < 4; k++) { const id = S.fams[(b * 4 + k) % S.fams.length]; items.push(makeProblem(id, 5000 + n * 101 + b * 13 + k)); }
-  const pdfs = semItems(n);
+  const items = []; for (let k = 0; k < SEM_NP; k++) { const id = S.fams[(b * SEM_NP + k) % S.fams.length]; items.push(makeProblem(id, 5000 + n * 101 + b * 13 + k)); }
+  const pdfs = semItems(n), secs = [...new Set(S.ulohy.map(u => u.sec || ''))], multi = true, ht = 'h4';
   const toc = `<nav class="ltoc" aria-label="Obsah semináře"><span class="lbl">Seminář ${n}</span><a href="#sm-k" data-jump="sm-k">V kostce</a><a href="#sm-s" data-jump="sm-s">Postup a chyták</a>
-<span class="lbl lbl2">Úlohy ze semináře</span>${S.ulohy.map((u, k) => `<a href="#sm-u${k + 1}" data-jump="sm-u${k + 1}"><span>${n}.${k + 1}</span>${u.t}</a>`).join('')}
+<span class="lbl lbl2">Celé zadání</span>${S.ulohy.map((u, k) => `${multi && u.sec !== (S.ulohy[k - 1] || {}).sec ? `<span class="lsub">${u.sec}</span>` : ''}<a href="#sm-u${k + 1}" data-jump="sm-u${k + 1}"><span>${u.k || k + 1}</span>${u.t}</a>`).join('')}
 <span class="lbl lbl2">Na procvičení</span><a href="#sm-p" data-jump="sm-p"><span>✎</span>Nové příklady</a>
 <span class="lbl lbl2">Materiály</span><div class="ltoc-x"><button type="button" class="lf" data-go="teorie-l${S.l}"><span>Výklad k přednášce ${S.l}</span><small>teorie a grafy</small></button>${pdfs.map(([t, f, k]) => `<a class="lf" href="seminare/${f}.pdf" target="_blank" rel="noopener"><span>${t[0].toUpperCase() + t.slice(1)}</span><small>PDF · ${k} ${pgWord(k)} ↗</small></a>`).join('')}</div></nav>`;
   const head = band('', `<span class="eyebrow">Seminář ${n} z 9</span><h1 class="h1">${S.title}</h1><p class="lead">${S.lead}</p>
-<div class="ctas"><button class="pill" data-jump="sm-u1">Řešené úlohy</button><button class="pill ghost" data-jump="sm-p">Procvičit příklady</button></div>
+<div class="ctas"><button class="pill" data-jump="sm-z">Celé zadání</button><button class="pill ghost" data-jump="sm-p">Procvičit příklady</button></div>
 <nav class="semnav" aria-label="Přepnout seminář"><button class="semnav-all" data-go="seminare">Všechny</button>${SEMS.map(s => `<button data-go="seminare-${s.n}" aria-label="Seminář ${s.n}: ${s.title}"${s.n === n ? ' aria-current="page"' : ''}>${s.n}</button>`).join('')}</nav>`, 'center');
   const kostka = `<section class="lsec" id="sm-k"><h2 class="h2 sh">V kostce</h2><div class="semf">${S.kostka.map(([a, d]) => `<div class="semf-i"><span>${a}</span><div>${d}</div></div>`).join('')}</div></section>`;
   const postup = `<section class="lsec" id="sm-s"><h2 class="h2 sh">Postup</h2><ol class="semsteps">${S.postup.map(x => `<li><span>${x}</span></li>`).join('')}</ol>
 <div class="note warn"><b>Na co si dát pozor</b><ul>${S.pozor.map(x => `<li>${x}</li>`).join('')}</ul></div></section>`;
-  const ulohy = `<section class="lsec"><h2 class="h2 sh">Úlohy ze semináře</h2><p class="muted">Zadání je přeformulované, čísla odpovídají semináři. Zkus to nejdřív sám, pak si otevři řešení.</p>
-${S.ulohy.map((u, k) => `<article class="semu" id="sm-u${k + 1}"><div class="semu-h"><span class="semu-n">${n}.${k + 1}</span><h3>${u.t}</h3></div><div class="semu-q">${u.q}</div>
-<details class="semr"><summary>Ukázat řešení</summary><ol class="semsol">${u.s.map(x => `<li>${x}</li>`).join('')}</ol><p class="semres"><b>Výsledek</b><span>${u.r}</span></p></details></article>`).join('')}</section>`;
+  const card = (u, k) => `<article class="semu" id="sm-u${k + 1}"><div class="semu-h"><span class="semu-n">Úloha ${u.k || k + 1}</span><${ht} class="semu-t">${u.t}</${ht}></div><div class="semu-q">${u.q}</div>
+<details class="semr"><summary>Ukázat řešení</summary><ol class="semsol">${u.s.map(x => `<li>${x}</li>`).join('')}</ol><p class="semres"><b>Výsledek</b><span>${u.r}</span></p></details></article>`;
+  const ulohy = `<section class="lsec" id="sm-z"><h2 class="h2 sh">Celé zadání semináře</h2><p class="muted">Všechny úlohy z listu ve stejném pořadí a s jeho číslováním. Zadání je přeformulované vlastními slovy. Zkus to nejdřív sám, pak si otevři řešení.</p>
+${multi ? secs.map(sec => `<div class="semsec"><h3 class="h3 semsec-h">${sec}</h3>${S.ulohy.map((u, k) => u.sec === sec ? card(u, k) : '').join('')}</div>`).join('') : S.ulohy.map(card).join('')}</section>`;
   const prax = `<section class="lsec" id="sm-p"><h2 class="h2 sh">Procvič si</h2><p class="muted">Nové příklady stejného typu, pokaždé s jinými čísly. Výsledek zadej s desetinnou čárkou.</p>
-${items.map((p, k) => probCard(p, `s${n}-${k}`, `${n}.P${b * 4 + k + 1}`)).join('')}
-<div class="ctas semmore"><button class="pill" data-smore>Další 4 příklady</button></div></section>`;
+${items.map((p, k) => probCard(p, `s${n}-${k}`, `${n}.P${b * SEM_NP + k + 1}`)).join('')}
+<div class="ctas semmore"><button class="pill" data-smore>Dalších 6 příkladů</button></div></section>`;
   const foot = `<div class="qnav">${prev ? `<button class="pill ghost" data-go="seminare-${prev.n}">← ${prev.n}. ${prev.title}</button>` : '<span></span>'}${next ? `<button class="pill ghost" data-go="seminare-${next.n}">${next.n}. ${next.title} →</button>` : '<button class="pill ghost" data-go="testy">Cvičné testy →</button>'}</div>`;
   return head + band('alt', `<div class="lwrap">${toc}<div class="topic">${kostka}${postup}${ulohy}${prax}${foot}</div></div>`);
 }
 /* kontrola dat: každý seminář má typy příkladů, které existují */
 window.semCheck = () => SEMS.flatMap(s => [...s.fams.filter(id => !FAM[id]).map(id => `${s.n}: chybí typ ${id}`), ...(s.ulohy.length ? [] : [`${s.n}: bez úloh`])]);
+
+/* ---------- celé zadání seminářů 1–9 ----------
+   Všechny úlohy z listů v e-klubu ve stejném pořadí a s číslováním jako na listu.
+   Zadání je vlastními slovy (čísla stejná), u každé úlohy řešení.
+   { k: číslo na listu, u: index už vyřešené úlohy v SEMS[n].ulohy } nebo { k, t, q, s: [kroky], r: výsledek }. */
+const ZAD = {};
+ZAD[1] = [
+  ['Vzácnost a ekonomické statky', [
+    { k: '1', t: 'Svět bez vzácnosti', q: HW`Představ si nereálný svět, ve kterém žádné zdroje nejsou vzácné. Co by se stalo s tím, čím se ekonomie zabývá?`,
+      s: [HW`Ekonomie zkoumá, jak lidé volí mezi omezenými zdroji, které mají více možných užití.`, HW`Bez vzácnosti by nikdo volit nemusel: každý by měl všeho, kolik chce, a nic by nemělo cenu ani náklady příležitosti.`],
+      r: HW`Ekonomie by přišla o svůj předmět, protože by nebylo o čem rozhodovat.` },
+    { k: '2', t: 'Vzácné a volné statky', q: HW`Jaký je rozdíl mezi vzácnými (ekonomickými) a volnými statky? Uveď příklady.`,
+      s: [HW`Vzácný statek: při nulové ceně by ho lidé chtěli víc, než ho je, proto má cenu nebo náklady příležitosti. Například jídlo, byt, čas, pitná voda ve městě.`, HW`Volný statek: je ho tolik, že i zadarmo pokryje všechny potřeby. Například vzduch k dýchání, sluneční světlo, voda uprostřed oceánu.`],
+      r: HW`Rozhoduje poměr potřeb a dostupného množství, ne to, jestli za statek někdo zrovna platí.` },
+    { k: '3', t: 'Hadi ve Vietnamu a u nás', q: HW`Je vzácnost v ekonomickém smyslu totéž co vzácný výskyt v přírodě? Vysvětli na hadech, kterých je ve Vietnamu hodně a u nás málo.`,
+      s: [HW`Výskyt je fyzická veličina: kolik čeho někde je.`, HW`Ekonomická vzácnost porovnává množství s tím, kolik toho lidé chtějí. Ve Vietnamu se hadi jedí a prodávají, poptávka je velká, takže jsou ekonomicky vzácní, přestože jich je hodně.`, HW`U nás je hadů málo, ale skoro nikdo o ně nestojí, takže ekonomicky vzácní nejsou.`],
+      r: HW`Ekonomická vzácnost znamená, že potřeby převyšují dostupné množství. Samotný výskyt o ní nic neříká.` },
+    { k: '4', t: 'Platí vzácnost i pro miliardáře?', q: HW`Proč je vzácnost vlastností všech ekonomických statků? Ukaž to na velmi bohatém miliardáři. Dá se i u něj mluvit o vzácnosti?`,
+      s: [HW`Potřeby jsou prakticky neomezené, zdroje omezené. Platí to pro každého člověka i celou společnost.`, HW`Miliardář si koupí skoro cokoli, ale jeho čas je omezený: den má 24 hodin a život je konečný. Musí volit, čemu se bude věnovat, a každá volba má náklady příležitosti.`],
+      r: HW`Ano. I pro miliardáře jsou vzácné čas, pozornost a zdraví.` },
+    { k: '5', t: 'Příklady volných statků', q: HW`Uveď volné statky, které a) vytvořila příroda, b) vznikly výrobou. Existují statky, které jsou volné vždy? Patří volný čas mezi volné statky?`,
+      s: [HW`a) Vzduch v přírodě, sluneční světlo, mořská voda.`, HW`b) Vyrobené statky bývají volné jen výjimečně: věci, o které už nikdo nestojí (staré noviny), nebo digitální kopie, jejichž další kus nic nestojí (volně dostupný článek nebo program).`, HW`Vždy volný není skoro žádný statek. I vzduch je ve znečištěném městě nebo pod vodou vzácný.`, HW`Volný čas volný statek není: hodina odpočinku stojí ušlou mzdu za hodinu práce.`],
+      r: HW`Jestli je statek volný, záleží na místě, čase a poptávce.` },
+    { k: '6', t: 'Jak poznat ekonomický statek', q: HW`Podle čeho nejrychleji poznáš, že je nějaká věc nebo zdroj ekonomickým statkem?`,
+      s: [HW`Zeptej se, jestli by ho lidé při nulové ceně chtěli víc, než ho je. Jinak řečeno: má cenu nebo náklady příležitosti?`, HW`Když za něj musíš platit, něčeho se vzdát nebo na něj čekat ve frontě, je vzácný.`],
+      r: HW`Ekonomický statek má kladnou cenu nebo náklady příležitosti.` }]],
+  ['Náklady příležitosti', [{ k: '7', u: 0 }, { k: '8', u: 1 }]],
+  ['Bonus: osobnosti ekonomie', [
+    { k: 'Bonus', t: 'Významní ekonomové', q: HW`Jaké významné ekonomy znáš? Na listu jsou také portréty osobností ekonomie, byznysu a hospodářské politiky, které na semináři poznáváte.`,
+      s: [HW`Adam Smith: zakladatel ekonomie jako vědy, kniha Bohatství národů (1776), neviditelná ruka trhu.`, HW`David Ricardo: komparativní výhoda a mezinárodní obchod.`, HW`Karel Marx: kritik kapitalismu, Kapitál.`, HW`John Maynard Keynes: zakladatel moderní makroekonomie, aktivní role státu v krizi.`, HW`Milton Friedman a Friedrich Hayek: obhajoba trhu, monetarismus a kritika plánování.`, HW`Z hospodářské politiky a byznysu se na seminářích často objevují šéfové centrálních bank (Fed, ECB, ČNB), premiéři, kteří prosazovali privatizaci, a podnikatelé, kteří změnili celá odvětví (pásová výroba aut, osobní počítače).`],
+      r: HW`Portréty z listu si projdi na semináři, tady je přehled jmen, která se v úvodu kurzu zmiňují nejčastěji.` }]]
+];
+
+ZAD[2] = [
+  ['Hranice produkčních možností', [
+    { k: '1', t: 'Doplň tvrzení o PPF', q: HW`Doplň vynechaná slova:<br>a) PPF ilustruje … ve světě … zdrojů.<br>b) PPF ukazuje alternativní … kombinace dvou …, které lze vyrobit při … množství zdrojů a dané …<br>c) Za konkávním tvarem PPF je zákon … výnosů.<br>d) Při pohybu po PPF shora dolů se musíme vzdát stále … množství statku …, abychom získali další jednotku statku …; náklady příležitosti tedy …<br>e) Když ekonomika vyrábí … PPF, vyrábí …<br>f) Ekonomika vyrábí efektivně, když nemůže … výrobu jednoho statku, aniž by se … výroba druhého.`,
+      s: [HW`a) nutnost volby (vzácnost) ve světě omezených zdrojů`, HW`b) maximální (efektivní) kombinace dvou statků, při daném množství zdrojů a dané technologii`, HW`c) zákon klesajících výnosů (rostoucích nákladů příležitosti)`, HW`d) stále většího množství statku Y (svislá osa), abychom získali další jednotku X; náklady příležitosti rostou`, HW`e) uvnitř (pod) PPF, vyrábí neefektivně`, HW`f) zvýšit výrobu jednoho statku, aniž by se snížila výroba druhého`],
+      r: HW`PPF = efektivní kombinace při daných zdrojích a technologii, konkávní kvůli rostoucím nákladům příležitosti.` },
+    { k: '2–4', u: 0 }, { k: '5', u: 1 },
+    { k: '6', t: 'Bod uvnitř PPF', q: HW`Co znamená z hlediska vstupů, když ekonomika vyrábí uvnitř (pod) PPF? Jsou to efektivní body?`,
+      s: [HW`Část zdrojů leží ladem (nezaměstnaní lidé, nevyužité stroje) nebo se používá špatně.`, HW`Šlo by vyrobit víc jednoho statku, aniž by se ubralo z druhého.`],
+      r: HW`Body uvnitř PPF jsou neefektivní.` },
+    { k: '7', t: 'Co je na osách PPF', q: HW`Co se měří na osách při kreslení PPF?`,
+      s: [HW`Na osách jsou množství dvou statků (nebo skupin statků) vyrobená za určité období, například potraviny a oděvy, nebo spotřební a kapitálové statky.`, HW`Ceny ani množství zdrojů na osách nejsou. Zdroje a technologie jsou dané a určují, kde PPF leží.`],
+      r: HW`Fyzická množství dvou vyráběných statků.` },
+    { k: '8', t: 'Bohatá a chudá ekonomika', q: HW`Na obrázku jsou dvě konkávní PPF: vnitřní s bodem A a vnější s bodem B, který leží výš. Vodorovně jsou základní (nezbytné) statky, svisle luxusní. Který bod patří bohaté a který chudé ekonomice? Dá se z tvaru a polohy PPF usuzovat na bohatství země?`,
+      s: [HW`B leží na vnější PPF: ekonomika má víc zdrojů nebo lepší technologii a může vyrobit víc obou statků. Navíc v B vyrábí hodně luxusních statků.`, HW`A leží na vnitřní PPF a většinu zdrojů dává na nezbytnosti.`, HW`Vzdálenost PPF od počátku ukazuje výrobní možnosti, tedy bohatství. Zvolený bod ukazuje strukturu výroby: chudé země vyrábějí hlavně nezbytnosti.`],
+      r: HW`B je bohatá ekonomika, A chudá. Čím dál je PPF od počátku, tím je země bohatší.` },
+    { k: '9', t: 'Investice a spotřeba v čase', q: HW`Dvě izolované země A a B mají stejné výchozí podmínky. A vůbec neinvestuje a všechny zdroje dává do spotřebních statků. B část výrobních faktorů dává do kapitálových statků. Jak se bude v obou zemích vyvíjet spotřeba na obyvatele? Nakresli a vysvětli.`,
+      s: [HW`A má zpočátku vyšší spotřebu, ale kapitál se opotřebovává a nepřibývá, takže spotřeba stagnuje nebo klesá.`, HW`B má zpočátku nižší spotřebu, protože část zdrojů jde do investic. Kapitál ale roste, PPF se posouvá ven a spotřeba časem roste.`, HW`Graf spotřeby v čase: křivka B začíná níž, v určitém okamžiku křivku A protne a pak ji předstihuje.`],
+      r: HW`Investice znamenají méně spotřeby dnes a víc spotřeby zítra.` },
+    { k: '10', t: 'PPF obou zemí v čase t1', q: HW`Stejné země jako v úloze 9: v čase t0 mají stejné podmínky, A maximalizuje okamžitou spotřebu, B má vysoký podíl investic. Nakresli PPF obou zemí v čase t1 a uveď příklady zemí.`,
+      s: [HW`V t0 mají obě stejnou PPF.`, HW`V t1 se PPF země B posune výrazně ven (má víc kapitálu). PPF země A zůstane skoro na místě, kvůli opotřebení kapitálu se může i mírně posunout dovnitř.`, HW`Vysoký podíl investic měly například Jižní Korea a Singapur v době rychlého růstu nebo Čína po roce 1990. Opakem jsou ekonomiky, které většinu produkce spotřebují a málo investují, a rostou proto pomalu.`],
+      r: HW`Vyšší investice dnes posunou PPF v budoucnu víc ven.` },
+    { k: '11', t: 'Bod pro největší růst', q: HW`PPF mezi kapitálovými statky (svisle) a spotřebními statky (vodorovně) prochází body E (na svislé ose), A, F, D a C (na vodorovné ose). Bod B leží za PPF. Který bod podpoří největší růst v příštím období, když ekonomika musí vyrobit aspoň minimum spotřebních statků?`,
+      s: [HW`Největší růst přinese co nejvíc kapitálových statků.`, HW`E dává nejvíc kapitálu, ale žádné spotřební statky, takže nesplní podmínku minima spotřeby.`, HW`B je za PPF, tedy nedosažitelný.`, HW`A má skoro tolik kapitálu jako E a k tomu trochu spotřebních statků.`],
+      r: HW`Bod A.` },
+    { k: '12', u: 2 },
+    { k: '13', t: 'Technický pokrok ve výrobě X', q: HW`Když dojde k technickému pokroku ve výrobě statku X (za jinak stejných podmínek), PPF se: a) rovnoběžně posune doleva dolů, b) rovnoběžně posune doprava nahoru, c) pootočí kolem krajního bodu na ose y, d) nezmění, e) nic z uvedeného.`,
+      s: [HW`Pokrok ve výrobě X zvýší maximum X. Maximum Y (bod na svislé ose) zůstane stejné, protože výroba Y se nezměnila.`, HW`PPF se proto pootočí ven kolem bodu na ose y.`],
+      r: HW`c)` }]],
+  ['Pozitivní a normativní ekonomie', [
+    { k: '14', t: 'Co dělá pozitivní ekonomie', q: HW`Pozitivní ekonomie: a) hodnotí a popisuje ekonomickou realitu, b) jen hodnotí realitu, c) vytváří obraz lepší společnosti a ekonomiky, d) popisuje fungování ekonomiky a odhaluje jeho zákonitosti, e) platí c) i d).`,
+      s: [HW`Pozitivní ekonomie odpovídá na otázku „jak to je“. Její výroky se dají ověřit daty.`, HW`Hodnocení a představy lepší společnosti patří do normativní ekonomie, proto a), b), c) ani e) neplatí.`],
+      r: HW`d)` },
+    { k: '15', t: 'Co dělá normativní ekonomie', q: HW`Normativní ekonomie: a) se snaží hrát aktivní roli v hospodářství, b) zahrnuje etiku a hodnotové soudy, c) vytváří představu lepšího ekonomického systému, d) se ptá, jaká realita je a zároveň jaká by měla být, e) všechny odpovědi jsou správné.`,
+      s: [HW`Normativní ekonomie stojí na poznatcích pozitivní ekonomie („jak to je“) a přidává hodnotové soudy („jak by to mělo být“).`, HW`Cílem je doporučit hospodářskou politiku, tedy aktivně ovlivnit ekonomiku, a nabídnout představu lepšího systému.`],
+      r: HW`e) Všechny odpovědi jsou správné.` },
+    { k: '16', t: 'Pozitivní, nebo normativní (1)', q: HW`Které výroky jsou pozitivní a které normativní? a) Chudí lidé nemají platit žádné daně. b) Nižší cena piva povede k jeho vyšší spotřebě. c) Nezaměstnanost v zemi X byla v roce 2012 5 %. d) Nezaměstnanost nesmí překročit 5 %, jinak je to vážný sociální problém. e) Každá firma v tržní ekonomice musí mít nějaký zisk, aby obstála v konkurenci.`,
+      s: [HW`Normativní výrok obsahuje hodnocení („má“, „nesmí“, „měl by“), pozitivní se dá ověřit.`, HW`a) normativní, b) pozitivní, c) pozitivní, d) normativní, e) pozitivní (popisuje podmínku přežití v konkurenci, dá se ověřit, i když obsahuje slovo „musí“).`],
+      r: HW`Pozitivní: b, c, e. Normativní: a, d.` },
+    { k: '17', t: 'Pozitivní, nebo normativní (2)', q: HW`Urči typ výroku a zdůvodni: a) Z dlouhodobého hlediska je inflace vždy menší zlo než nezaměstnanost. b) Daň z příjmu ve Francii je mírně progresivní. c) Tržní ekonomika je na rozdíl od plánované amorální a vede k nespravedlnosti.`,
+      s: [HW`a) normativní: „menší zlo“ je hodnocení.`, HW`b) pozitivní: dá se ověřit v daňovém zákoně.`, HW`c) normativní: „amorální“ a „nespravedlnost“ jsou hodnotové soudy.`],
+      r: HW`Pozitivní: b. Normativní: a, c.` },
+    { k: '18', t: 'Pozitivní, nebo normativní (3)', q: HW`a) Společnost v krátkém období volí mezi inflací a nezaměstnaností. b) Pomalejší růst peněz sníží inflaci. c) ČNB by měla zpomalit růst peněz. d) Lidé s podporou v nezaměstnanosti by měli povinně hledat práci. e) Nižší daňová sazba motivuje lidi víc pracovat a spořit.`,
+      s: [HW`a) pozitivní, b) pozitivní, c) normativní („by měla“), d) normativní („by měli“), e) pozitivní (tvrzení o chování, ověřitelné daty).`],
+      r: HW`Pozitivní: a, b, e. Normativní: c, d.` },
+    { k: '19', t: 'Vlastní výroky', q: HW`Vymysli tři normativní a tři pozitivní výroky o hospodářském životě.`,
+      s: [HW`Pozitivní: „Vyšší spotřební daň na cigarety sníží jejich spotřebu.“ „Průměrná inflace v ČR v roce 2022 přesáhla 15 %.“ „Zvýšení minimální mzdy sníží zaměstnanost nekvalifikovaných.“`, HW`Normativní: „Stát by měl víc zdanit vysoké příjmy.“ „Vysoké školy by měly být zdarma.“ „Inflace je horší než nezaměstnanost.“`],
+      r: HW`Pozitivní výrok jde ověřit (i když může být nepravdivý), normativní obsahuje hodnocení.` }]],
+  ['Proč se ekonomové neshodnou', [
+    { k: 'Článek', t: 'Ekonomové v zákopech', q: HW`Na listu je novinový článek o tom, proč se ekonomové přou o řešení krize (sto německých ekonomů podepsalo dopis proti bankovní unii, jiných sto dopis pro ni). Proč se ekonomové neshodnou, když všichni pracují s modely a statistikou?`,
+      s: [HW`Závěr modelu záleží na předpokladech. Kdo věří, že si trhy poradí, volí jiné předpoklady než ten, kdo zdůrazňuje tržní selhání. Oba pak logicky správně dojdou k jiným doporučením.`, HW`Statistika spolehlivě rozhodne jednoduché krátkodobé otázky, ale ne složité dlouhodobé. Za deset let se změní příliš mnoho dalších vlivů.`, HW`Experimenty jdou dělat jen u malých otázek a složité modely mají hodně parametrů, které se dají upravovat, takže ani lepší model nevyhraje jednoznačně.`, HW`K tomu se přidávají rozdílné hodnoty (normativní otázky): co je dobré a co špatné.`],
+      r: HW`Ekonomové přinášejí argumenty a data, ale výběr politiky zůstává politickou volbou.` }]]
+];
+
+ZAD[3] = [
+  ['Nabídka a poptávka', [
+    { k: '1', t: 'Zákon klesající poptávky', q: HW`Proč platí zákon klesající poptávky? Má nějaké výjimky? Uveď příklady.`,
+      s: [HW`Substituční efekt: když statek zdraží, lidé přejdou k relativně levnějším náhradám.`, HW`Důchodový efekt: vyšší cena sníží reálný důchod, takže se běžného (normálního) statku koupí méně.`, HW`Klesající mezní užitek: další kus má menší užitek, proto ho lidé koupí jen za nižší cenu.`, HW`Výjimky: Giffenův statek (silně méněcenný základní statek chudých, typicky brambory) a Veblenův statek (luxus kupovaný kvůli vysoké ceně). Zdánlivou výjimkou je nákup při očekávání dalšího zdražení: jde o posun poptávky, ne o pohyb po ní.`],
+      r: HW`Poptávka klesá s cenou díky substitučnímu a důchodovému efektu. Skutečné výjimky jsou vzácné.` },
+    { k: '2', t: 'Trh aut v USA', q: HW`Co se stane s nabídkou a s nabízeným množstvím aut v USA (za jinak stejných podmínek), když: a) automobilky zavedou roboty, které šetří náklady, b) auta zlevní, c) vzrostou mzdy v automobilkách, d) zdraží autobusy, které se vyrábějí ze stejných zdrojů, e) vzroste důchod na obyvatele? Ilustruj graficky.`,
+      s: [HW`a) Nižší náklady: nabídka vzroste (posun doprava).`, HW`b) Nižší cena: pohyb po nabídce, nabízené množství klesne. Nabídka se nemění.`, HW`c) Vyšší náklady: nabídka klesne (posun doleva).`, HW`d) Autobusy jsou výnosnější, firmy k nim přesunou zdroje: nabídka aut klesne.`, HW`e) Důchod mění poptávku, ne nabídku. Poptávka vzroste, cena stoupne a nabízené množství vzroste pohybem po nabídce.`],
+      r: HW`Nabídku posouvají náklady, technologie a ceny výrobních substitutů. Cena auta jen posouvá bod po křivce.` },
+    { k: '3', t: 'Trh novin', q: HW`Jak se projeví na trhu novin? Přiřaď: klesne poptávka, vzroste poptávka, klesne poptávané množství, vzroste poptávané množství. a) zdraží papír, b) začnou olympijské hry, c) vydavatelé si víc konkurují, d) obec zavede zvláštní daň na noviny, e) vydavatelé dají slevu předplatitelům.`,
+      s: [HW`a) Papír je náklad vydavatele: nabídka klesne, noviny zdraží, klesne poptávané množství.`, HW`b) Lidé chtějí číst o výsledcích: vzroste poptávka.`, HW`c) Silnější konkurence stlačí cenu (nabídka roste): vzroste poptávané množství.`, HW`d) Daň zvýší cenu: klesne poptávané množství.`, HW`e) Sleva je nižší cena: vzroste poptávané množství.`],
+      r: HW`Změna ceny novin = pohyb po poptávce. Změna jiných faktorů (zájem o zprávy) = posun poptávky.` },
+    { k: '4', t: 'Dražší boty se prodávají víc', q: HW`Sportovní boty Adidas Equipment zdražily o 350 Kč, a přesto se jich za dva měsíce prodalo víc než za původní cenu. Je to výjimka ze zákona klesající poptávky? Čím to mohlo být?`,
+      s: [HW`Nejspíš ne. Zákon platí za jinak stejných podmínek, a ty se tu změnily.`, HW`Poptávka se posunula doprava: móda, reklama, úspěch sportovců, kteří boty nosí, sezóna nebo vyšší důchody. Na nové poptávce se i při vyšší ceně prodá víc.`, HW`Výjimkou by byla jen rostoucí poptávková křivka, třeba kdyby boty lidé chtěli právě proto, že jsou drahé (Veblenův efekt).`],
+      r: HW`Jde o posun poptávky, ne o výjimku ze zákona.` },
+    { k: '5a', u: 0 }, { k: '5b', u: 1 },
+    { k: '6', t: 'Posuny rovnováhy na trhu X', q: HW`Jak se změní rovnovážná cena a množství statku X, když: a) se vkus spotřebitelů změní v neprospěch X, b) vzrostou náklady na výrobu X, c) vzrostou náklady na výrobu jediného substitutu X, d) prudce klesnou náklady na výrobu dokonalého komplementu X, e) vláda zruší cla na dovoz X? Nakresli.`,
+      s: [HW`a) Poptávka klesne: cena i množství klesnou.`, HW`b) Nabídka klesne: cena vzroste, množství klesne.`, HW`c) Substitut zdraží, lidé přejdou k X: poptávka po X vzroste, cena i množství vzrostou.`, HW`d) Komplement zlevní, kupuje se víc i s ním X: poptávka po X vzroste, cena i množství vzrostou.`, HW`e) Levnější dovoz: nabídka X vzroste, cena klesne, množství vzroste.`],
+      r: HW`Posun poptávky hýbe cenou a množstvím stejným směrem, posun nabídky opačným.` },
+    { k: '7', t: 'Ceny i příjem o 30 %', q: HW`V roce 1992 vzrostly ceny všech statků o 30 % proti roku 1991 a tvůj roční příjem také o 30 %. a) Jak jsi na tom s nákupy proti roku 1991? b) V roce 1992 ale prudce vzrostla tvoje spotřeba tvrdého alkoholu. Jak to vysvětlíš?`,
+      s: [HW`a) Stejně: reálný důchod ani poměry cen se nezměnily, rozpočtová přímka je stejná.`, HW`b) Ceny ani důchod to nezpůsobily, takže se musely změnit preference (vkus, životní situace, stres). Poptávka po alkoholu se posunula doprava.`],
+      r: HW`Stejný procentní růst cen i důchodu nic nemění. Změna spotřeby pak má jinou příčinu, nejspíš preference.` },
+    { k: '8', t: 'Rovnováha ex post', q: HW`Proč na trhu vždy platí rovnováha ex post? Plyne z věty „co se koupí, to se prodá“, že se poptávané a nabízené množství musí pořád rovnat?`,
+      s: [HW`Ex post (po obchodu) je koupené množství totožné s prodaným, protože každý obchod má kupujícího i prodávajícího. Je to účetní identita.`, HW`Ex ante (plány) se ale lišit mohou. Při ceně nad rovnováhou chtějí prodávající prodat víc, než chtějí kupující koupit: prodá se jen menší z obou množství a zbytek zůstane ležet.`],
+      r: HW`Koupené = prodané platí vždy. Poptávané = nabízené platí jen v rovnováze.` },
+    { k: '9', t: 'Který obrázek ukazuje vyšší důchod', q: HW`Vyšší důchody spotřebitelů se v poptávce po X projeví vyšším spotřebovaným množstvím. Na listu jsou čtyři obrázky (množství vodorovně, cena svisle): A vodorovná šipka doprava z bodu, B svislá šipka dolů, C posun dolů po klesající přímce, D posun nahoru po rostoucí přímce. Který odpovídá?`,
+      s: [HW`Vyšší důchod posune poptávku doprava: při stejné ceně se koupí víc. To je vodorovný posun bodu doprava.`, HW`C je pohyb po poptávce kvůli změně ceny. D je pohyb po nabídce, kterým trh dojde do nové rovnováhy až potom.`],
+      r: HW`Obrázek A.` },
+    { k: '10', u: 2 }, { k: '11', u: 3 }]],
+  ['Cenová elasticita', [{ k: '12–14', u: 4 }, { k: '15', u: 5 }, { k: '16', u: 6 }]]
+];
+
+ZAD[4] = [
+  ['Cenová elasticita a tržby', [
+    { k: '1–2', u: 0 }, { k: '3', u: 1 }, { k: '4', u: 2 },
+    { k: '5', t: 'Rodinné domy v Českých Budějovicích', q: HW`Poptávková křivka po nových rodinných domech v Českých Budějovicích má při všech cenách směrnici −1. Průměrný nový dům stojí 1,5 mil. Kč a ročně se jich za tuto cenu prodá 3 000. Jaká je cenová elasticita poptávky při průměrné ceně?`,
+      s: [HW`Na přímce \(\varepsilon = \dfrac{\Delta Q}{\Delta P}\cdot\dfrac{P}{Q}\).`, HW`Směrnice −1 (cena na svislé ose) znamená \(\Delta P/\Delta Q = -1\), tedy i \(\Delta Q/\Delta P = -1\).`, HW`\(\varepsilon = -1\cdot\dfrac{1\,500\,000}{3\,000} = -500\)`, HW`Pozor na jednotky: kdyby byla cena v milionech Kč, vyšlo by \(-1\cdot 1{,}5/3\,000 = -0{,}0005\). U zadání se směrnicí si proto vždy ujasni, v čem se cena měří.`],
+      r: HW`\(|\varepsilon| = 500\) při ceně v korunách.` },
+    { k: '6', u: 3 }]],
+  ['Křížová elasticita', [
+    { k: '7', t: 'Vepřové a cena kuřat', q: HW`Nakresli poptávku po vepřovém v závislosti na ceně kuřat. Oba statky jsou navzájem nahraditelné. Jak souvisí sklon této křivky s křížovou elasticitou?`,
+      s: [HW`Když kuřata zdraží, lidé přejdou k vepřovému: poptávané množství vepřového roste s cenou kuřat.`, HW`Křivka (cena kuřat svisle, množství vepřového vodorovně) je proto rostoucí.`, HW`Kladný sklon odpovídá kladné křížové elasticitě \(\varepsilon_{XY} = \dfrac{\%\Delta Q_X}{\%\Delta P_Y} > 0\), typické pro substituty.`],
+      r: HW`Rostoucí křivka a kladná křížová elasticita.` },
+    { k: '8', t: 'Tabulka křížových elasticit', q: HW`Odhady křížové elasticity v USA (změna množství X při změně ceny Y): obilniny a ryby −0,87, zábava a jídlo −0,72, hovězí a vepřové +0,28, margarín a máslo +0,68, máslo a margarín +0,81. Proč je elasticita někdy kladná a někdy záporná? Jaký sklon má poptávka po obilninách v závislosti na ceně ryb?`,
+      s: [HW`Kladná: substituty. Dražší máslo znamená víc margarínu.`, HW`Záporná: komplementy. Dražší ryby znamenají méně ryb i obilnin, které se s nimi jedí. U zábavy a jídla: dražší jídlo sníží reálný důchod a na zábavu zbude méně.`, HW`Poptávka po obilninách v závislosti na ceně ryb je proto klesající.`],
+      r: HW`Znaménko říká, jestli jde o substituty (+), nebo komplementy (−).` }]],
+  ['Důchodová elasticita', [
+    { k: '9', t: 'Restaurace, káva a víno', q: HW`Odhadovaná důchodová elasticita v USA v 80. letech: méněcenné statky mléko −0,5, vepřové a výrobky z mouky −0,2. Nezbytnosti: káva 0, drůbež 0,3, vejce 0,37, sýry 0,4, hovězí 0,5, cigarety 0,8. Luxus: benzín 1,1, dovozová smetana 1,7, kanadské víno 1,8, zboží dlouhodobé spotřeby 1,8, dovozová drůbež 2,0, jídlo v restauraci 2,4, auta 2,5. Proč má jídlo v restauraci vyšší důchodovou elasticitu než cigarety nebo káva? Proč je poptávka po kanadském víně elastičtější než po hovězím?`,
+      s: [HW`Káva a cigarety jsou zvyk a nezbytnost: kupují se skoro stejně bez ohledu na příjem a tvoří malou část rozpočtu.`, HW`Jídlo v restauraci je luxus, který domácnost snadno nahradí vařením doma. S vyšším příjmem si ho dopřeje mnohem víc, při nižším ho omezí jako první.`, HW`Kanadské víno je dovozový, nadstandardní statek, hovězí běžné jídlo. Luxus reaguje na důchod silněji než základní potraviny.`],
+      r: HW`Nezbytnosti mají důchodovou elasticitu mezi 0 a 1, luxusní statky nad 1.` },
+    { k: '10', t: 'Statky podle elasticit', q: HW`Navrhni statky, které mají: a) vysokou cenovou i důchodovou elasticitu, b) nízkou cenovou a vysokou důchodovou elasticitu, c) nízkou cenovou i důchodovou elasticitu.`,
+      s: [HW`a) Zahraniční dovolená, jídlo v restauraci, auto určité značky: mají náhrady a jsou luxusní.`, HW`b) Luxus bez blízkých náhrad: špičková zdravotní péče, soukromé vzdělání, vzácné umění.`, HW`c) Sůl, chléb, léky na předpis, cigarety.`],
+      r: HW`Cenová elasticita závisí hlavně na substitutech, důchodová na tom, jestli jde o nezbytnost, nebo luxus.` }]],
+  ['Nabídka a poptávka na skutečných trzích', [
+    { k: '11', t: 'Nová odrůda pšenice', q: HW`Agronomové vyšlechtí odrůdu pšenice s vyššími výnosy. a) Jak se změní rovnovážná cena a množství? Postupuj třemi kroky z přednášky. b) Jak to dopadne na příjmy zemědělců, když víš, jaká je elasticita poptávky po pšenici? c) Proč tedy zemědělci novou odrůdu začnou pěstovat?`,
+      s: [HW`a) 1. Posune se nabídka (vyšší výnosy znamenají nižší náklady na tunu). 2. Doprava. 3. Cena klesne, množství vzroste.`, HW`b) Poptávka po pšenici je neelastická: cena klesne procentně víc, než vzroste množství, takže celkové příjmy zemědělců klesnou.`, HW`c) Jeden zemědělec cenu neovlivní. Když novou odrůdu zaseje, prodá víc za stejnou cenu a vydělá. Tak uvažuje každý, a když ji zasejí všichni, cena klesne a dohromady na tom budou hůř.`],
+      r: HW`Co se vyplatí jednotlivci, nemusí se vyplatit všem dohromady.` }]],
+  ['Vládní zásahy', [
+    { k: '12', u: 4 }, { k: '13', u: 5 },
+    { k: '14', t: 'Daň 30 Kč při dokonale elastické nabídce', q: HW`Poptávka \(P = 50 - 2Q\), nabídka \(P = 10\). Vláda uvalí na spotřebitele daň 30 Kč na jednotku. Spočítej: a) rovnováhu před daní, b) množství, cenu prodávajících a cenu kupujících po dani, c) příjem státu, d) ztrátu mrtvé váhy, e) nakresli.`,
+      s: [HW`a) \(50 - 2Q = 10 \Rightarrow Q = 20\), \(P = 10\).`, HW`b) Prodávající dostanou dál 10 Kč, kupující platí \(10 + 30 = 40\) Kč: \(50 - 2Q = 40 \Rightarrow Q = 5\).`, HW`c) \(30\cdot 5 = 150\) Kč.`, HW`d) \(\tfrac12\cdot 30\cdot(20 - 5) = 225\) Kč.`, HW`e) Vodorovná nabídka ve výšce 10, poptávka začíná v 50. Daň vytvoří klín mezi 10 a 40, trojúhelník ztráty leží mezi Q = 5 a Q = 20.`],
+      r: HW`Q klesne z 20 na 5, kupující platí 40 Kč a nesou celou daň. Výnos 150 Kč, ztráta 225 Kč.` },
+    { k: '15', u: 9 }, { k: '16', u: 10 }, { k: '17', u: 7 }, { k: '18', u: 6 }, { k: '19', u: 8 }]]
+];
+
+ZAD[5] = [
+  ['Teorie spotřebitele v praxi', [
+    { k: '1', t: 'Rostoucí poptávka', q: HW`Jsou všechny poptávkové křivky klesající? Nakresli případ, kdy ne, a vyznač důchodový a substituční efekt pro dva statky (například brambory a maso) při změně ceny.`,
+      s: [HW`Výjimkou je Giffenův statek: silně méněcenný statek, na který chudá domácnost dává velkou část rozpočtu (brambory).`, HW`Když brambory zdraží, substituční efekt vede ke koupi méně brambor, protože zdražily proti masu.`, HW`Důchodový efekt: domácnost zchudne, maso si už nemůže dovolit a kupuje ještě víc brambor. U méněcenného statku jde důchodový efekt proti substitučnímu.`, HW`Když důchodový efekt převáží, spotřeba brambor při zdražení vzroste a poptávka je rostoucí.`, HW`Graf (brambory vodorovně, maso svisle): rozpočtová přímka se pootočí dovnitř. Substituční efekt je posun po původní indiferenční křivce k méně bramborám, důchodový efekt přesun na nižší indiferenční křivku k více bramborám.`],
+      r: HW`Výjimka existuje: Giffenův statek. V praxi je velmi vzácný.` },
+    { k: '2', t: 'Mzda a nabídka práce', q: HW`John je překladatel na volné noze a týdně je vzhůru 100 hodin. Část času odpočívá, zbytek překládá za 50 dolarů za hodinu a vydělané peníze utratí za spotřebu. Nakresli jeho rozpočtové omezení mezi volným časem a spotřebou. Co se stane, když mzda vzroste na 60 dolarů?`,
+      s: [HW`Omezení: \(C = 50\cdot(100 - V)\), kde V jsou hodiny volna. Krajní body: 100 h volna a nulová spotřeba, nebo žádné volno a spotřeba 5 000 dolarů. Cena hodiny volna je ušlá mzda.`, HW`Při 60 dolarech se přímka otočí kolem bodu (100 h; 0) a maximum spotřeby vzroste na 6 000.`, HW`Substituční efekt: volno zdražilo, John pracuje víc.`, HW`Důchodový efekt: je bohatší a volno je normální statek, takže si ho dopřeje víc a pracuje méně.`, HW`Výsledek záleží na tom, který efekt převáží. Proto může být nabídka práce při vysokých mzdách zpětně zakřivená.`],
+      r: HW`Vyšší mzda může odpracované hodiny zvýšit i snížit.` },
+    { k: '3', t: 'Úrok a úspory', q: HW`Samův život má dvě období. V mládí vydělá 100 000 dolarů a rozdělí je na spotřebu a úspory. Ve stáří nepracuje a žije z úspor i s úrokem. Úroková míra je 10 %. Nakresli rozpočtové omezení. Co se stane, když úrok vzroste na 20 %? Rozeber substituční a důchodový efekt.`,
+      s: [HW`Omezení: \(C_2 = 1{,}1\cdot(100\,000 - C_1)\). Krajní body: všechno utratit v mládí (100 000; 0), nebo všechno uspořit (0; 110 000).`, HW`Při 20 % se přímka otočí kolem bodu (100 000; 0) a maximum ve stáří vzroste na 120 000.`, HW`Substituční efekt: spotřeba v mládí je dražší (každý utracený dolar stojí 1,2 dolaru ve stáří), Sam spoří víc.`, HW`Důchodový efekt: Sam spoří, takže ho vyšší úrok obohatí. Chce víc spotřebovat v obou obdobích, i v mládí, a spoří méně.`],
+      r: HW`Vliv úroku na úspory je nejednoznačný, záleží na tom, který efekt převáží.` },
+    { k: '4', t: 'Peníze, nebo jídlo?', q: HW`Pavel je dlouhodobě nezaměstnaný. Stát mu může dát jídlo v hodnotě 1 000 dolarů, nebo 1 000 dolarů v hotovosti. Jaké jsou výhody a nevýhody obou možností?`,
+      s: [HW`Hotovost: Pavel si koupí, co potřebuje nejvíc (nájem, oblečení i jídlo). Jeho užitek je aspoň stejný jako u jídla, často vyšší. Rozpočtová přímka se posune rovnoběžně ven.`, HW`Jídlo: kdyby Pavel za jídlo utratil méně než 1 000, je pro něj dar horší než peníze. Kdyby utratil víc, je to pro něj stejné.`, HW`Stát může dát přednost jídlu, aby peníze nešly na alkohol nebo hazard. Je to paternalismus: stát rozhoduje místo příjemce.`],
+      r: HW`Příjemce dá přednost hotovosti (nebo je mu to jedno), stát někdy volí naturálie kvůli kontrole.` }]],
+  ['Příklady', [
+    { k: '5', u: 0 }, { k: '6', u: 1 }, { k: '7', u: 2 },
+    { k: '8', t: 'Sklon indiferenční křivky a rozpočtu', q: HW`Co vyjadřuje sklon indiferenční křivky a co sklon rozpočtové přímky? Vysvětli geometrický i ekonomický význam.`,
+      s: [HW`Sklon indiferenční křivky je mezní míra substituce \(MRS = MU_X/MU_Y\): kolik Y je spotřebitel ochoten dát za další jednotku X, aby měl stejný užitek. Subjektivní ochota směnit.`, HW`Sklon rozpočtové přímky je \(-P_X/P_Y\): kolik Y musí dát na trhu za jednotku X. Objektivní směnný poměr.`, HW`V optimu se indiferenční křivka přímky dotýká, sklony se rovnají: \(MRS = P_X/P_Y\).`],
+      r: HW`Indiferenční křivka říká, jak chci měnit, rozpočet, jak můžu měnit. V optimu se to rovná.` },
+    { k: '9', t: 'Rozpočet z grafu', q: HW`Rozpočtová přímka protíná osu Y v 40 a osu X v 50, indiferenční křivka \(U_1\) se jí dotýká v bodě E. \(P_X = 20\). Urči: a) důchod, b) \(P_Y\), c) MRS v rovnováze, d) rovnici rozpočtové přímky, e) rovnici přímky, když důchod klesne na polovinu.`,
+      s: [HW`a) Celý důchod za X: \(I = 50\cdot 20 = 1\,000\).`, HW`b) \(P_Y = 1\,000/40 = 25\).`, HW`c) \(MRS = P_X/P_Y = 20/25 = 0{,}8\).`, HW`d) \(20X + 25Y = 1\,000\), tedy \(Y = 40 - 0{,}8X\).`, HW`e) \(20X + 25Y = 500\), tedy \(Y = 20 - 0{,}8X\) (rovnoběžný posun dovnitř).`],
+      r: HW`I = 1 000, P_Y = 25, MRS = 0,8.` },
+    { k: '10', u: 3 }, { k: '11', u: 4 },
+    { k: '12', t: 'Poptávka a mezní užitek', q: HW`Za jakých předpokladů je individuální poptávka totožná s křivkou mezního užitku?`,
+      s: [HW`Spotřebitel kupuje, dokud \(MU = \lambda\cdot P\), kde λ je mezní užitek peněz.`, HW`Když je mezní užitek peněz stálý (a měříme ho jako 1), platí \(P = MU\) a poptávka kopíruje křivku MU.`, HW`To přibližně platí, když statek tvoří malou část rozpočtu, takže změna jeho ceny skoro nezmění reálný důchod.`],
+      r: HW`Při stálém mezním užitku peněz (zanedbatelný důchodový efekt).` },
+    { k: '13', u: 5 },
+    { k: '14', t: 'Pravda, nebo ne', q: HW`a) Když je domácnost v rovnováze, musí se mezní užitek jednoho statku rovnat meznímu užitku ostatních. b) Co zvýší celkový užitek, zvýší i mezní užitek. c) Vzácnější statek má vyšší relativní hodnotu substituce. d) Racionální spotřebitel maximalizuje užitek v rámci rozpočtu.`,
+      s: [HW`a) Nepravda: rovnají se mezní užitky na korunu (MU/P), ne samotné MU.`, HW`b) Nepravda: celkový užitek roste, i když mezní užitek klesá, stačí, že je kladný.`, HW`c) Pravda: čeho mám málo, toho si cením víc, takže MRS vůči hojnějšímu statku je vysoká.`, HW`d) Pravda: to je definice racionálního spotřebitele.`],
+      r: HW`Pravda: c, d. Nepravda: a, b.` },
+    { k: '15', t: 'Kdy je spotřebitel v rovnováze', q: HW`Spotřebitel je v rovnováze, když: a) má z nákupu statku A stejný užitek jako z nákupu B, b) má z poslední jednotky A stejný užitek jako z poslední jednotky B, c) mu poslední koruna za A přinese stejný užitek jako poslední koruna za B, d) mu každá koruna za A přinese stejný užitek jako každá koruna za B, e) mu poslední koruny za A i B už užitek nezvýší.`,
+      s: [HW`Podmínka optima: \(MU_A/P_A = MU_B/P_B\), tedy mezní užitek poslední koruny je u obou statků stejný.`, HW`b) by platilo jen při stejných cenách, d) mluví o každé koruně (průměr), ne o poslední, e) popisuje nasycení, ne rovnováhu s rozpočtem.`],
+      r: HW`c)` },
+    { k: '16', t: 'Giffenův statek', q: HW`Co je Giffenův statek? Jaký tvar má poptávka po méněcenném a po Giffenově statku?`,
+      s: [HW`Giffenův statek je méněcenný statek, u kterého důchodový efekt převáží substituční: při zdražení se ho kupuje víc.`, HW`Běžný méněcenný statek má klesající poptávku (převáží substituční efekt), jen s růstem důchodu se ho kupuje méně.`, HW`Giffenův statek má rostoucí poptávku.`],
+      r: HW`Každý Giffenův statek je méněcenný, ale ne každý méněcenný statek je Giffenův.` },
+    { k: '17', t: 'Engelova křivka', q: HW`Nakresli Engelovu křivku statku, který je do důchodu 10 000 Kč normální, mezi 10 000 a 40 000 Kč se jeho spotřeba s důchodem nemění a nad 40 000 Kč je méněcenný.`,
+      s: [HW`Osy: množství statku vodorovně, důchod svisle.`, HW`Do 10 000 Kč křivka stoupá doprava (s důchodem roste spotřeba).`, HW`Mezi 10 000 a 40 000 Kč je svislá (stejné množství při vyšším důchodu).`, HW`Nad 40 000 Kč se stáčí doleva (s vyšším důchodem spotřeba klesá).`],
+      r: HW`Rostoucí část, svislý úsek a zpětně zakřivená část.` }]],
+  ['Navíc', [
+    { k: '18', t: 'Ekonomie závislosti', q: HW`Diskuse: jaké dopady má sociální politika vůči návykovým látkám z pohledu teorie spotřebitelské volby?`,
+      s: [HW`U návykových látek dnešní spotřeba zvyšuje mezní užitek budoucí spotřeby. Poptávka závislých je cenově málo elastická.`, HW`Spotřební daně proto vyberou hodně peněz, ale spotřebu závislých sníží jen mírně. Silněji působí na mladé a příležitostné uživatele.`, HW`Zákaz přesune trh do šedé ekonomiky: vyšší ceny, horší kvalita, kriminalita. Proto se diskutuje regulace a snižování škod.`, HW`Jde o spojení pozitivní otázky (jak lidé reagují) a normativní (má stát chránit lidi před nimi samými?).`],
+      r: HW`Neelastická poptávka závislých znamená, že daň přinese hlavně příjem státu a méně pokles spotřeby.` }]]
+];
+
+/* ---------- celé zadání seminářů 6–9 + složení s už vyřešenými úlohami ---------- */
+ZAD[6] = [
+  ['Produkční funkce', [
+    { k: '1', u: 0 },
+    { k: '2', t: 'Klesající mezní produkt a klesající výnosy', q: HW`Vysvětli vztah mezi zákonem klesajícího mezního produktu a zákonem klesajících výnosů.`,
+      s: [HW`Zákon klesajícího mezního produktu: když k fixnímu vstupu přidáváme variabilní, od určitého bodu klesá přírůstek výstupu (MP).`, HW`Klesající výnosy z variabilního vstupu jsou totéž vyjádřené na celkovém produktu: TP roste stále pomaleji.`, HW`MP je sklon TP, takže jde o dvě strany jednoho jevu. Oba platí v krátkém období, kdy je aspoň jeden vstup fixní.`],
+      r: HW`Je to stejný zákon: klesající MP znamená, že TP roste pomaleji.` },
+    { k: '3', t: 'Krátkodobá produkční funkce', q: HW`Jaká je nejdůležitější vlastnost produkční funkce v krátkém období? Jak se projeví v grafech celkového a mezního produktu? Nakresli.`,
+      s: [HW`Aspoň jeden vstup (obvykle kapitál) je fixní, proto platí klesající výnosy z variabilního vstupu.`, HW`TP nejdřív roste rychle (dělba práce), pak pomaleji, dosáhne maxima a pak může klesat.`, HW`MP nejdřív roste, maximum má v inflexním bodě TP, pak klesá a v maximu TP je nulový. AP protíná MP ve svém maximu.`],
+      r: HW`Fixní vstup znamená klesající výnosy. TP má tvar písmene S, MP a AP obráceného U.` },
+    { k: '4', u: 1 }, { k: '5', u: 2 }, { k: '6', u: 3 },
+    { k: '7', t: 'Pravda, nebo ne', q: HW`a) Když výstup roste rychleji než proporcionálně zvětšené všechny vstupy, má dlouhodobá produkční funkce rostoucí výnosy z rozsahu. b) Výrobními vstupy rozumíme služby práce, kapitálu a přírodních zdrojů. c) Při pohybu po izokvantě dolů klesá absolutní hodnota MRTS a izokvanta se zplošťuje (je konvexní). d) Zákon klesajících výnosů platí vždy v dlouhém období. e) V krátkém období jsou všechny vstupy variabilní. f) Produkční funkci lze vyjádřit slovy, tabulkou, rovnicí, grafem TP, MP nebo izokvantou.`,
+      s: [HW`a) Pravda.`, HW`b) Pravda.`, HW`c) Pravda.`, HW`d) Nepravda: zákon klesajících výnosů je krátkodobý. V dlouhém období se mluví o výnosech z rozsahu.`, HW`e) Nepravda: v krátkém období je aspoň jeden vstup fixní.`, HW`f) Pravda.`],
+      r: HW`Pravda: a, b, c, f. Nepravda: d, e.` },
+    { k: '8', t: 'Dlouhé období', q: HW`Dlouhé období je takové, ve kterém: a) jsou všechny vstupy konstantní, b) je aspoň jeden vstup konstantní, c) firmy nemohou rozšiřovat kapacitu, d) firma může měnit kapitál, ale ne práci, e) nic z toho dlouhé období nepopisuje.`,
+      s: [HW`V dlouhém období jsou všechny vstupy variabilní. Žádná z možností a) až d) to neříká (b) popisuje krátké období).`],
+      r: HW`e)` },
+    { k: '9', t: 'Definice mezního produktu', q: HW`Vstupy A, B a C vyrábějí výrobek X. Mezní produkt vstupu A je: a) přírůstek X z další jednotky A, když B a C rostou proporcionálně, b) množství A potřebné na další jednotku X, když B a C rostou proporcionálně, c) přírůstek X z další jednotky A, když B a C zůstávají stejné, d) přírůstek A z další jednotky X při stálých B a C, e) nic z toho.`,
+      s: [HW`Mezní produkt měří přírůstek výstupu z jedné další jednotky vstupu, když ostatní vstupy zůstávají stejné.`],
+      r: HW`c)` },
+    { k: '10', t: 'Posun produkční funkce', q: HW`Ve kterém případě se posunula celá produkční funkce? a) Elektrárna přejde na uhlí s vyšším obsahem síry. b) Místo uhlí začne pálit olej. c) Přejde na uhlí s nižším obsahem síry a zlepší ovzduší. d) Všechny případy. e) Žádný případ. Ve všech případech zůstávají objemy vstupů i výstupu stejné.`,
+      s: [HW`Produkční funkce je vztah mezi množstvím vstupů a výstupu. Posune se, když ze stejných vstupů vznikne jiný výstup.`, HW`Tady jsou vstupy i výstup ve všech případech stejné, mění se jen druh paliva a vedlejší dopady na ovzduší.`],
+      r: HW`e)` },
+    { k: '11', t: 'Klesající výnosy z variabilního vstupu', q: HW`Klesající výnosy z variabilního vstupu: a) má každá produkční funkce v krátkém období, b) má každá produkční funkce v dlouhém období, c) mohou nastat už od první jednotky variabilního vstupu, d) mohou platit až od určitého množství vstupu, e) správně jsou c) i d).`,
+      s: [HW`Klesající výnosy se mohou projevit hned od první jednotky (MP klesá od začátku), nebo až po počáteční fázi rostoucích výnosů.`, HW`a) je příliš silné (lineární produkční funkce klesající výnosy nemá), b) se týká dlouhého období, kde jde o výnosy z rozsahu.`],
+      r: HW`e)` },
+    { k: '12', t: 'Dokonale komplementární vstupy', q: HW`Pro každou úroveň výstupu existuje jen jedna efektivní kombinace vstupů (vstupy jsou dokonalé komplementy). a) Jak vypadá izokvanta? b) Jak se změní TP, když zvýšíme jen jeden vstup? c) Jak vypadá mapa izokvant při konstantních výnosech z rozsahu?`,
+      s: [HW`a) Izokvanta má tvar písmene L, vrchol leží na paprsku jediné efektivní kombinace (\(Q = \min(aL, bK)\)).`, HW`b) Výstup se nezmění: přidaný vstup nemá s čím pracovat, jeho MP je nula.`, HW`c) Vrcholy izokvant leží na přímce z počátku ve stejných vzdálenostech: dvojnásobek obou vstupů dá dvojnásobek výstupu.`],
+      r: HW`Izokvanty tvaru L, mezní produkt samotného vstupu je 0.` }]]
+];
+
+ZAD[7] = [
+  ['Optimum firmy', [
+    { k: '1', t: 'Nákladové optimum', q: HW`Odvoď nákladové optimum firmy (pravidlo minimalizace nákladů) ze sklonu izokvanty a izokosty. Co se s optimem stane, když (za jinak stejných podmínek) měníme celkové výdaje na vstupy?`,
+      s: [HW`Izokvanta: kombinace se stejným výstupem, sklon \(-MRTS = -MP_L/MP_K\).`, HW`Izokosta: kombinace se stejnými náklady \(wL + rK = C\), sklon \(-w/r\).`, HW`V optimu se izokvanta izokosty dotýká: \(\dfrac{MP_L}{MP_K} = \dfrac{w}{r}\), tedy \(\dfrac{MP_L}{w} = \dfrac{MP_K}{r}\).`, HW`Když se mění výdaje při stejných cenách vstupů, izokosta se posouvá rovnoběžně a body optima tvoří expanzní stezku.`],
+      r: HW`MRTS = w/r. Optima při různých výdajích leží na expanzní stezce.` },
+    { k: '2', u: 0 },
+    { k: '3', t: 'Doplň pravidlo', q: HW`Doplň: Firma, která maximalizuje zisk, vyrábí takové množství, při kterém se rovná … a … Pravidlo platí bez ohledu na … tržní struktury.`,
+      s: [HW`Mezní příjem a mezní náklady: \(MR = MC\).`, HW`Platí bez ohledu na typ tržní struktury. V dokonalé konkurenci je navíc \(MR = P\).`],
+      r: HW`MR = MC, bez ohledu na typ tržní struktury.` },
+    { k: '4', t: 'Proč MR = MC', q: HW`Vysvětli, proč se při maximálním zisku rovná mezní příjem mezním nákladům. Může tato rovnost nastat i při jiném objemu výroby?`,
+      s: [HW`Dokud \(MR > MC\), další kus přidá víc k příjmům než k nákladům a zisk roste.`, HW`Když \(MR < MC\), poslední kus zisk snižuje.`, HW`Zisk je tedy maximální tam, kde \(MR = MC\).`, HW`Rovnost může nastat i jinde: MC tvaru U může protnout MR dvakrát. Na klesající části MC je zisk minimální. Maximum je tam, kde MC protíná MR zdola.`],
+      r: HW`MR = MC je nutná podmínka. Postačující je, aby MC protínala MR zdola.` }]],
+  ['Náklady a zisk', [
+    { k: '5', t: 'Druhy nákladů', q: HW`Jsou to fixní, variabilní, nebo implicitní náklady? a) mzda vrátného, b) mzda dělníka u pásu, c) elektřina, d) spotřeba materiálu, e) nájem výrobní haly, f) zisk odpovídající práci majitele.`,
+      s: [HW`a) fixní (vrátný je placený bez ohledu na výrobu)`, HW`b) variabilní`, HW`c) variabilní (většina elektřiny se spotřebuje při výrobě, pevný paušál by byl fixní)`, HW`d) variabilní`, HW`e) fixní`, HW`f) implicitní (ušlá mzda majitele)`],
+      r: HW`Fixní: a, e. Variabilní: b, c, d. Implicitní: f.` },
+    { k: '6', t: 'Implicitní náklady', q: HW`Implicitní náklady se rovnají: a) tomu, co se musí zaplatit za nákup vstupů, b) nule, protože se neplatí, c) nákladům, které vlastník vynaložil na všechny vstupy, d) tomu, co by vstupy vynesly při nejlepším jiném použití, e) platí a) i c).`,
+      s: [HW`Implicitní náklady jsou náklady příležitosti vlastních zdrojů: nikomu se neplatí, ale přicházíme o výnos z nejlepšího jiného použití.`],
+      r: HW`d)` },
+    { k: '7', t: 'Explicitní náklady', q: HW`Explicitní náklady jsou: a) náklady, které nejde zapsat do účetnictví, b) náklady příležitosti vlastních vstupů, c) náklady, které firma reálně neplatí, d) peněžní platby za nákup nebo nájem výrobních faktorů, e) nic z toho.`,
+      s: [HW`Explicitní náklady jsou skutečné platby jiným subjektům a zapisují se do účetnictví.`],
+      r: HW`d)` },
+    { k: '8', u: 1 },
+    { k: '9', t: 'Dva druhy zisku', q: HW`Ukaž, jak dvojí pojetí nákladů vede ke dvěma druhům zisku (účetnímu a čistému ekonomickému). O jakém zisku mluvíme, když počítáme jen explicitní náklady?`,
+      s: [HW`Účetní zisk = tržby − explicitní náklady.`, HW`Ekonomický zisk = tržby − explicitní − implicitní náklady.`, HW`Když počítáme jen explicitní náklady, jde o účetní zisk.`],
+      r: HW`Jen explicitní náklady → účetní zisk, všechny náklady → ekonomický zisk.` },
+    { k: '10', t: 'Normální zisk', q: HW`Jaký je vztah mezi normálním ziskem a implicitními náklady? Co normální zisk zahrnuje?`,
+      s: [HW`Normální zisk se rovná implicitním nákladům: je to odměna, kterou by vlastní zdroje majitele vynesly jinde.`, HW`Zahrnuje ušlou mzdu majitele, ušlý úrok nebo nájem z vlastního kapitálu (peněz, budov, strojů) a odměnu za podnikatelské riziko.`],
+      r: HW`Normální zisk = implicitní náklady.` },
+    { k: '11', t: 'Jen normální zisk', q: HW`Firma má jen normální zisk (například dokonale konkurenční firma v dlouhém období). Jak velký je čistý ekonomický zisk?`,
+      s: [HW`Účetní zisk se rovná implicitním nákladům, takže ekonomický zisk = účetní zisk − implicitní náklady = 0.`],
+      r: HW`Nulový. Firma pokryje všechny náklady včetně implicitních, ale nic navíc.` },
+    { k: '12', t: 'Pravda, nebo ne', q: HW`a) Implicitní náklady se rovnají hodnotě nejhorší nerealizované alternativy. b) Křivka AFC má vždy tvar písmene S. c) Tvar a výši nákladů určují vlastnosti produkční funkce a ceny vstupů. d) MC protíná AFC v jejím minimu. e) Celkové (TC, VC, FC) a jednotkové náklady (AC, AVC, AFC, MC) nejde kreslit do jednoho grafu, protože mají jiné jednotky. f) Průměrný zisk krát objem výroby je celkový zisk. g) Průměrný příjem se rovná ceně jen v dokonalé konkurenci. h) Firma s normálním ziskem nepokrývá všechny náklady. i) Celkový zisk je rozdíl TR a TC.`,
+      s: [HW`a) Nepravda: rozhoduje nejlepší nerealizovaná alternativa.`, HW`b) Nepravda: AFC = FC/Q je klesající hyperbola.`, HW`c) Pravda.`, HW`d) Nepravda: MC protíná v minimu AC a AVC. AFC minimum nemá.`, HW`e) Pravda: celkové náklady jsou v Kč, jednotkové v Kč na kus.`, HW`f) Pravda.`, HW`g) Nepravda: při jednotné ceně je \(AR = TR/Q = P\) v každé tržní struktuře.`, HW`h) Nepravda: normální zisk znamená, že firma pokryje všechny náklady včetně implicitních.`, HW`i) Pravda.`],
+      r: HW`Pravda: c, e, f, i. Nepravda: a, b, d, g, h.` },
+    { k: '13', t: 'Proč MR = MC (opakování)', q: HW`Na listu se opakuje úloha 4: proč se při maximálním zisku rovná MR a MC a může rovnost nastat i jinde?`,
+      s: [HW`Stejné řešení jako u úlohy 4: zisk roste, dokud MR > MC, a klesá, když MR < MC.`, HW`Druhý průsečík na klesající části MC je minimum zisku.`],
+      r: HW`MR = MC v bodě, kde MC protíná MR zdola.` },
+    { k: '14', u: 2 }, { k: '15', u: 3 }, { k: '16', u: 4 }, { k: '17', u: 5 }]]
+];
+
+ZAD[8] = [
+  ['Nákladové funkce', [
+    { k: '1', u: 0 }, { k: '2', u: 1 },
+    { k: '3', t: 'Kde je minimum AC nejblíž počátku', q: HW`Při tradičním tvaru AC: u které výroby bude minimum AC nejblíž počátku? a) auta, b) ocelové ingoty, c) ledničky, d) luxusní klobouky na zakázku, e) pivní lahve.`,
+      s: [HW`Minimum AC je blízko počátku, když jsou fixní náklady malé a úspory z rozsahu se rychle vyčerpají: malosériová ruční výroba.`, HW`Auta, ocel, ledničky a lahve mají velké fixní náklady a velké úspory z rozsahu, takže minimum AC leží až u velkých objemů.`],
+      r: HW`d)` },
+    { k: '4', u: 2 },
+    { k: '5', t: 'Co vždy platí o nákladových křivkách', q: HW`Které tvrzení vždy platí při tradičních tvarech křivek? a) Minimum MC leží dál od počátku než minimum AC. b) Minimum AVC leží dál od počátku než minimum AC. c) AVC a AC se s rostoucím Q přibližují. d) Když je MC pod AC, AC musí růst. e) AFC protíná MC ve svém maximu.`,
+      s: [HW`a) Neplatí: minimum MC je blíž počátku.`, HW`b) Neplatí: minimum AVC je blíž počátku než minimum AC.`, HW`c) Platí: rozdíl \(AC - AVC = AFC = FC/Q\) s růstem Q klesá.`, HW`d) Neplatí: když je MC pod AC, AC klesá.`, HW`e) Neplatí: AFC je klesající a maximum nemá.`],
+      r: HW`c)` },
+    { k: '6', u: 3 }, { k: '7', u: 4 }, { k: '8', u: 5 }]]
+];
+
+ZAD[9] = [
+  ['Dokonalá konkurence', [
+    { k: '1', u: 0 },
+    { k: '2', t: 'Stavební firma z grafu', q: HW`Graf ukazuje AC a MC dokonale konkurenční stavební firmy. AC má minimum 1 500 při 60 m², kde ji protíná MC. Při 65 m² je MC = 2 500 a AC = 1 800. Tržní cena odpovídá úrovni 2 500 (v textu listu je uvedeno 50 dolarů za m², graf ale pracuje s hodnotou 2 500). Zakresli individuální poptávku a urči: a) krátkodobý výstup, b) zisk na jednotku, c) celkový zisk, d) co se stane v dlouhém období, e) dlouhodobý výstup.`,
+      s: [HW`Individuální poptávka firmy v DK je vodorovná přímka ve výšce ceny 2 500.`, HW`a) \(P = MC\) při 65 m².`, HW`b) \(P - AC = 2\,500 - 1\,800 = 700\) na m².`, HW`c) \(700\cdot 65 = 45\,500\).`, HW`d) Kladný ekonomický zisk přiláká do odvětví nové firmy, nabídka vzroste a cena klesne.`, HW`e) Cena klesne na minimum AC (1 500) a firma bude stavět 60 m² s nulovým ekonomickým ziskem.`],
+      r: HW`Krátkodobě 65 m² se ziskem 45 500, dlouhodobě 60 m² za cenu 1 500 a nulový zisk.` },
+    { k: '3', u: 1 },
+    { k: '4', t: 'Firma z grafu nákladů', q: HW`Graf ukazuje MC, AC, AVC a poptávku dokonale konkurenční firmy (vodorovně ve výšce 70 Kč). Odečti z grafu: MC = 70 při q = 20, AC(20) = 50, AVC(20) = 38, minimum AC 45 při q = 18, minimum AVC 30 při q = 13, minimum MC 25 při q = 8. Urči: a) rovnovážný výstup, b) TR, c) TC, d) zisk, e) cenu a výstup v dlouhém období, f) výstup při ceně 25 Kč v krátkém a dlouhém období, g) fixní náklady, když firma vyrábí q = 19.`,
+      s: [HW`a) \(P = MC = 70 \Rightarrow q = 20\).`, HW`b) \(TR = 70\cdot 20 = 1\,400\).`, HW`c) \(TC = AC\cdot q = 50\cdot 20 = 1\,000\).`, HW`d) \(\pi = 1\,400 - 1\,000 = 400\).`, HW`e) V dlouhém období cena klesne na minimum AC: \(P = 45\), \(q = 18\).`, HW`f) 25 Kč je pod minimem AVC (30): v krátkém období firma zavře (q = 0), v dlouhém z odvětví odejde.`, HW`g) \(FC = (AC - AVC)\cdot q = (50 - 38)\cdot 20 = 240\). Fixní náklady na výstupu nezávisí, takže i při q = 19 jsou 240.`],
+      r: HW`q = 20, zisk 400. Dlouhodobě P = 45 a q = 18. FC = 240.` },
+    { k: '5', u: 2 },
+    { k: '6', t: 'Počet firem v dlouhém období', q: HW`Všechny firmy na trhu mají stejné náklady: minimum AC je 10 Kč při q = 10 (tam ji protíná MC), minimum AVC 5 Kč při q = 7. Tržní poptávka je přímka: při ceně 15 se poptává 500, při 10 se poptává 1 000 a při 5 se poptává 1 500 kusů. Kolik firem zajistí dlouhodobou rovnováhu?`,
+      s: [HW`V dlouhém období je cena rovna minimu AC: \(P = 10\) a každá firma vyrábí 10 kusů.`, HW`Při ceně 10 se na trhu poptává 1 000 kusů.`, HW`Počet firem: \(1\,000/10 = 100\).`],
+      r: HW`100 firem.` },
+    { k: '7', t: 'Proč nebrat dodatečnou zakázku', q: HW`Dokonale konkurenční stavební firma ročně zastaví 100 000 m² za rovnovážnou cenu 50 dolarů za m² a maximalizuje zisk (cena se rovná MC při 100 000 m²). Mohla by nabídnout další práci a stavět 110 000 m². Ceny i technologie se nemění. Proč to neudělá, i když by její celkový příjem při 110 000 m² převýšil celkové náklady?`,
+      s: [HW`Za 100 000 m² je MC vyšší než cena 50 dolarů: každý další m² stojí víc, než přinese.`, HW`Zisk při 110 000 m² by byl sice kladný, ale menší než při 100 000 m².`, HW`Rozhoduje mezní úvaha (MR = MC), ne to, jestli je celkový zisk kladný.`],
+      r: HW`Dodatečná práce by zisk snížila, přestože by zůstal kladný.` },
+    { k: '8', t: 'Platí, nebo neplatí', q: HW`a) Dokonale konkurenční firma se vždy snaží vyrábět v minimu AC. b) Když jsou VC trvale vyšší než TR, firma má z odvětví odejít. c) Firmy pod bodem zvratu mohou krátkodobě pokračovat v naději, že jiné firmy odejdou a cena vzroste. d) Úplná podmínka rovnováhy dokonale konkurenčního odvětví je P = AR = MR = MC. e) Firmy v DK vyrábějí homogenní produkt. f) Normální zisk znamená nulový ekonomický zisk. g) V dlouhém období mají firmy v DK jen normální zisk. h) Firma v DK může v dlouhém období výjimečně mít kladný ekonomický zisk. i) Dokonalá informovanost je nutným předpokladem dokonalé konkurence.`,
+      s: [HW`a) Neplatí: vyrábí, kde P = MC. Minimum AC je jen v dlouhodobé rovnováze.`, HW`b) Platí: když tržby nepokryjí ani variabilní náklady, je lepší skončit.`, HW`c) Platí: mezi bodem zvratu a bodem uzavření pokryje VC a část FC.`, HW`d) Neplatí: úplná podmínka zahrnuje i \(P = \min AC\).`, HW`e) Platí.`, HW`f) Platí.`, HW`g) Platí.`, HW`h) Neplatí: volný vstup zisk vždy srazí na nulu.`, HW`i) Platí.`],
+      r: HW`Platí: b, c, e, f, g, i. Neplatí: a, d, h.` },
+    { k: '9', t: 'Přebytek při dokonale elastické poptávce', q: HW`Jak velký je přebytek spotřebitele při dokonale elastické poptávce?`,
+      s: [HW`Poptávka je vodorovná ve výšce ceny: každý kupující platí přesně tolik, kolik je ochoten zaplatit.`, HW`Mezi poptávkou a cenou proto není žádná plocha.`],
+      r: HW`Nulový.` },
+    { k: '10', u: 3 }]],
+  ['Monopol', [
+    { k: '11', u: 4 }, { k: '12', u: 5 }, { k: '13', u: 6 },
+    { k: '14', t: 'Ztrátový monopol', q: HW`Může se stát, že absolutní monopol musí zavřít, protože je ve ztrátě? Pokud ano, nakresli to (krátké období). Může být monopol ve ztrátě dlouhodobě?`,
+      s: [HW`Ano. Monopol nemá zisk zaručený: když je poptávka nízko, může AC ležet nad poptávkou při každém výstupu.`, HW`Graf: poptávka (AR) leží celá pod AC. Monopol zvolí MR = MC, ale cena z poptávky je pod AC, takže je ve ztrátě.`, HW`V krátkém období vyrábí dál, pokud cena pokryje AVC. Jinak zavře.`, HW`V dlouhém období ve ztrátě nezůstane: změní kapacitu, nebo z trhu odejde.`],
+      r: HW`V krátkém období ano, v dlouhém ne.` },
+    { k: '15', u: 7 }, { k: '16', u: 8 }]],
+  ['Monopolistická konkurence a oligopol', [
+    { k: '17', u: 9 }, { k: '18–19', u: 10 },
+    { k: '20', t: 'Proč studovat dokonalou konkurenci', q: HW`Proč se modelem dokonalé konkurence vůbec zabýváme, když je to nereálná abstrakce?`,
+      s: [HW`Je to měřítko: ukazuje efektivní trh (P = MC, nulový ekonomický zisk, žádná ztráta mrtvé váhy).`, HW`Skutečné trhy se s ním porovnávají, a tak se měří, o kolik je monopol nebo oligopol méně efektivní.`, HW`Některé trhy se mu blíží: zemědělské komodity, akciové burzy, měnový trh.`, HW`Na jednoduchém modelu se dá pochopit základní logika: nabídka firmy, vstup a odchod z odvětví.`],
+      r: HW`Nereálný model je užitečný jako ideál, se kterým se srovnává realita.` },
+    { k: '21', t: 'Voda, koňak a paradox hodnoty', q: HW`Porovnej přebytek spotřebitele u levného a dostupného statku (voda) a u vzácného a drahého statku (koňak). Souvisí to s paradoxem hodnoty?`,
+      s: [HW`Vody kupujeme hodně, takže mezní užitek poslední jednotky je nízký, a nízká je i cena. Celkový užitek a přebytek spotřebitele jsou ale obrovské: za první litry bychom dali cokoli.`, HW`Koňaku kupujeme málo, mezní užitek i cena jsou vysoké, ale celkový přebytek je malý.`, HW`Paradox hodnoty (voda a diamanty): cena odpovídá meznímu, ne celkovému užitku.`],
+      r: HW`Levné nezbytnosti mají velký přebytek spotřebitele, přestože je jejich cena nízká.` }]]
+];
+
+/* složení: úlohy v pořadí listu, každá ví, do které části patří */
+const ZAD_UNUSED = [];
+SEMS.forEach(S => {
+  const z = ZAD[S.n]; if (!z) return;
+  const old = S.ulohy, used = new Set();
+  S.ulohy = z.flatMap(([sec, items]) => items.map(it => { if (it.u != null) used.add(it.u); return Object.assign({}, it.u != null ? old[it.u] : {}, it, { sec }); }));
+  old.forEach((u, i) => { if (!used.has(i)) ZAD_UNUSED.push(`${S.n}: ${u.t}`); });
+});
+window.zadCheck = () => [...ZAD_UNUSED, ...SEMS.flatMap(S => S.ulohy.filter(u => !u.q || !u.s || !u.r).map(u => `${S.n}/${u.k}: neúplná`))];
 
 /* ---------- Písemky minulých let ----------
    Staré písemky z e-klubu (složka zkouška): sken „Test P – úvod, mikroekonomie“ (2004, 40 otázek)
@@ -5565,7 +6222,7 @@ const glKnown = () => store.get('gk', {});
 
 const NAV = [
   { id: 'teorie', l: 'Teorie', sub: () => [['teorie', 'Všechny přednášky', 'Přehled 1–10 s grafy'], ...LECT.map(([n, t]) => ['teorie-l' + n, `${n}. ${t}`, THEORY[n - 1].short]), ['tahak', 'Tahák vzorců', 'Všechny vzorce na jedné stránce'], ['zkratky', 'Zkratky a značky', 'Co znamená MC, AC, PPF…']] },
-  { id: 'kviz', l: 'Kvíz' }, { id: 'priklady', l: 'Příklady' }, { id: 'seminare', l: 'Semináře' }, { id: 'testy', l: 'Testy', sub: () => [['testy', 'Cvičné testy', `${N_TESTS} testů jako u zkoušky`], ['pisemky', 'Písemky minulých let', 'staré písemky z e-klubu se stopkami']] }, { id: 'karticky', l: 'Kartičky' }, { id: 'terminy', l: 'Termíny' }
+  { id: 'kviz', l: 'Kvíz' }, { id: 'priklady', l: 'Příklady' }, { id: 'seminare', l: 'Semináře', sub: () => [['seminare', 'Všechny semináře', 'Přehled seminářů 1–9'], ...SEMS.map(x => ['seminare-' + x.n, `${x.n}. ${x.title}`, semPl(x.ulohy.length, 'úloha ze zadání', 'úlohy ze zadání', 'úloh ze zadání') + ' · ' + semPl(x.fams.length, 'typ příkladů', 'typy příkladů', 'typů příkladů')])] }, { id: 'testy', l: 'Testy', sub: () => [['testy', 'Cvičné testy', `${N_TESTS} testů jako u zkoušky`], ['pisemky', 'Písemky minulých let', 'staré písemky z e-klubu se stopkami']] }, { id: 'karticky', l: 'Kartičky' }, { id: 'terminy', l: 'Termíny' }
 ];
 const navCur = v => isTestView(v) || v === 'pisemky' ? 'testy' : v === 'tahak' || v === 'zkratky' ? 'teorie' : v.split('-')[0];
 function renderNav() {
@@ -5627,13 +6284,13 @@ function viewHome() {
   const fresh = !qn && !td && !gk;
   const stats = fresh ? band('', `<div class="row-h"><h2 class="h2">${chips ? 'Pokračuj, kde jsi skončil(a)' : 'Kde začít'}</h2></div>${chips ? `<div class="chips">${chips}</div>` : `<p class="lead">Projdi první přednášku a pak si ji ověř v kvízu. Tady se potom ukáže tvůj pokrok.</p><div class="ctas"><button class="pill" data-go="teorie-l1">1. ${THEORY[0].short}</button><button class="more" data-go="kviz">Kvíz</button></div>`}`) : band('', `<div class="stats"><div class="stat"><b>${qn}</b><span>z ${QB.length} otázek kvízu umíš (naposledy správně)</span></div><div class="stat"><b>${td}</b><span>z ${N_TESTS} cvičných testů hotovo</span></div><div class="stat"><b>${gk}</b><span>z ${GLOSS.length} pojmů umíš</span></div></div>${chips ? `<div class="chips">${chips}</div>` : ''}`);
   const tiles = band('alt', `<h2 class="h2">Jak se připravit</h2><div class="tiles">
-<button class="tile dark" data-go="teorie"><span class="eyebrow">1 · Pochop</span><h3 class="h2">Teorie s grafy</h3><p>10 přednášek vlastními slovy. Posuvníky ukážou, co dělá daň, strop, monopol nebo pokles ceny.</p><span class="more">Otevřít teorii</span></button>
-<button class="tile" data-go="kviz"><span class="eyebrow">2 · Procvič</span><h3 class="h2">Kvíz</h3><p>${QB.length} otázek s výběrem odpovědi a vysvětlením, proč je správná ta správná a proč ostatní ne.</p><span class="more">Spustit kvíz</span></button>
-<button class="tile" data-go="priklady"><span class="eyebrow">3 · Spočítej</span><h3 class="h2">Příklady</h3><p>${FAM_IDS.length} typů výpočtů z cvičení (elasticita, daň, náklady, monopol…) s nekonečnem variant a postupem.</p><span class="more">K příkladům</span></button>
-<button class="tile" data-go="seminare"><span class="eyebrow">Semináře</span><h3 class="h2">Početní semináře</h3><p>Semináře 1–9: vzorce v kostce, postup, vyřešené úlohy ze zadání a nové příklady na procvičení.</p><span class="more">K seminářům</span></button>
-<button class="tile" data-go="testy"><span class="eyebrow">4 · Ověř</span><h3 class="h2">Cvičné testy</h3><p>${N_TESTS} testů po ${T_CONCEPT + T_NUM} otázkách na ${T_MIN} minut. Výsledky a statistiky zůstanou v prohlížeči.</p><span class="more">K testům</span></button>
-<button class="tile" data-go="karticky"><span class="eyebrow">Slovníček</span><h3 class="h2">Kartičky česky ↔ anglicky</h3><p>${GLOSS.length} pojmů s krátkou definicí. Hodí se i na anglické texty a nepovinné čtení.</p><span class="more">Kartičky</span></button>
-<button class="tile" data-go="tahak"><span class="eyebrow">Před testem</span><h3 class="h2">Tahák vzorců</h3><p>Všechny vzorce z přednášek 1–10 na jedné stránce, seřazené podle přednášek.</p><span class="more">Otevřít tahák</span></button></div>`);
+<button class="tile dark" data-go="teorie"><span class="eyebrow">1 · Pochop</span><h3 class="h3 tile-t">Teorie s grafy</h3><p>10 přednášek vlastními slovy. Posuvníky ukážou, co dělá daň, strop, monopol nebo pokles ceny.</p><span class="more">Otevřít teorii</span></button>
+<button class="tile" data-go="kviz"><span class="eyebrow">2 · Procvič</span><h3 class="h3 tile-t">Kvíz</h3><p>${QB.length} otázek s výběrem odpovědi a vysvětlením, proč je správná ta správná a proč ostatní ne.</p><span class="more">Spustit kvíz</span></button>
+<button class="tile" data-go="priklady"><span class="eyebrow">3 · Spočítej</span><h3 class="h3 tile-t">Příklady</h3><p>${FAM_IDS.length} typů výpočtů z cvičení (elasticita, daň, náklady, monopol…) s nekonečnem variant a postupem.</p><span class="more">K příkladům</span></button>
+<button class="tile" data-go="seminare"><span class="eyebrow">Semináře</span><h3 class="h3 tile-t">Početní semináře</h3><p>Semináře 1–9: vzorce v kostce, postup, celé zadání s řešením a nové příklady na procvičení.</p><span class="more">K seminářům</span></button>
+<button class="tile" data-go="testy"><span class="eyebrow">4 · Ověř</span><h3 class="h3 tile-t">Cvičné testy</h3><p>${N_TESTS} testů po ${T_CONCEPT + T_NUM} otázkách na ${T_MIN} minut. Výsledky a statistiky zůstanou v prohlížeči.</p><span class="more">K testům</span></button>
+<button class="tile" data-go="karticky"><span class="eyebrow">Slovníček</span><h3 class="h3 tile-t">Kartičky česky ↔ anglicky</h3><p>${GLOSS.length} pojmů s krátkou definicí. Hodí se i na anglické texty a nepovinné čtení.</p><span class="more">Kartičky</span></button>
+<button class="tile" data-go="tahak"><span class="eyebrow">Před testem</span><h3 class="h3 tile-t">Tahák vzorců</h3><p>Všechny vzorce z přednášek 1–10 na jedné stránce, seřazené podle přednášek.</p><span class="more">Otevřít tahák</span></button></div>`);
   return hero + stats + tiles;
 }
 
@@ -5833,7 +6490,7 @@ function viewProblems(id) {
   return band('', `<div class="qnav"><button class="chip" data-go="priklady">← Všechny typy</button><a class="more" href="#teorie-l${f.l}" data-go="teorie-l${f.l}">Výklad: přednáška ${f.l}, ${THEORY[f.l - 1].title}</a></div><h1 class="h1" style="font-size:36px">${f.title}</h1>
 ${items.map((p, k) => `<article class="q"><div class="q-h"><span class="tag">${id}.${b * 6 + k + 1}</span></div><div class="q-t">${p.task}</div>
 <div class="numin"><input type="text" inputmode="decimal" placeholder="Tvůj výsledek" aria-label="Výsledek" id="in-${id}-${k}" data-ans="${p.ans}" data-dp="${p.dp ?? 2}"><button class="pill sm" data-chk>Zkontrolovat</button><span class="chk-out small"></span></div>
-<details><summary class="more">Postup řešení</summary><div class="sol"><ol>${p.sol.map(s => `<li>${s}</li>`).join('')}</ol><p><b>Výsledek: ${num(p.ans, p.dp ?? 2)}${p.unit ? ' ' + p.unit : ''}</b></p></div></details></article>`).join('')}
+<details><summary class="more">Postup řešení</summary>${solHTML(p)}</details></article>`).join('')}
 <div class="qnav"><button class="pill ghost" data-go="teorie-l${f.l}">Teorie k přednášce ${f.l}</button><button class="pill" data-more>Dalších 6 příkladů</button></div>`, 'narrow');
 }
 function checkNum(btn) {
