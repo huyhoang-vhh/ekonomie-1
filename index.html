@@ -1599,6 +1599,7 @@ mjx-container.fx:hover, mjx-container.fx:focus-visible { background: color-mix(i
 .pfrow { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 14px 0 4px; }
 .pfrow figure { margin: 0; flex: 0 1 calc(50% - 7px); max-width: 150px; min-width: 0; text-align: center; }
 .pfrow.one figure { flex-basis: 100%; max-width: 260px; }
+.pfrow.wide figure { flex-basis: 100%; max-width: 380px; }
 .pf { display: block; width: 100%; height: auto; color: var(--ink); overflow: visible; }
 .pf path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .pf .pf-ax { stroke-width: 1.2; opacity: .55; }
@@ -1608,6 +1609,8 @@ mjx-container.fx:hover, mjx-container.fx:focus-visible { background: color-mix(i
 .pf circle { fill: currentColor; }
 .pfrow figcaption { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
 .q-t .tbl { margin: 12px 0 4px; }
+.tbl.tight th, .tbl.tight td { padding: 8px 6px; text-align: center; font-variant-numeric: tabular-nums; }
+.tbl.tight td:first-child, .tbl.tight th:first-child { text-align: left; padding-left: 12px; }
 
 </style>
 
@@ -4133,7 +4136,7 @@ window.selfTest = function (seeds = 60) {
 };
 
 /* ---------- Písemky minulých let ----------
-   Dvě staré písemky z e-klubu (složka zkouška): sken „Test P – úvod, mikroekonomie“ (2004, 40 otázek)
+   Staré písemky z e-klubu (složka zkouška): sken „Test P – úvod, mikroekonomie“ (2004, 40 otázek)
    a „Cvičný test Ekonomie I“ (2005, 35 otázek, s klíčem). Pořadí a myšlenka otázek odpovídají originálu,
    text je přepsaný vlastními slovy, obrázky překreslené. Formát položky jako v QB:
    [přednáška, otázka, možnosti, správná, proč, příznak ('' | 'm' mimo letošní přednášky | 'c' početní), {možnost: proč ne}] */
@@ -4539,10 +4542,94 @@ const PAPER_2006 = [
     ['Ceny reagují na všechny informace, i neekonomické (volby, katastrofy).', 'Očekávání se v čase mění a ceny s nimi.', null, 'Pravda o ocenění kapitálu, ale tohle teorie efektivního trhu netvrdí.', 'Platí c).'], 'm')
 ];
 
+/* Otázky ke grafům: starý seminář 11 (graf MC, AC, AR firmy v DK), seminář 9 (tabulka nákladů farmy a posuny křivek)
+   a otázky s obrázkem ze souboru eko_otazky. Grafy překreslené, čísla z originálu přepočítaná. */
+const G_DK = `<div class="pfrow wide"><figure><svg viewBox="0 0 240 172" class="pf" role="img" aria-label="Firma v dokonalé konkurenci. Vodorovná přímka AR ve výšce B. Křivka AC tvaru U má minimum W nad bodem H ve výšce E. Křivka MC začíná nad G ve výšce F, prochází minimem W a protíná AR v bodě Q nad J. Nad J leží na AC bod V ve výšce D. AC protíná AR v bodě S nad K. Bod P leží na AR nad H."><path class="pf-ax" d="M24 6V150H232"/><path class="pf-d" d="M24 80H170M24 105H120M24 135H60M60 135V150M120 50V150M170 50V150M194 50V150"/><path d="M24 50H226"/><path d="M32 27.6Q120 182.4 208 27.6"/><path d="M60 135Q122.5 124.2 185 28.2"/><circle cx="120" cy="50" r="2.3"/><circle cx="170" cy="50" r="2.3"/><circle cx="194" cy="50" r="2.3"/><circle cx="170" cy="80" r="2.3"/><circle cx="120" cy="105" r="2.3"/><text x="13" y="54">B</text><text x="13" y="84">D</text><text x="13" y="109">E</text><text x="13" y="139">F</text><text x="15" y="162">0</text><text x="57" y="162">G</text><text x="117" y="162">H</text><text x="167" y="162">J</text><text x="191" y="162">K</text><text x="113" y="44">P</text><text x="163" y="44">Q</text><text x="197" y="63">S</text><text x="175" y="85">V</text><text x="123" y="118">W</text><text x="170" y="20">MC</text><text x="204" y="20">AC</text><text x="212" y="63">AR</text><text x="30" y="10">AR, AC, MC</text><text x="232" y="168" text-anchor="end">q</text></svg></figure></div>`;
+const G_INTRO = `Graf ukazuje mezní náklady MC, průměrné náklady AC a průměrný příjem AR firmy v dokonalé konkurenci, která maximalizuje zisk.`;
+const FARM = `<div class="tbl tight"><table><thead><tr><th>q (t)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody><tr><td>L</td><td>0</td><td>6</td><td>11</td><td>15</td><td>21</td><td>31</td><td>45</td><td>63</td></tr></tbody></table></div>`;
+const FARM_TXT = `Farma má 15 jednotek půdy (12 Kč za jednotku, v krátkém období pevné) a najímá pracovníky za 5 Kč. Tabulka říká, kolik pracovníků L potřebuje na výstup q tun pšenice.`;
+const FARM_FIG = PF.row([PF.fig('', 'průměrné náklady AC klesají až k minimu kolem 5 t a pak mírně rostou; mezní náklady MC nejdřív lehce klesají, od 3 t rychle rostou a protínají AC mezi 5 a 6 t', `${PF.p('M42 9.5L56 29L70 37.3L84 39.8L98 39.5L112 37.6')}${PF.p('M21 62L35 65L49 68L63 62L77 50L91 38L105 26', 'pf-d')}<text x="114" y="33">AC</text><text x="96" y="20">MC</text><text x="81" y="91">5</text><text x="53" y="91">3</text>`, ['q (t)', 'Kč'])], true);
+const PF_LIN = 'M14 12L110 80';
+const PAPER_GRAFY = [
+  PQ(9, `${G_INTRO} Kolik bude firma vyrábět?\n${G_DK}`,
+    ['0G', '0H', '0J', '0K', 'bez křivky AVC to určit nejde'], 2,
+    `V dokonalé konkurenci je cena daná a \\(MR = AR = p\\). Zisk je největší tam, kde \\(MR = MC\\), tedy v průsečíku Q přímky AR s rostoucí částí MC. Pod ním leží J.`,
+    ['V G jsou mezní náklady (výška F) hluboko pod cenou B. Každý další kus přidá zisk, takže se vyplatí vyrábět víc.', 'H je minimum AC (bod W). Firma nemaximalizuje průměrnou efektivnost, ale zisk, a v H je MC pořád pod cenou.', null, 'V K je cena rovna AC, takže zisk je nulový. Mezi J a K už každý další kus stojí víc (MC), než kolik vynese (p).', 'Cena B je nad AC, firma je v zisku a vyrábí. AVC je potřeba jen k rozhodnutí, zda zavřít při ztrátě.']),
+  PQ(9, `${G_INTRO} Za jakou cenu bude firma prodávat?\n${G_DK}`,
+    ['0F', '0E', '0D', '0B', 'QV'], 3,
+    `Firma v dokonalé konkurenci cenu přebírá z trhu. Je to výška přímky AR, tedy 0B, při jakémkoli výstupu.`,
+    ['0F je výška MC nad G, ne cena.', '0E je minimum průměrných nákladů. Taková by byla cena v dlouhodobé rovnováze, ne teď.', '0D jsou průměrné náklady při optimálním výstupu 0J, ne cena.', null, 'QV je rozdíl ceny a AC, tedy zisk na jeden kus, ne cena.']),
+  PQ(9, `${G_INTRO} Jak vysoké budou průměrné náklady při výstupu, který maximalizuje zisk?\n${G_DK}`,
+    ['PH', 'VJ', 'SK', 'QJ', 'WH'], 1,
+    `Optimální výstup je 0J. Průměrné náklady při něm odečteš na křivce AC přímo nad J: bod V, výška VJ (= 0D).`,
+    ['PH je výška ceny nad H, ne náklady v optimu.', null, 'SK je AC (i cena) při výstupu 0K. Firma ale vyrábí 0J.', 'QJ je výška MC (= ceny) v optimu, ne průměrné náklady.', 'WH je minimum AC při výstupu 0H. Při 0J jsou průměrné náklady vyšší.']),
+  PQ(9, `${G_INTRO} Jak vysoké budou mezní náklady při výstupu, který maximalizuje zisk?\n${G_DK}`,
+    ['WH', 'VJ', 'QJ', '0D', '0F'], 2,
+    `V optimu \\(MC = p\\). Mezní náklady čteš na křivce MC nad J, tedy v bodě Q. Jejich výška QJ je stejná jako cena 0B.`,
+    ['WH jsou mezní (i průměrné) náklady při výstupu 0H.', 'VJ jsou průměrné náklady v optimu, ne mezní.', null, '0D je výška AC v optimu, ne MC.', '0F je výška MC při výstupu 0G.']),
+  PQ(9, `${G_INTRO} Který obdélník ukazuje celkové náklady při výstupu, který maximalizuje zisk?\n${G_DK}`,
+    ['0DVJ', '0BQJ', '0BPH', '0BSK', 'DBQV'], 0,
+    `Celkové náklady jsou \\(TC = AC\\cdot q\\). Výška AC v optimu je 0D (bod V) a šířka 0J, takže jde o obdélník 0DVJ.`,
+    [null, '0BQJ je cena krát množství, tedy celkový příjem TR.', '0BPH je příjem při výstupu 0H, který firma nevolí.', '0BSK je příjem (i náklady) při výstupu 0K, kde je zisk nulový.', 'DBQV je rozdíl příjmu a nákladů, tedy zisk.']),
+  PQ(9, `${G_INTRO} Který obdélník ukazuje celkový příjem při výstupu, který maximalizuje zisk?\n${G_DK}`,
+    ['0DVJ', '0BQJ', '0BPH', '0BSK', 'DBQV'], 1,
+    `\\(TR = p\\cdot q\\): výška ceny 0B krát výstup 0J, tedy obdélník 0BQJ.`,
+    ['0DVJ jsou celkové náklady (AC krát q).', null, '0BPH je příjem při 0H, firma ale vyrábí 0J.', '0BSK je příjem při 0K.', 'DBQV je zisk, tedy příjem po odečtení nákladů.']),
+  PQ(9, `${G_INTRO} Který obdélník ukazuje zisk při výstupu, který maximalizuje zisk?\n${G_DK}`,
+    ['0DVJ', '0BQJ', '0BPH', '0BSK', 'DBQV'], 4,
+    `Zisk \\(= TR - TC = (p - AC)\\cdot q\\). Rozdíl ceny a AC je úsečka QV (výška od D do B) a šířka 0J, takže zisk je obdélník DBQV.`,
+    ['0DVJ jsou celkové náklady.', '0BQJ je celkový příjem, ještě bez odečtení nákladů.', '0BPH je příjem při výstupu 0H.', '0BSK je příjem při 0K, kde je zisk nulový.', null]),
+  PQ(9, `${G_INTRO} Při jaké ceně by firma měla nulový ekonomický zisk (bod vyrovnání)?\n${G_DK}`,
+    ['0F', '0E', '0D', '0B', 'při žádné, zisk je vždy kladný'], 1,
+    `Bod vyrovnání je \\(p = MC = \\min AC\\). Na grafu je to bod W, kde MC protíná AC v jejím minimu, ve výšce 0E. Při této ceně firma vyrobí 0H a pokryje přesně všechny náklady.`,
+    ['0F leží pod minimem AC. Firma by byla ve ztrátě (zda by vyráběla, rozhodne AVC).', null, 'Při ceně 0D by firma vyráběla víc než 0H a cena by byla nad AC, tedy v zisku.', 'Při současné ceně 0B má firma kladný zisk DBQV.', 'Klesne-li cena na 0E, zisk zmizí, takže kladný být nemusí.']),
+  PQ(8, `${FARM_TXT} Při jakém výstupu jsou průměrné náklady nejnižší?\n${FARM}${FARM_FIG}`,
+    ['3 t', '4 t', '5 t', '6 t', '7 t'], 2,
+    `\\(TC = 15\\cdot 12 + 5L = 180 + 5L\\). Průměrné náklady: 3 t → 255/3 = 85, 4 t → 285/4 = 71,25, 5 t → 335/5 = 67, 6 t → 405/6 = 67,5, 7 t → 495/7 ≈ 70,7. Minimum je při 5 t. Sedí to s grafem: mezní náklad šesté tuny (70 Kč) je nad AC = 67, takže AC odtud začne růst.`,
+    ['Při 3 t je AC = 85. Mezní náklad další tuny (30 Kč) je pod AC, takže AC ještě klesá.', 'Při 4 t je AC = 71,25. Pátá tuna stojí 50 Kč, méně než průměr, takže AC dál klesá.', null, 'Při 6 t je AC = 67,5, o kousek víc než při 5 t. Šestá tuna (70 Kč) byla dražší než průměr.', 'Při 7 t je AC ≈ 70,7. Sedmá tuna stojí 90 Kč a průměr tlačí nahoru.'], 'c'),
+  PQ(8, `${FARM_TXT} Mzda pracovníků se zdvojnásobí. Co se stane s křivkami?\n${FARM}${FARM_FIG}`,
+    ['MC i AC se posunou dolů', 'MC i AC se posunou nahoru', 'MC se posune nahoru, AC se nezmění', 'AC se posune nahoru, MC se nezmění', 'nezmění se ani jedna'], 1,
+    `Práce je tu variabilní vstup. Vyšší mzda zdraží každou další tunu (MC nahoru) a zvýší i celkové náklady při každém výstupu (AC nahoru).`,
+    ['Dražší vstup náklady nesnižuje.', null, 'AC obsahují i mzdy, takže s dražší prací rostou také.', 'MC tvoří právě mzdy dalších pracovníků, takže se posunou také.', 'Mzdy jsou součástí nákladů, nějaká křivka se posunout musí.']),
+  PQ(8, `${FARM_TXT} Cena půdy se zdvojnásobí. Co se stane s křivkami?\n${FARM}${FARM_FIG}`,
+    ['MC i AC se posunou dolů', 'MC i AC se posunou nahoru', 'MC se posune nahoru, AC se nezmění', 'AC se posune nahoru, MC se nezmění', 'nezmění se ani jedna'], 3,
+    `Půda je fixní vstup: farma jí má 15 jednotek bez ohledu na výstup. Fixní náklady vzrostou ze 180 na 360 Kč, takže AC jsou při každém výstupu vyšší. Další tuna ale stojí jen další pracovníky, takže MC zůstanou stejné.`,
+    ['Dražší vstup náklady nesnižuje.', 'MC se nemění, protože další tuna nevyžaduje další půdu.', 'Je to obráceně: fixní náklady mění AC, ne MC.', null, 'AC fixní náklady zahrnují, takže se posunou.']),
+  PQ(8, `${FARM_TXT} Produktivita půdy i práce se zdvojnásobí (ze stejných vstupů vznikne dvojnásobek pšenice). Co se stane s křivkami?\n${FARM}${FARM_FIG}`,
+    ['MC i AC se posunou dolů', 'MC i AC se posunou nahoru', 'MC se posune nahoru, AC se nezmění', 'AC se posune nahoru, MC se nezmění', 'nezmění se ani jedna'], 0,
+    `Na stejný výstup teď stačí méně vstupů, takže každá tuna i celý výstup jsou levnější. Obě křivky jdou dolů (a doprava).`,
+    [null, 'Vyšší produktivita náklady na jednotku snižuje, nezvyšuje.', 'Levnější výroba MC nezvýší.', 'AC při vyšší produktivitě klesají.', 'Stejné vstupy dají víc výstupu, takže náklady na tunu klesnou.']),
+  PQ(8, `Jsou-li mezní náklady vyšší než průměrné náklady, co udělá růst výstupu s průměrnými náklady?`,
+    ['zvýší je', 'sníží je', 'nezmění je', 'nejdřív sníží, pak zvýší', 'záleží na výši fixních nákladů'], 0,
+    `Je to pravidlo průměru: přidáš-li kus dražší, než je dosavadní průměr, průměr vzroste. Proto MC protíná AC v jejím minimu: vlevo je MC pod AC a táhne ji dolů, vpravo je nad ní a táhne ji nahoru.`,
+    [null, 'Snižují se, jen když je MC pod AC.', 'Beze změny jsou jen v bodě MC = AC (minimum AC).', 'Tohle popisuje celou křivku AC, ale při MC > AC už je firma vpravo od minima a AC jen roste.', 'Fixní náklady posunou výšku AC, ale ne směr změny. Ten určuje vztah MC a AC.']),
+  PQ(3, `Body A, B, C leží na lineární poptávce podle obrázku. Seřaď je od největší po nejmenší cenovou elasticitu.
+${PF.row([PF.fig('', 'klesající přímka poptávky D; bod C je nahoře u osy ceny, B uprostřed, A dole u osy množství', `${PF.p(PF_LIN)}<circle cx="30" cy="23.3" r="2.5"/><circle cx="62" cy="46" r="2.5"/><circle cx="86" cy="63" r="2.5"/><text x="34" y="20">C</text><text x="66" y="43">B</text><text x="90" y="58">A</text><text x="112" y="74">D</text>`, ['q', 'p'])], true)}`,
+    ['C, A, B', 'C, B, A', 'A, B, C', 'všechny body mají stejnou elasticitu', 'bez dalších údajů nelze určit'], 1,
+    `Na přímce je sklon všude stejný, ale elasticita \\(|E| = \\frac{\\Delta q}{\\Delta p}\\cdot\\frac{p}{q}\\) závisí na poměru \\(p/q\\). Nahoře (vysoká cena, malé množství) je poptávka elastická, uprostřed jednotková, dole neelastická. Pořadí je tedy C, B, A.`,
+    ['A leží nejníž, kde je poměr p/q nejmenší. Elasticita je tam nejnižší, ne prostřední.', null, 'To je obrácené pořadí: dole u osy množství je poptávka nejméně elastická.', 'Stejný sklon neznamená stejnou elasticitu. Ta se podél přímky mění od nekonečna po nulu.', 'Stačí poloha bodů na přímce, z ní plyne poměr p/q.']),
+  PQ(3, `Na obrázku jsou dvě rovnoběžné lineární poptávky, D₁ níž a D₂ výš. Jak se liší jejich cenová elasticita při stejné ceně p₀?
+${PF.row([PF.fig('', 'dvě rovnoběžné klesající přímky D₁ a D₂, D₂ leží výš; vodorovná čárkovaná čára ceny p₀ je protíná', `${PF.p('M14 30L70 80')}${PF.p('M14 10L92 80')}${PF.p('M14 50H112', 'pf-d')}<text x="72" y="76">D₁</text><text x="94" y="76">D₂</text><text x="2" y="53">p₀</text>`, ['q', 'p'])], true)}`,
+    ['mají stejnou elasticitu, protože mají stejný sklon', 'D₁ je elastičtější než D₂', 'D₂ je elastičtější než D₁', 'obě mají jednotkovou elasticitu', 'záleží na nabídce'], 1,
+    `\\(|E| = \\frac{\\Delta q}{\\Delta p}\\cdot\\frac{p}{q}\\). První zlomek mají obě přímky stejný (stejný sklon) a cena je stejná. Liší se jen q: u D₁ se při ceně p₀ prodá méně, takže poměr p/q a s ním elasticita jsou u D₁ větší.`,
+    ['Sklon určuje jen část vzorce. Elasticita závisí i na tom, kde na přímce jsi.', null, 'Je to obráceně: D₂ má při stejné ceně větší množství, takže menší p/q a menší elasticitu.', 'Jednotková elasticita je jen v jednom bodě každé přímky (v jejím středu).', 'Elasticita poptávky je vlastnost poptávky, nabídka ji neovlivní.']),
+  PQ(3, `Nabídka i poptávka se posunou svisle nahoru o stejné procento: při každém množství jsou kupující ochotni zaplatit a prodávající požadují o stejné % víc. Co se stane s rovnovážným množstvím?
+${PF.row([PF.fig('', 'poptávka D a nabídka S, nad nimi posunuté D′ a S′; nový průsečík leží přímo nad původním', `${PF.p('M20 40L104 76')}${PF.p('M20 76L104 40')}${PF.p('M20 24L104 64', 'pf-d')}${PF.p('M20 64L104 24', 'pf-d')}${PF.p('M62 44V80', 'pf-d')}<circle cx="62" cy="58" r="2.5"/><circle cx="62" cy="44" r="2.5"/><text x="106" y="79">D</text><text x="106" y="40">S</text><text x="106" y="66">D′</text><text x="106" y="24">S′</text>`, ['q', 'p'])], true)}`,
+    ['nezmění se v žádném případě', 'změní se, pokud se liší elasticita nabídky a poptávky', 'změní se jen mimo dokonalou konkurenci', 'změní se, pokud působí klesající výnosy z rozsahu', 'změní se jen při svislé poptávce nebo nabídce'], 0,
+    `V původním rovnovážném množství byla poptávková a nabídková cena stejná. Obě vzrostou o stejné procento, takže se rovnají znovu při tom samém množství. Rovnováha se posune jen svisle: cena vzroste o to procento, množství zůstane.`,
+    [null, 'Elasticity by rozhodly při různém posunu křivek. Při stejném procentu se obě ceny v původním q zvednou stejně.', 'Model nabídky a poptávky na typu konkurence tady nestojí, výsledek plyne z výšky obou křivek v původním q.', 'Výnosy z rozsahu ovlivní tvar nabídky, ale ne to, že se obě křivky v původním q zvednou stejně.', 'Svislá křivka se svislým posunem nezmění vůbec a množství zůstane také stejné.']),
+  PQ(5, `Na obrázku se dvě indiferenční křivky jednoho spotřebitele protínají v bodě X. Co o protínání indiferenčních křivek platí?
+${PF.row([PF.fig('', 'dvě klesající konvexní křivky I₁ a I₂, které se protínají v bodě X', `${PF.p('M16 10Q30 70 112 74')}${PF.p('M16 46Q50 48 112 62')}<circle cx="37" cy="48" r="2.5"/><text x="40" y="43">X</text><text x="22" y="14">I₁</text><text x="102" y="55">I₂</text>`, ['x', 'y'])], true)}`,
+    ['nikdy se neprotnou', 'mohou se protnout jen u méněcenného statku', 'mohou se protnout jen u luxusního statku', 'u spotřebitele, který maximalizuje užitek, se protnou vždy', 'mohou se protnout jen u Giffenova statku'], 0,
+    `Bod X leží na obou křivkách, takže je stejně dobrý jako všechno na I₁ i na I₂. Pak by i všechny koše na obou křivkách byly stejně dobré (tranzitivita). Jinde ale jedna křivka leží nad druhou a koš s víc obojího je lepší (nenasycenost). To je spor, takže se indiferenční křivky protnout nemohou.`,
+    [null, 'Méněcenný statek mění reakci na důchod, ne tvar preferencí. Křivky se nesmí protnout ani tady.', 'Luxusní statek popisuje důchodovou elasticitu, s protínáním křivek nesouvisí.', 'Maximalizace užitku předpokládá konzistentní preference, a ty protnutí vylučují.', 'I Giffenův statek se vysvětluje důchodovým efektem při neprotínajících se křivkách.'])
+];
+
 const PAPERS = [
   { id: '2004', short: 'Písemka 2004', title: 'Písemka P z roku 2004', sub: 'Úvod a mikroekonomie, s obrázky', min: 80, qs: PAPER_2004 },
   { id: '2005', short: 'Test 2005', title: 'Cvičný test z roku 2005', sub: 'Celá látka, k originálu existuje klíč', min: 80, qs: PAPER_2005 },
-  { id: '2006', short: 'Otázky 2006', title: 'Výběr ze starých otázek (2006)', sub: 'Mikroekonomie ze souboru eko_otazky, makro vynechané', min: 40, qs: PAPER_2006 }
+  { id: '2006', short: 'Otázky 2006', title: 'Výběr ze starých otázek (2006)', sub: 'Mikroekonomie ze souboru eko_otazky, makro vynechané', min: 40, qs: PAPER_2006 },
+  { id: 'grafy', tag: 'graf', short: 'Grafy', title: 'Otázky ke grafům ze starých seminářů', sub: 'Graf MC, AC a AR, posuny nákladových křivek, elasticita', min: 35, qs: PAPER_GRAFY }
 ];
 /* kontrola dat: index správné odpovědi v rozsahu, unikátní možnosti, vysvětlení ke každé špatné */
 window.paperCheck = () => PAPERS.flatMap(p => p.qs.map((q, k) => {
@@ -4942,7 +5029,7 @@ document.addEventListener('mouseout', e => { const f = e.target.closest && e.tar
 /* ---------- stav a navigace ---------- */
 const $view = document.getElementById('view');
 const TEST_RE = /^test-(\d+)$/;
-const PAPER_RE = /^pisemka-(\d{4})$/;
+const PAPER_RE = /^pisemka-(\d{4}|grafy)$/;
 const isTestView = v => TEST_RE.test(v) || v === 'nahodny' || PAPER_RE.test(v);
 const N_TESTS = 20, T_CONCEPT = 29, T_NUM = 6, T_MIN = 80, T_ZK = 22;
 const state = { view: 'domu', qz: null, test: null, pb: store.get('pb', 0), gl: store.get('gl', 0), card: 0, flip: false };
@@ -5269,7 +5356,7 @@ function viewTests() {
 function viewPapers() {
   return band('', `<span class="eyebrow">Písemky minulých let</span><h1 class="h1">Staré písemky nanečisto</h1><p class="lead">Skutečné písemky z e-klubu jako test se stopkami a vysvětlením ke každé možnosti.</p>
 <p class="muted small">Pořadí a myšlenka otázek odpovídají originálu, text je přepsaný vlastními slovy a obrázky jsou překreslené. Kde se klíč z e-klubu podle nás mýlí, vysvětlení to řekne. Témata, která letos v přednáškách nebyla (akcie, obligace, účetnictví), mají štítek „mimo letošní přednášky“. Originály jsou v e-klubu ve složce Zkouška.</p>`, 'center')
-    + band('alt', `<div class="tlist">${PAPERS.map(p => { const rec = testRec(p.id); return `<button class="trow" data-go="pisemka-${p.id}"><span class="tn yr">${p.id}</span><span class="tt">${p.title}<br><span class="muted small">${p.sub} · ${p.qs.length} otázek · ${p.min} min</span></span>${rec ? `<span class="ts ${rec.pct >= 60 ? 'pass' : 'fail'}">${rec.score}/${rec.n} · ${rec.pct} %</span>` : '<span class="muted small">nezačato</span>'}</button>`; }).join('')}</div>
+    + band('alt', `<div class="tlist">${PAPERS.map(p => { const rec = testRec(p.id); return `<button class="trow" data-go="pisemka-${p.id}"><span class="tn yr">${p.tag || p.id}</span><span class="tt">${p.title}<br><span class="muted small">${p.sub} · ${p.qs.length} otázek · ${p.min} min</span></span>${rec ? `<span class="ts ${rec.pct >= 60 ? 'pass' : 'fail'}">${rec.score}/${rec.n} · ${rec.pct} %</span>` : '<span class="muted small">nezačato</span>'}</button>`; }).join('')}</div>
 <div class="ctas"><button class="pill ghost" data-go="testy">Cvičné testy podle přednášek</button></div>`, 'narrow');
 }
 let timerId = null;
