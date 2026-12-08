@@ -1721,6 +1721,10 @@ details.semr > summary:hover { background: var(--btn-2h); }
   .has-dd > .nv-b { padding-right: 6px; }
 }
 mjx-container.fx { padding-block: 3px; margin-block: -3px; }
+/* grafy ze zadání seminářů: bez vlastní karty (jsou uvnitř karty úlohy) */
+.semfig { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.semfig .fg { display: block; width: 100%; max-width: 560px; height: auto; background: var(--fbg); border-radius: 14px; }
+.semfig figcaption { font-size: 14px; color: var(--ink-2); line-height: 1.45; }
 
 </style>
 
@@ -4963,7 +4967,7 @@ function viewSeminar(n) {
   const kostka = `<section class="lsec" id="sm-k"><h2 class="h2 sh">V kostce</h2><div class="semf">${S.kostka.map(([a, d]) => `<div class="semf-i"><span>${a}</span><div>${d}</div></div>`).join('')}</div></section>`;
   const postup = `<section class="lsec" id="sm-s"><h2 class="h2 sh">Postup</h2><ol class="semsteps">${S.postup.map(x => `<li><span>${x}</span></li>`).join('')}</ol>
 <div class="note warn"><b>Na co si dát pozor</b><ul>${S.pozor.map(x => `<li>${x}</li>`).join('')}</ul></div></section>`;
-  const card = (u, k) => `<article class="semu" id="sm-u${k + 1}"><div class="semu-h"><span class="semu-n">Úloha ${u.k || k + 1}</span><${ht} class="semu-t">${u.t}</${ht}></div><div class="semu-q">${u.q}</div>
+  const card = (u, k) => `<article class="semu" id="sm-u${k + 1}"><div class="semu-h"><span class="semu-n">Úloha ${u.k || k + 1}</span><${ht} class="semu-t">${u.t}</${ht}></div><div class="semu-q">${u.q}</div>${u.g ? `<figure class="semfig">${u.g()}${u.gc ? `<figcaption>${u.gc}</figcaption>` : ''}</figure>` : ''}
 <details class="semr"><summary>Ukázat řešení</summary><ol class="semsol">${u.s.map(x => `<li>${x}</li>`).join('')}</ol><p class="semres"><b>Výsledek</b><span>${u.r}</span></p></details></article>`;
   const ulohy = `<section class="lsec" id="sm-z"><h2 class="h2 sh">Celé zadání semináře</h2><p class="muted">Všechny úlohy z listu ve stejném pořadí a s jeho číslováním. Zadání je přeformulované vlastními slovy. Zkus to nejdřív sám, pak si otevři řešení.</p>
 ${multi ? secs.map(sec => `<div class="semsec"><h3 class="h3 semsec-h">${sec}</h3>${S.ulohy.map((u, k) => u.sec === sec ? card(u, k) : '').join('')}</div>`).join('') : S.ulohy.map(card).join('')}</section>`;
@@ -5020,7 +5024,7 @@ ZAD[2] = [
     { k: '7', t: 'Co je na osách PPF', q: HW`Co se měří na osách při kreslení PPF?`,
       s: [HW`Na osách jsou množství dvou statků (nebo skupin statků) vyrobená za určité období, například potraviny a oděvy, nebo spotřební a kapitálové statky.`, HW`Ceny ani množství zdrojů na osách nejsou. Zdroje a technologie jsou dané a určují, kde PPF leží.`],
       r: HW`Fyzická množství dvou vyráběných statků.` },
-    { k: '8', t: 'Bohatá a chudá ekonomika', q: HW`Na obrázku jsou dvě konkávní PPF: vnitřní s bodem A a vnější s bodem B, který leží výš. Vodorovně jsou základní (nezbytné) statky, svisle luxusní. Který bod patří bohaté a který chudé ekonomice? Dá se z tvaru a polohy PPF usuzovat na bohatství země?`,
+    { k: '8', t: 'Bohatá a chudá ekonomika', q: HW`Graf ukazuje dvě PPF, vnitřní s bodem A a vnější s bodem B. Vodorovně jsou základní (nezbytné) statky, svisle luxusní. Který bod patří bohaté a který chudé ekonomice? Dá se z tvaru a polohy PPF usuzovat na bohatství země?`,
       s: [HW`B leží na vnější PPF: ekonomika má víc zdrojů nebo lepší technologii a může vyrobit víc obou statků. Navíc v B vyrábí hodně luxusních statků.`, HW`A leží na vnitřní PPF a většinu zdrojů dává na nezbytnosti.`, HW`Vzdálenost PPF od počátku ukazuje výrobní možnosti, tedy bohatství. Zvolený bod ukazuje strukturu výroby: chudé země vyrábějí hlavně nezbytnosti.`],
       r: HW`B je bohatá ekonomika, A chudá. Čím dál je PPF od počátku, tím je země bohatší.` },
     { k: '9', t: 'Investice a spotřeba v čase', q: HW`Dvě izolované země A a B mají stejné výchozí podmínky. A vůbec neinvestuje a všechny zdroje dává do spotřebních statků. B část výrobních faktorů dává do kapitálových statků. Jak se bude v obou zemích vyvíjet spotřeba na obyvatele? Nakresli a vysvětli.`,
@@ -5029,7 +5033,7 @@ ZAD[2] = [
     { k: '10', t: 'PPF obou zemí v čase t1', q: HW`Stejné země jako v úloze 9: v čase t0 mají stejné podmínky, A maximalizuje okamžitou spotřebu, B má vysoký podíl investic. Nakresli PPF obou zemí v čase t1 a uveď příklady zemí.`,
       s: [HW`V t0 mají obě stejnou PPF.`, HW`V t1 se PPF země B posune výrazně ven (má víc kapitálu). PPF země A zůstane skoro na místě, kvůli opotřebení kapitálu se může i mírně posunout dovnitř.`, HW`Vysoký podíl investic měly například Jižní Korea a Singapur v době rychlého růstu nebo Čína po roce 1990. Opakem jsou ekonomiky, které většinu produkce spotřebují a málo investují, a rostou proto pomalu.`],
       r: HW`Vyšší investice dnes posunou PPF v budoucnu víc ven.` },
-    { k: '11', t: 'Bod pro největší růst', q: HW`PPF mezi kapitálovými statky (svisle) a spotřebními statky (vodorovně) prochází body E (na svislé ose), A, F, D a C (na vodorovné ose). Bod B leží za PPF. Který bod podpoří největší růst v příštím období, když ekonomika musí vyrobit aspoň minimum spotřebních statků?`,
+    { k: '11', t: 'Bod pro největší růst', q: HW`PPF mezi kapitálovými statky (svisle) a spotřebními statky (vodorovně) prochází body E, A, F, D a C. Bod B leží za PPF. Který bod podpoří největší růst v příštím období, když ekonomika musí vyrobit aspoň minimum spotřebních statků?`,
       s: [HW`Největší růst přinese co nejvíc kapitálových statků.`, HW`E dává nejvíc kapitálu, ale žádné spotřební statky, takže nesplní podmínku minima spotřeby.`, HW`B je za PPF, tedy nedosažitelný.`, HW`A má skoro tolik kapitálu jako E a k tomu trochu spotřebních statků.`],
       r: HW`Bod A.` },
     { k: '12', u: 2 },
@@ -5085,7 +5089,7 @@ ZAD[3] = [
     { k: '8', t: 'Rovnováha ex post', q: HW`Proč na trhu vždy platí rovnováha ex post? Plyne z věty „co se koupí, to se prodá“, že se poptávané a nabízené množství musí pořád rovnat?`,
       s: [HW`Ex post (po obchodu) je koupené množství totožné s prodaným, protože každý obchod má kupujícího i prodávajícího. Je to účetní identita.`, HW`Ex ante (plány) se ale lišit mohou. Při ceně nad rovnováhou chtějí prodávající prodat víc, než chtějí kupující koupit: prodá se jen menší z obou množství a zbytek zůstane ležet.`],
       r: HW`Koupené = prodané platí vždy. Poptávané = nabízené platí jen v rovnováze.` },
-    { k: '9', t: 'Který obrázek ukazuje vyšší důchod', q: HW`Vyšší důchody spotřebitelů se v poptávce po X projeví vyšším spotřebovaným množstvím. Na listu jsou čtyři obrázky (množství vodorovně, cena svisle): A vodorovná šipka doprava z bodu, B svislá šipka dolů, C posun dolů po klesající přímce, D posun nahoru po rostoucí přímce. Který odpovídá?`,
+    { k: '9', t: 'Který obrázek ukazuje vyšší důchod', q: HW`Vyšší důchody spotřebitelů se v poptávce po X projeví vyšším spotřebovaným množstvím. Který ze čtyř obrázků to ukazuje?`,
       s: [HW`Vyšší důchod posune poptávku doprava: při stejné ceně se koupí víc. To je vodorovný posun bodu doprava.`, HW`C je pohyb po poptávce kvůli změně ceny. D je pohyb po nabídce, kterým trh dojde do nové rovnováhy až potom.`],
       r: HW`Obrázek A.` },
     { k: '10', u: 2 }, { k: '11', u: 3 }]],
@@ -5304,6 +5308,83 @@ SEMS.forEach(S => {
   old.forEach((u, i) => { if (!used.has(i)) ZAD_UNUSED.push(`${S.n}: ${u.t}`); });
 });
 window.zadCheck = () => [...ZAD_UNUSED, ...SEMS.flatMap(S => S.ulohy.filter(u => !u.q || !u.s || !u.r).map(u => `${S.n}/${u.k}: neúplná`))];
+
+/* ---------- grafy ze zadání seminářů (překreslené, stejný styl jako grafy v teorii) ----------
+   SGRAF['seminář/číslo úlohy'] = [() => SVG, popisek]. Hodnoty u os odpovídají listu, tvar křivek je orientační. */
+const crv = (pts, n = 14) => { /* hladká křivka přes body (Catmull-Rom) */
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    for (let k = 0; k < n; k++) { const t = k / n, t2 = t * t, t3 = t2 * t;
+      out.push([0, 1].map(j => .5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3))); }
+  }
+  out.push(pts[pts.length - 1]); return out;
+};
+const sgEll = (a, b, t0 = 0, t1 = Math.PI / 2) => { const p = []; for (let i = 0; i <= 60; i++) { const t = t0 + (t1 - t0) * i / 60; p.push([a * Math.cos(t), b * Math.sin(t)]); } return p; };
+
+const SGRAF = {
+  '2/8': [() => { const g = plane(10, 8.4, { h: 380 });
+    const A = [6 * Math.cos(.8), 5.2 * Math.sin(.8)], B = [7.8 * Math.cos(.86), 6.8 * Math.sin(.86)];
+    return svgWrap(g.axes('základní statky', 'luxusní statky', [], [])
+      + g.cur(g.P(sgEll(6, 5.2)), 'D') + g.cur(g.P(sgEll(7.8, 6.8)), 'S')
+      + g.dot(...A) + g.lab(A[0], A[1], 'A', 'K', 'start', 10, 20) + g.dot(...B) + g.lab(B[0], B[1], 'B', 'K', 'start', 10, -8), FW, 380, 'Dvě hranice produkčních možností: vnitřní s bodem A, vnější s bodem B');
+  }, 'Dvě hranice produkčních možností, vnitřní a vnější.'],
+
+  '2/11': [() => { const g = plane(11, 11, { h: 380 }), f = x => 9 * (1 - Math.pow(x / 10, 2.2));
+    const pts = { E: 0, A: 2.2, F: 5.6, D: 8.7, C: 10 };
+    return svgWrap(g.axes('spotřební statky', 'kapitálové statky', [], [])
+      + g.cur(g.fn(f, 0, 10, 120), 'D')
+      + Object.entries(pts).map(([n, x]) => g.dot(x, f(x)) + g.lab(x, f(x), n, 'K', 'start', n === 'C' ? 8 : 10, n === 'C' ? -10 : -10)).join('')
+      + g.dot(7.2, 9.4, 'dt x') + g.lab(7.2, 9.4, 'B', 'R', 'start', 10, 6), FW, 380, 'Hranice produkčních možností s body E, A, F, D, C a bodem B mimo ni');
+  }, 'Body E až C leží na hranici produkčních možností, bod B leží mimo ni.'],
+
+  '3/9': [() => { const W = 600, H = 460, panel = (ox, oy, name, body) => { const g = plane(10, 10, { w: 300, h: 230, ox, oy, m: { l: 34, r: 18, t: 34, b: 30 } });
+      return g.line(0, 0, 10, 0, 'ax') + g.line(0, 0, 0, 10, 'ax') + g.txt(10, 0, 'Q', 'axl', 'end', 0, 22) + g.txt(0, 10, 'P', 'axl', 'start', 8, 4) + g.txt(5.5, 10, name, 'lb tK', 'middle', 0, 4) + body(g); };
+    return svgWrap(
+      panel(0, 0, 'A', g => g.line(0, 4.5, 8, 4.5, 'cv cK') + g.arrow(2.2, 4.5, 6.6, 4.5, 'arr cD') + g.dot(2.2, 4.5))
+      + panel(300, 0, 'B', g => g.line(4.5, .8, 4.5, 9, 'cv cK') + g.arrow(4.5, 7.4, 4.5, 2.4, 'arr cD') + g.dot(4.5, 7.4))
+      + panel(0, 230, 'C', g => g.line(1.6, 8.6, 8.6, 1.6, 'cv cK') + g.arrow(2.8, 7.4, 6.8, 3.4, 'arr cD') + g.dot(2.8, 7.4))
+      + panel(300, 230, 'D', g => g.line(1.6, 1.6, 8.6, 8.6, 'cv cK') + g.arrow(3, 3, 7, 7, 'arr cD') + g.dot(3, 3)), W, H, 'Čtyři obrázky A až D s pohybem bodu po přímce');
+  }, 'Čtyři obrázky: na vodorovné ose je množství Q, na svislé cena P.'],
+
+  '5/9': [() => { const g = plane(60, 50, { h: 380 });
+    return svgWrap(g.axes('X', 'Y', [50], [40])
+      + g.cur(g.P([[0, 40], [50, 0]]), 'D') + g.cur(g.fn(x => 500 / x, 11.5, 52, 90), 'G')
+      + g.dot(25, 20) + g.lab(25, 20, 'E', 'K', 'start', 10, -10) + g.lab(52, 500 / 52, 'U_1', 'G', 'start', 6, 6), FW, 380, 'Rozpočtová přímka z 40 na ose Y do 50 na ose X a indiferenční křivka U1, která se jí dotýká v bodě E');
+  }, 'Rozpočtová přímka a indiferenční křivka U₁, které se dotýkají v bodě E.'],
+
+  '9/2': [() => { const g = plane(10, 10, { h: 400 });
+    const AC = x => 3 + (x - 6) * (x - 6), MC = x => 1.195 + .921 * (x - 4.6) * (x - 4.6);
+    return svgWrap(g.axes('m²', 'P', [], []) + g.clip(g.cur(g.fn(AC, 2.6, 9.4), 'S') + g.cur(g.fn(MC, 2.2, 7.9), 'D'))
+      + g.guide(7, 6.5, '65', '2 500') + g.line(0, 4, 7, 4) + g.txt(0, 4, '1 800', 'gl', 'end', -9, 5) + g.guide(6, 3, '60', '1 500')
+      + g.lab(8.55, AC(8.55), 'AC', 'S', 'start', 10, 6) + g.lab(7.75, 9.6, 'MC', 'D', 'end', -8, 4), FW, 400, 'Křivky AC a MC stavební firmy, hodnoty 1 500, 1 800 a 2 500 při 60 a 65 m²');
+  }, 'Graf není v měřítku, rozhodují hodnoty popsané u os.'],
+
+  '9/4': [() => { const g = plane(26, 92, { h: 520 });
+    const AVC = crv([[3, 47], [7, 36], [13, 30], [17, 31.2], [20, 38], [22.5, 49]]);
+    const AC = AVC.filter(([q]) => q >= 4.4).map(([q, v]) => [q, v + 240 / q]);
+    const MC = crv([[2.2, 44], [5, 29.5], [8, 25], [13, 30], [18, 45], [20, 70], [20.9, 90]]);
+    const lv = [[8, 25], [13, 30], [18, 45], [20, 70]];
+    return svgWrap(g.axes('q', 'Kč/q', [], []) + g.clip(g.cur(g.P(AC), 'S') + g.cur(g.P(AVC), 'M') + g.cur(g.P(MC), 'D'))
+      + g.line(0, 70, 25, 70, 'cv cG') + g.lab(25, 70, 'P', 'G', 'end', 0, -10)
+      + lv.map(([q, v]) => g.guide(q, v, String(q), String(v))).join('') + g.line(0, 50, 20, 50) + g.txt(0, 50, '50', 'gl', 'end', -9, 5) + g.line(0, 38, 20, 38) + g.txt(0, 38, '38', 'gl', 'end', -9, 5) + g.line(20, 0, 20, 70)
+      + g.lab(AC[AC.length - 1][0], AC[AC.length - 1][1], 'AC', 'S', 'start', 6, 4) + g.lab(22.5, 49, 'AVC', 'M', 'start', 6, 6) + g.lab(20.9, 88, 'MC', 'D', 'end', -8, 4), FW, 520, 'Křivky MC, AC, AVC a cena 70 Kč dokonale konkurenční firmy');
+  }, 'Vodorovná čára ve výšce 70 Kč je cena, tedy individuální poptávka firmy. Graf není v měřítku.'],
+
+  '9/6': [() => { const o = { w: 300, h: 300, m: { l: 44, r: 22, t: 40, b: 46 } };
+    const g = plane(14, 16, o), h = plane(2000, 20, Object.assign({}, o, { ox: 300 }));
+    const AC = crv([[3, 15.2], [6, 11.3], [10, 10], [12, 11.2], [13.3, 13.6]]), AVC = crv([[2.2, 10.5], [4, 6.6], [7, 5], [10, 6.4], [12.6, 10.4]]), MC = crv([[2.4, 9.2], [4, 5], [5.5, 4], [7, 5], [10, 10], [11.4, 15]]);
+    return svgWrap(g.axes('q', 'P', [], []) + g.txt(7, 16, 'Obrázek 1', 'axl', 'middle', 0, -16)
+      + g.clip(g.cur(g.P(AC), 'S') + g.cur(g.P(AVC), 'M') + g.cur(g.P(MC), 'D'))
+      + g.guide(10, 10, '10', '10') + g.guide(7, 5, '7', '5')
+      + g.lab(13.3, 13.6, 'AC', 'S', 'start', 4, 4) + g.lab(12.6, 10.4, 'AVC', 'M', 'start', 4, 12) + g.lab(11.4, 15, 'MC', 'D', 'end', -6, 4)
+      + h.axes('Q', 'P', [], []) + h.txt(1000, 20, 'Obrázek 2', 'axl', 'middle', 0, -16)
+      + h.cur(h.P([[300, 17], [1700, 3]]), 'D') + [[500, 15], [1000, 10], [1500, 5]].map(([q, p]) => h.guide(q, p, num(q, 0), String(p))).join('')
+      + h.lab(1700, 3, 'D', 'D', 'start', 6, 2), 600, 300, 'Obrázek 1: náklady jedné firmy, minimum AC 10 při q = 10, minimum AVC 5 při q = 7. Obrázek 2: tržní poptávka přes body 15 a 500, 10 a 1 000, 5 a 1 500');
+  }, 'Obrázek 1 ukazuje náklady jedné firmy, obrázek 2 tržní poptávku.']
+};
+SEMS.forEach(S => S.ulohy.forEach(u => { const f = SGRAF[S.n + '/' + u.k]; if (f) { u.g = f[0]; u.gc = f[1]; } }));
+window.grafCheck = () => Object.keys(SGRAF).filter(k => { const [n, kk] = k.split('/'); return !SEMS[n - 1].ulohy.some(u => u.k === kk); });
 
 /* ---------- Písemky minulých let ----------
    Staré písemky z e-klubu (složka zkouška): sken „Test P – úvod, mikroekonomie“ (2004, 40 otázek)
