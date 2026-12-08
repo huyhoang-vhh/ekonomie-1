@@ -1612,23 +1612,53 @@ mjx-container.fx:hover, mjx-container.fx:focus-visible { background: color-mix(i
 .tbl.tight th, .tbl.tight td { padding: 8px 6px; text-align: center; font-variant-numeric: tabular-nums; }
 .tbl.tight td:first-child, .tbl.tight th:first-child { text-align: left; padding-left: 12px; }
 /* Semináře */
-.semk td:first-child { width: 38%; }
-.semk td { line-height: 1.45; }
-.semsteps { margin: 8px 0 22px; padding-left: 1.3em; line-height: 1.55; }
-.semsteps li { margin: 4px 0; }
-.semu { background: var(--tile); border-radius: var(--r-card); margin: 10px 0; }
-.semu > summary { display: flex; gap: 10px; align-items: baseline; padding: 14px 18px; cursor: pointer; list-style: none; min-height: 24px; }
-.semu > summary::-webkit-details-marker { display: none; }
-.semu > summary::after { content: '+'; margin-left: auto; color: var(--ink-2); font-weight: 600; }
-.semu[open] > summary::after { content: '−'; }
-.semu-b { padding: 0 18px 16px; line-height: 1.55; }
-.semu-b ol { padding-left: 1.3em; }
-.semu-b li { margin: 4px 0; }
-.semu-r { margin: 10px 0 0; }
 .q-h .muted.small { margin-left: 8px; }
-.semu { border-top: 0; padding-top: 0; }
-.semu > summary { color: var(--ink); font-size: 17px; }
-.semu[open] > summary::after { transform: none; }
+/* rozcestník */
+.semgrid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.semcard { flex-direction: row; gap: 16px; align-items: flex-start; }
+.semno { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--new); background: color-mix(in srgb, var(--new) 12%, transparent); }
+.semct { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.semct .lmeta { margin-top: 0; line-height: 1.35; }
+/* přepínač seminářů pod nadpisem */
+.semnav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 22px; }
+.semnav button { all: unset; box-sizing: border-box; cursor: pointer; min-width: 36px; height: 36px; padding: 0 10px; border-radius: 99px; display: grid; place-items: center; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-2); background: var(--tile-on-bg); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .15s; }
+.semnav button:hover { box-shadow: inset 0 0 0 1px var(--ink-2); color: var(--ink); }
+.semnav button[aria-current] { background: var(--sel-bg); color: var(--sel-ink); box-shadow: var(--sel-ring); }
+.semnav button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.semnav button:active { transform: scale(.97); transition-duration: .06s; }
+/* vzorce v kostce */
+.semf { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.semf-i { background: var(--tile); box-shadow: var(--card-edge); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.semf-i > span { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.semf-i > div { font-size: 16px; line-height: 1.5; overflow-x: auto; overflow-y: hidden; }
+/* postup jako číslované kroky */
+.semsteps { list-style: none; counter-reset: st; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.semsteps li { counter-increment: st; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; line-height: 1.5; }
+.semsteps li::before { content: counter(st); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff; background: var(--btn-warm, #b64400); }
+.lsec .note.warn ul { margin: 0; padding-left: 1.2em; line-height: 1.5; }
+/* vyřešené úlohy */
+.semu { background: var(--tile); box-shadow: var(--card-edge), var(--card-sh); border-radius: var(--r-card); padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 84px; }
+.semu-h { display: flex; gap: 12px; align-items: baseline; }
+.semu-n { flex: none; font-size: 13px; font-weight: 700; color: var(--new); font-variant-numeric: tabular-nums; }
+.semu-h h3 { margin: 0; font-size: 19px; letter-spacing: -.015em; line-height: 1.3; }
+.semu-q { font-size: 16px; line-height: 1.55; }
+.semu-q .tbl { margin: 10px 0 0; }
+details.semr { border-top: 0; padding-top: 0; }
+details.semr > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 14px; border-radius: 99px; font-size: 14px; font-weight: 500; color: var(--link); background: color-mix(in srgb, var(--blue) 9%, transparent); cursor: pointer; }
+details.semr > summary::-webkit-details-marker { display: none; }
+details.semr > summary::after { content: '›'; font-size: 17px; transform: rotate(90deg); transition: transform .2s; }
+details.semr[open] > summary::after { transform: rotate(-90deg); }
+details.semr[open] > summary { font-size: 0; gap: 0; }
+details.semr[open] > summary::before { content: 'Skrýt řešení'; font-size: 14px; margin-right: 6px; }
+details.semr > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.semsol { list-style: none; counter-reset: so; margin: 14px 0 0; padding: 0 0 0 4px; display: flex; flex-direction: column; gap: 10px; }
+.semsol li { counter-increment: so; position: relative; padding-left: 32px; line-height: 1.55; overflow-x: auto; overflow-y: hidden; }
+.semsol li::before { content: counter(so); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
+.semres { margin: 14px 0 0; padding: 12px 16px; border-radius: 12px; display: flex; flex-direction: column; gap: 2px; line-height: 1.5; background: color-mix(in srgb, var(--ok) 11%, transparent); box-shadow: inset 3px 0 0 var(--ok); }
+.semres b { font-size: 13px; color: var(--ink-2); }
+.semmore { justify-content: center; }
+.lsec .q + .q { margin-top: 0; }
+@media (max-width: 640px) { .semu { padding: 18px; } .semf { grid-template-columns: minmax(0, 1fr); } .semnav button { min-width: 34px; height: 34px; } }
 
 </style>
 
@@ -4514,7 +4544,7 @@ const SEMS = [
     postup: ['Zapiš TR = P·Q a zderivuj (MR). Zderivuj TC (MC).', 'Polož MR = MC, vyřeš Q, cenu přečti z poptávky.', 'Zisk = TR − TC při tomto Q.', 'U vstupů porovnej MP/p: víc kupuj vstup s vyšším výkonem na korunu.'],
     ulohy: [
       { t: 'Maximalizuje firma zisk?', q: '\\(MP_A = 2\\), \\(MP_B = 5\\), cena A 1 Kč, cena B 4 Kč, mezní příjem 3,50 Kč.',
-        s: ['\\(MRP_A = 3{,}5\\cdot 2 = 7 > 1\\), \\(MRP_B = 3{,}5\\cdot 5 = 17{,}5 > 4\\).', 'Oba vstupy vynesou víc, než stojí.', 'Navíc \\(MP_A/p_A = 2 > MP_B/p_B = 1{,}25\\), takže vstup A je výhodnější.'], r: 'Ne. Má najmout víc obou vstupů (hlavně A), dokud MRP neklesne na cenu.' },
+        s: ['\\(MRP_A = 3{,}5\\cdot 2 = 7 > 1\\), \\(MRP_B = 3{,}5\\cdot 5 = 17{,}5 > 4\\).', 'Oba vstupy vynesou víc, než stojí.', 'Na korunu: \\(MP_A/p_A = 2\\), \\(MP_B/p_B = 1{,}25\\). Vstup A je výhodnější.'], r: 'Ne. Má najmout víc obou vstupů (hlavně A), dokud MRP neklesne na cenu.' },
       { t: 'Autobus, nebo letadlo', q: 'Letenka 2 000 Kč a 1 hodina, autobus 400 Kč a 12 hodin. Co zvolí podnikatel (hodina = 500 Kč) a co student (30 Kč)?',
         s: ['Podnikatel: letadlo \\(2\\,000 + 500 = 2\\,500\\), autobus \\(400 + 6\\,000 = 6\\,400\\).', 'Student: letadlo \\(2\\,030\\), autobus \\(400 + 360 = 760\\).', 'Hranice: \\(1\\,600/11 \\approx 145\\) Kč za hodinu.'], r: 'Podnikatel poletí, student pojede autobusem.' },
       { t: 'Zisk z TC a poptávky', q: '\\(TC = 10Q + Q^2\\), poptávka \\(P = 40 - 2Q\\).',
@@ -4587,23 +4617,33 @@ const probCard = (p, key, tag) => `<article class="q"><div class="q-h"><span cla
 <details><summary class="more">Postup řešení</summary><div class="sol"><ol>${p.sol.map(s => `<li>${s}</li>`).join('')}</ol><p><b>Výsledek: ${num(p.ans, p.dp ?? 2)}${p.unit ? ' ' + p.unit : ''}</b></p></div></details></article>`;
 
 const semPl = (n, a, b, c) => n + ' ' + (n === 1 ? a : n < 5 ? b : c);
+const semKey = S => S.kostka.slice(0, 3).map(k => k[0]).join(' · ');
 function viewSeminars() {
   return band('', `<span class="eyebrow">Semináře</span><h1 class="h1">Početní semináře krok za krokem</h1><p class="lead">Ke každému semináři vzorce v kostce, postup, vyřešené úlohy ze zadání a nové příklady na procvičení.</p>`, 'center')
-    + band('alt', `<div class="lgrid">${SEMS.map(s => `<button class="lcard" data-go="seminare-${s.n}"><span class="no">${s.n}</span><b>${s.title}</b><span class="muted">${semPl(s.ulohy.length, 'vyřešená úloha', 'vyřešené úlohy', 'vyřešených úloh')} · ${semPl(s.fams.length, 'typ příkladů', 'typy příkladů', 'typů příkladů')}</span></button>`).join('')}</div>`);
+    + band('alt', `<div class="lgrid semgrid">${SEMS.map(s => `<button class="lcard semcard" data-go="seminare-${s.n}"><span class="semno" aria-hidden="true">${s.n}</span><span class="semct"><b>${s.title}</b><span class="lmeta">${semKey(s)}</span><span class="muted">${semPl(s.ulohy.length, 'vyřešená úloha', 'vyřešené úlohy', 'vyřešených úloh')} · ${semPl(s.fams.length, 'typ příkladů', 'typy příkladů', 'typů příkladů')}</span></span></button>`).join('')}</div>`);
 }
 function viewSeminar(n) {
   const S = SEMS[n - 1], b = (state.sb || 0), prev = SEMS[n - 2], next = SEMS[n];
   const items = []; for (let k = 0; k < 4; k++) { const id = S.fams[(b * 4 + k) % S.fams.length]; items.push(makeProblem(id, 5000 + n * 101 + b * 13 + k)); }
-  return band('', `<div class="qnav"><button class="chip" data-go="seminare">← Všechny semináře</button><a class="more" href="#teorie-l${S.l}" data-go="teorie-l${S.l}">Výklad: přednáška ${S.l}</a></div>
-<span class="eyebrow">Seminář ${n}</span><h1 class="h1" style="font-size:36px">${S.title}</h1><p class="lead">${S.lead}</p>${semItems(n).length ? `<div class="chips">${semLink(n)}</div>` : ''}`, 'narrow')
-    + band('alt', `<h2 class="h2 sh">V kostce</h2><div class="tbl semk"><table><tbody>${S.kostka.map(([a, d]) => `<tr><td>${a}</td><td>${d}</td></tr>`).join('')}</tbody></table></div>
-<h2 class="h2 sh">Postup</h2><ol class="semsteps">${S.postup.map(s => `<li>${s}</li>`).join('')}</ol>
-<div class="note"><b>Na co si dát pozor</b><ul>${S.pozor.map(s => `<li>${s}</li>`).join('')}</ul></div>`, 'narrow')
-    + band('', `<h2 class="h2 sh">Úlohy ze semináře</h2><p class="muted">Zadání je přeformulované, čísla odpovídají semináři. Řešení rozbalíš kliknutím.</p>
-${S.ulohy.map((u, k) => `<details class="semu"><summary><span class="tag">${n}.${k + 1}</span><b>${u.t}</b></summary><div class="semu-b"><p>${u.q}</p><ol>${u.s.map(s => `<li>${s}</li>`).join('')}</ol><p class="semu-r"><b>Výsledek:</b> ${u.r}</p></div></details>`).join('')}`, 'narrow')
-    + band('alt', `<h2 class="h2 sh">Procvič si</h2><p class="muted">Nové příklady stejného typu, pokaždé jiná čísla. Výsledek zadej s desetinnou čárkou.</p>
+  const pdfs = semItems(n);
+  const toc = `<nav class="ltoc" aria-label="Obsah semináře"><span class="lbl">Seminář ${n}</span><a href="#sm-k" data-jump="sm-k">V kostce</a><a href="#sm-s" data-jump="sm-s">Postup a chyták</a>
+<span class="lbl lbl2">Úlohy ze semináře</span>${S.ulohy.map((u, k) => `<a href="#sm-u${k + 1}" data-jump="sm-u${k + 1}"><span>${n}.${k + 1}</span>${u.t}</a>`).join('')}
+<span class="lbl lbl2">Na procvičení</span><a href="#sm-p" data-jump="sm-p"><span>✎</span>Nové příklady</a>
+<span class="lbl lbl2">Materiály</span><div class="ltoc-x"><button type="button" class="lf" data-go="teorie-l${S.l}"><span>Výklad k přednášce ${S.l}</span><small>teorie a grafy</small></button>${pdfs.map(([t, f, k]) => `<a class="lf" href="seminare/${f}.pdf" target="_blank" rel="noopener"><span>${t[0].toUpperCase() + t.slice(1)}</span><small>PDF · ${k} ${pgWord(k)} ↗</small></a>`).join('')}</div></nav>`;
+  const head = band('', `<span class="eyebrow">Seminář ${n} z 9</span><h1 class="h1">${S.title}</h1><p class="lead">${S.lead}</p>
+<div class="ctas"><button class="pill" data-jump="sm-u1">Řešené úlohy</button><button class="pill ghost" data-jump="sm-p">Procvičit příklady</button></div>
+<nav class="semnav" aria-label="Přepnout seminář"><button class="semnav-all" data-go="seminare">Všechny</button>${SEMS.map(s => `<button data-go="seminare-${s.n}" aria-label="Seminář ${s.n}: ${s.title}"${s.n === n ? ' aria-current="page"' : ''}>${s.n}</button>`).join('')}</nav>`, 'center');
+  const kostka = `<section class="lsec" id="sm-k"><h2 class="h2 sh">V kostce</h2><div class="semf">${S.kostka.map(([a, d]) => `<div class="semf-i"><span>${a}</span><div>${d}</div></div>`).join('')}</div></section>`;
+  const postup = `<section class="lsec" id="sm-s"><h2 class="h2 sh">Postup</h2><ol class="semsteps">${S.postup.map(x => `<li><span>${x}</span></li>`).join('')}</ol>
+<div class="note warn"><b>Na co si dát pozor</b><ul>${S.pozor.map(x => `<li>${x}</li>`).join('')}</ul></div></section>`;
+  const ulohy = `<section class="lsec"><h2 class="h2 sh">Úlohy ze semináře</h2><p class="muted">Zadání je přeformulované, čísla odpovídají semináři. Zkus to nejdřív sám, pak si otevři řešení.</p>
+${S.ulohy.map((u, k) => `<article class="semu" id="sm-u${k + 1}"><div class="semu-h"><span class="semu-n">${n}.${k + 1}</span><h3>${u.t}</h3></div><div class="semu-q">${u.q}</div>
+<details class="semr"><summary>Ukázat řešení</summary><ol class="semsol">${u.s.map(x => `<li>${x}</li>`).join('')}</ol><p class="semres"><b>Výsledek</b><span>${u.r}</span></p></details></article>`).join('')}</section>`;
+  const prax = `<section class="lsec" id="sm-p"><h2 class="h2 sh">Procvič si</h2><p class="muted">Nové příklady stejného typu, pokaždé s jinými čísly. Výsledek zadej s desetinnou čárkou.</p>
 ${items.map((p, k) => probCard(p, `s${n}-${k}`, `${n}.P${b * 4 + k + 1}`)).join('')}
-<div class="qnav">${prev ? `<button class="pill ghost" data-go="seminare-${prev.n}">← Seminář ${prev.n}</button>` : ''}<button class="pill" data-smore>Další 4 příklady</button>${next ? `<button class="pill ghost" data-go="seminare-${next.n}">Seminář ${next.n} →</button>` : ''}</div>`, 'narrow');
+<div class="ctas semmore"><button class="pill" data-smore>Další 4 příklady</button></div></section>`;
+  const foot = `<div class="qnav">${prev ? `<button class="pill ghost" data-go="seminare-${prev.n}">← ${prev.n}. ${prev.title}</button>` : '<span></span>'}${next ? `<button class="pill ghost" data-go="seminare-${next.n}">${next.n}. ${next.title} →</button>` : '<button class="pill ghost" data-go="testy">Cvičné testy →</button>'}</div>`;
+  return head + band('alt', `<div class="lwrap">${toc}<div class="topic">${kostka}${postup}${ulohy}${prax}${foot}</div></div>`);
 }
 /* kontrola dat: každý seminář má typy příkladů, které existují */
 window.semCheck = () => SEMS.flatMap(s => [...s.fams.filter(id => !FAM[id]).map(id => `${s.n}: chybí typ ${id}`), ...(s.ulohy.length ? [] : [`${s.n}: bez úloh`])]);
@@ -5995,7 +6035,7 @@ document.addEventListener('click', e => {
   if (t.closest('[data-tend]')) { endTest(); return; }
   if (t.closest('[data-rnd]')) { state.rndSeed = Math.floor(Math.random() * 1e9); state.test = null; if (state.view === 'nahodny') { render(); scrollTo({ top: 0 }); } else go('nahodny'); return; }
   if (t.closest('[data-chk]')) { checkNum(t.closest('[data-chk]')); return; }
-  if (t.closest('[data-smore]')) { state.sb = (state.sb || 0) + 1; render(); const h = [...document.querySelectorAll('h2')].find(x => x.textContent === 'Procvič si'); if (h) h.scrollIntoView({ block: 'start' }); return; }
+  if (t.closest('[data-smore]')) { state.sb = (state.sb || 0) + 1; render(); const h = document.getElementById('sm-p'); if (h) h.scrollIntoView({ block: 'start' }); return; }
   if (t.closest('[data-more]')) { state.pb++; store.set('pb', state.pb); render(); scrollTo({ top: 0 }); return; }
   const gl = t.closest('[data-gl]'); if (gl) { state.gl = +gl.dataset.gl; store.set('gl', state.gl); state.card = 0; state.flip = false; if (state.view !== 'karticky') go('karticky'); else rerender(); return; }
   if (t.closest('[data-flip]')) { state.flip = !state.flip; rerender(); return; }
