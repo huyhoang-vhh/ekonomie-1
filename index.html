@@ -1749,6 +1749,9 @@ mjx-container.fx { padding-block: 3px; margin-block: -3px; }
 .eclean .chip .muted { font-weight: 400; font-size: 13px; }
 .ec-ck { color: var(--ok); font-weight: 700; } .ec-ck.none { color: var(--ink-2); }
 @media (prefers-reduced-motion: reduce) { .ecard, .ecard:hover, .ecard:active { transition: none; transform: none; } }
+/* dlouhé vzorce: místo oříznutí vlastní řádek s vodorovným posunem (třídu přidá fitMath v app.js) */
+mjx-container.mwide { display: block !important; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: 2px; scrollbar-width: thin; }
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 
 </style>
 
@@ -1811,7 +1814,7 @@ const tex = s => String(s).replace(/</g, '\\lt ');
 const I = s => R`\(${tex(s)}\)`;
 const D = s => R`\[${tex(s)}\]`;
 /* číslo do TeXu (desetinná čárka ve složených závorkách, aby za ní nebyla mezera) */
-const tn = (x, d = 2) => num(x, d).replace(/ /g, '\\,').replace('−', '-').replace(',', '{,}');
+const tn = (x, d = 2) => num(x, d).replace(',', '{,}').replace(/ /g, '\\,').replace('−', '-');
 
 /* ---------- termíny (podle 1. semináře 30. 9. 2026; ověř v SIS / Moodle) ---------- */
 const EVENTS = [
@@ -4774,6 +4777,12 @@ const solHTML = p => {
   return `<div class="sol">${how ? `<div class="sol-how"><b>Jak na to</b><p>${how}</p></div>` : ''}<b class="sol-lbl">Výpočet krok za krokem</b><ol class="semsol">${p.sol.map(s => `<li>${s}</li>`).join('')}</ol><p class="semres"><b>Výsledek</b><span>${num(p.ans, p.dp ?? 2)}${p.unit ? ' ' + p.unit : ''}</span></p>${k >= 0 ? `<p class="sol-trap"><b>Častá chyba: vyjde ${num(p.wrong[k], p.dp ?? 2)}${u}</b><span>${p.wy[k]}</span></p>` : ''}</div>`;
 };
 window.howCheck = () => FAM_IDS.filter(id => !HOW[id]);
+/* kontrola TeXu ve všech typech příkladů (má vrátit []): nevyvážené závorky a rozbitá desetinná čárka */
+window.texCheck = (seeds = 60) => {
+  const bad = [], chk = (id, s) => String(s).replace(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g, (m, a, b) => { const t = (a ?? b), p = t.replace(/\\[{}]/g, ''); let d = 0; for (const c of p) { d += c === '{' ? 1 : c === '}' ? -1 : 0; if (d < 0) break; } if (d || /\\\{,/.test(t)) bad.push(id + ': ' + t.slice(0, 60)); return m; });
+  FAM_IDS.forEach(id => { for (let k = 1; k <= seeds; k++) { const p = makeProblem(id, k * 7919); [p.task, ...(p.sol || []), ...(p.wy || []), HOW[id] || ''].forEach(s => chk(id, s)); } });
+  return [...new Set(bad)];
+};
 
 /* ---------- Semináře: početní úlohy krok za krokem ----------
    Ke každému semináři 1–9: V kostce (vzorce), Postup, vyřešené úlohy ze zadání semináře (přeformulované
@@ -6773,8 +6782,20 @@ function initToc() {
   links.forEach(a => { const el = document.getElementById(a.dataset.jump); if (el) tocObs.observe(el); });
 }
 function rerender() { const y = scrollY; render(); scrollTo({ top: y }); }
+/* dlouhý vzorec v textu, který se nevejde do sloupce (hlavně na mobilu): dostane vlastní řádek a posuvník místo oříznutí */
+function fitMath(root) {
+  root.querySelectorAll('mjx-container:not([display="true"])').forEach(m => {
+    m.classList.remove('mwide'); m.style.fontSize = ''; let box = m.parentElement; while (box && getComputedStyle(box).display.startsWith('inline')) box = box.parentElement;
+    if (!box || !box.clientWidth) return;
+    const cs = getComputedStyle(box), b = box.getBoundingClientRect(), right = b.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth), r = m.getBoundingClientRect();
+    if (r.right <= right + 1) return;
+    const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), k = avail / r.width;
+    if (k >= .72) m.style.fontSize = Math.floor(k * 100 - 1) + '%'; else { m.style.fontSize = '72%'; m.classList.add('mwide'); }
+  });
+}
+let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => fitMath(document.getElementById('view')), 150); });
 function typeset(el) {
-  if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetClear && MathJax.typesetClear([el]); return MathJax.typesetPromise([el]).catch(() => { }); }
+  if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetClear && MathJax.typesetClear([el]); return MathJax.typesetPromise([el]).then(() => fitMath(el)).catch(() => { }); }
   return Promise.resolve();
 }
 function typesetAll() { const p = typeset($view); if (/^teorie-l\d+$/.test(state.view) && !$view.dataset.ab) { $view.dataset.ab = 1; Promise.resolve(p).then(() => { markAbbr($view); markFormulas($view, +state.view.slice(8)); }); } }
