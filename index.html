@@ -1752,6 +1752,13 @@ mjx-container.fx { padding-block: 3px; margin-block: -3px; }
 /* dlouhé vzorce: místo oříznutí vlastní řádek s vodorovným posunem (třídu přidá fitMath v app.js) */
 mjx-container.mwide { display: block !important; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: 2px; scrollbar-width: thin; }
 mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+/* lišta „nová verze webu“ */
+.upd { position: fixed; z-index: 60; left: 50%; width: max-content; box-sizing: border-box; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); transform: translate(-50%, 12px); opacity: 0; display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 24px); padding: 10px 10px 10px 18px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 500; box-shadow: 0 10px 34px rgba(0, 0, 0, .28); transition: opacity .2s, transform .2s var(--ease-out); }
+.upd.in { opacity: 1; transform: translate(-50%, 0); }
+.upd .pill { flex: none; }
+@media (max-width: 480px) { .upd { border-radius: 18px; font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .upd { transition: none; } }
+@media print { .upd { display: none; } }
 
 </style>
 
@@ -6888,6 +6895,19 @@ document.getElementById('themeBtn').addEventListener('click', () => { theme = TH
 
 const h0 = (location.hash || '').slice(1);
 go(h0 && /^[a-z0-9-]+$/i.test(h0) ? h0 : 'domu', false);
+/* nová verze webu: otevřená záložka se jinak nikdy neaktualizuje (stará chyba by v ní zůstala) */
+(() => {
+  if (!/^https?:$/.test(location.protocol)) return;
+  let first = null, last = 0, shown = false;
+  const tag = () => fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(r => r.ok ? (r.headers.get('etag') || r.headers.get('last-modified')) : null).catch(() => null);
+  const show = () => { if (shown) return; shown = true;
+    const b = document.createElement('div'); b.className = 'upd'; b.setAttribute('role', 'status');
+    b.innerHTML = '<span>Web má novou verzi s opravami.</span><button type="button" class="pill sm">Načíst</button>';
+    b.querySelector('button').addEventListener('click', () => location.reload());
+    document.body.appendChild(b); requestAnimationFrame(() => b.classList.add('in')); };
+  const check = async () => { if (shown || document.hidden || Date.now() - last < 60000) return; last = Date.now(); const t = await tag(); if (!t) return; if (first == null) first = t; else if (t !== first) show(); };
+  check(); document.addEventListener('visibilitychange', check); addEventListener('focus', check); setInterval(check, 600000);
+})();
 
 </script>
 
