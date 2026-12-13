@@ -6322,7 +6322,7 @@ const $view = document.getElementById('view');
 const TEST_RE = /^test-(\d+)$/;
 const PAPER_RE = /^pisemka-(\d{4}|grafy)$/;
 const isTestView = v => TEST_RE.test(v) || v === 'nahodny' || PAPER_RE.test(v);
-const N_TESTS = 20, T_CONCEPT = 29, T_NUM = 6, T_MIN = 80, T_ZK = 22;
+const N_TESTS = 20, T_CONCEPT = 21, T_NUM = 4, T_MIN = 60, T_ZK = 16;
 const state = { view: 'domu', qz: null, test: null, pb: store.get('pb', 0), gl: store.get('gl', 0), card: 0, flip: false };
 const LECT = THEORY.map(t => [t.n, t.title]);
 const band = (cls, inner, innerCls = '') => `<section class="band ${cls}"><div class="inner ${innerCls}">${inner}</div></section>`;
@@ -6505,7 +6505,7 @@ const QSEL0 = { l: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], t: 'all', n: 20, zk: false, 
 function qselGet() {
   const s = Object.assign({}, QSEL0, store.get('qsel', {}));
   s.l = (Array.isArray(s.l) ? s.l : QSEL0.l).map(Number).filter(n => n >= 1 && n <= 10);
-  if (!['all', 't', 'c'].includes(s.t)) s.t = 'all'; if (![10, 20, 35, 0].includes(s.n)) s.n = 20; s.zk = !!s.zk; s.err = !!s.err;
+  if (!['all', 't', 'c'].includes(s.t)) s.t = 'all'; if (s.n === 35) s.n = 25; if (![10, 20, 25, 0].includes(s.n)) s.n = 20; s.zk = !!s.zk; s.err = !!s.err;
   return s;
 }
 /* zásobník: otázky z banky + typy generovaných početních příkladů z vybraných přednášek */
@@ -6546,7 +6546,7 @@ function viewQuizIndex() {
 <section class="qs-sec"><div class="qs-head"><h2 class="qs-h">Přednášky</h2><div class="qs-links"><button type="button" class="linkbtn" data-qsall="1">Vybrat všechny</button><button type="button" class="linkbtn" data-qsall="0">Zrušit výběr</button></div></div>
 <div class="qs-lect">${THEORY.map(t => { const [k, n, c] = cnt(t.n); return `<button type="button" class="qs-tile" data-qsl="${t.n}" aria-pressed="${s.l.includes(t.n)}">${chk}<span class="qs-no">Přednáška ${t.n}</span><b>${t.short}</b><span class="qs-meta">${n} otázek · ${c} početních</span><span class="qs-bar" aria-label="Umíš ${k} z ${n}"><i style="width:${n ? 100 * k / n : 0}%"></i></span></button>`; }).join('')}</div></section>
 <section class="qs-sec"><h2 class="qs-h">Typ otázek</h2><div class="qs-types" role="radiogroup" aria-label="Typ otázek">${types.map(([v, l, d]) => `<button type="button" class="qs-tile qs-type" role="radio" data-qst="${v}" aria-checked="${s.t === v}">${chk}<b>${l}</b><span class="qs-meta">${d}</span></button>`).join('')}</div></section>
-<section class="qs-sec qs-row2"><div><h2 class="qs-h">Počet otázek</h2><div class="seg qs-seg" role="radiogroup" aria-label="Počet otázek">${[[10, '10'], [20, '20'], [35, '35'], [0, 'Všechny']].map(([v, l]) => `<button type="button" role="radio" data-qsn="${v}" aria-checked="${s.n === v}">${l}</button>`).join('')}</div><p class="qs-note">35 otázek má i skutečný test.</p></div>
+<section class="qs-sec qs-row2"><div><h2 class="qs-h">Počet otázek</h2><div class="seg qs-seg" role="radiogroup" aria-label="Počet otázek">${[[10, '10'], [20, '20'], [25, '25'], [0, 'Všechny']].map(([v, l]) => `<button type="button" role="radio" data-qsn="${v}" aria-checked="${s.n === v}">${l}</button>`).join('')}</div><p class="qs-note">25 otázek má i skutečná zkouška.</p></div>
 <div><h2 class="qs-h">Zúžit na</h2><div class="qs-sw">${[['zk', 'Jen úroveň zkoušky', 'těžší otázky jako u testu'], ['err', 'Jen moje chyby', nw ? `${nw} otázek máš naposledy špatně` : 'zatím žádné']].map(([k, l, d]) => `<button type="button" class="qs-switch" role="switch" data-qsf="${k}" aria-checked="${s[k]}"><span class="qs-sl"><b>${l}</b><span>${d}</span></span><span class="qs-knob" aria-hidden="true"></span></button>`).join('')}</div></div></section>
 <div class="qs-go"><p class="qsel-sum" id="qsum" aria-live="polite">${qselSum(s)}</p><button type="button" class="pill" data-qstart${P.total ? '' : ' disabled'}>Spustit kvíz</button></div></div>`)
     + band('', `<div class="qreset"><div><h2 class="qs-h">Začít od začátku</h2><p class="muted small">Smaže, které otázky umíš a kde chybuješ (zatím zodpovězeno: ${Object.keys(qs).length}). Výsledky testů a označené přednášky zůstanou.</p></div><button type="button" class="pill ghost sm" data-qreset${Object.keys(qs).length ? '' : ' disabled'}>Vynulovat pokrok v kvízu</button></div>`, 'narrow');
@@ -6647,8 +6647,8 @@ function checkNum(btn) {
 }
 
 /* ---------- Testy ---------- */
-/* skladba testu jako staré testy z e-klubu: 35 otázek, převážně koncepční, pár krátkých výpočtů.
-   Ze 29 koncepčních je aspoň T_ZK na úrovni zkoušky ('z'); každá přednáška má 2–4 otázky. */
+/* skladba testu jako zkouška: 25 otázek za 60 minut, převážně koncepční, pár krátkých výpočtů.
+   Z 21 koncepčních je aspoň T_ZK na úrovni zkoušky ('z'); každá přednáška má 2–3 otázky. */
 function buildTest(i, seed) {
   const r = rng(seed ?? (i * 104729 + 17)), qs = [], used = new Set();
   const pools = THEORY.map(t => ({ z: r.shuffle(QB.map((q, k) => k).filter(k => QB[k][0] === t.n && QB[k][5] === 'z')), b: r.shuffle(QB.map((q, k) => k).filter(k => QB[k][0] === t.n && QB[k][5] !== 'z')) }));
@@ -6663,8 +6663,8 @@ function viewTests() {
   const rows = []; let sum = 0, cnt = 0, best = 0;
   for (let i = 1; i <= N_TESTS; i++) { const rec = testRec(i); if (rec) { sum += rec.pct; cnt++; best = Math.max(best, rec.pct); } rows.push(`<button class="trow" data-go="test-${i}"><span class="tn">${String(i).padStart(2, '0')}</span><span class="tt">Cvičný test ${i}<br><span class="muted small">${T_CONCEPT + T_NUM} otázek · ${T_MIN} min</span></span>${rec ? `<span class="ts ${rec.pct >= 60 ? 'pass' : 'fail'}">${rec.score}/${rec.n} · ${rec.pct} %</span>` : '<span class="muted small">nezačato</span>'}</button>`); }
   const nextT = (() => { for (let i = 1; i <= N_TESTS; i++) if (!testRec(i)) return i; return 1; })();
-  return band('', `<span class="eyebrow">Cvičné testy</span><h1 class="h1">Jako u zkoušky</h1><p class="lead">${T_CONCEPT} otázek z teorie a ${T_NUM} početních, vždy 5 možností a jedna správná. Stopky ${T_MIN} minut. Vyhodnotí se až na konci.</p>
-<p class="muted small">Formát podle starých testů z e-klubu: 35 otázek, většinou koncepční se záludnými možnostmi („vždy“, „jen pokud“, „nic z uvedeného“), pár krátkých výpočtů. Čas 80 minut odpovídá délce termínu (12:30–13:50). Přesný formát závěrečného testu zveřejňuje vyučující v SIS/Moodle.</p>
+  return band('', `<span class="eyebrow">Cvičné testy</span><h1 class="h1">Jako u zkoušky</h1><p class="lead">${T_CONCEPT + T_NUM} otázek a ${T_MIN} minut jako u zkoušky: ${T_CONCEPT} z teorie a ${T_NUM} ${T_NUM < 5 ? 'početní' : 'početních'}, vždy 5 možností a jedna správná. Vyhodnotí se až na konci.</p>
+<p class="muted small">Otázky z teorie jsou většinou koncepční se záludnými možnostmi („vždy“, „jen pokud“, „nic z uvedeného“).</p>
 <div class="ctas"><button class="pill" data-go="test-${nextT}">Další nezačatý test</button><button class="pill ghost" data-rnd>Náhodný test</button><button class="pill ghost" data-go="pisemky">Písemky minulých let</button></div>`, 'center')
     + (cnt ? band('', `<div class="stats"><div class="stat"><b>${cnt}</b><span>hotových testů</span></div><div class="stat"><b>${Math.round(sum / cnt)} %</b><span>průměrná úspěšnost</span></div><div class="stat"><b>${best} %</b><span>nejlepší výsledek</span></div></div>`) : '')
     + band('alt', `<div class="tlist">${rows.join('')}</div>`, 'narrow');
