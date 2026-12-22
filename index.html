@@ -179,7 +179,7 @@ mjx-container[display="true"] { max-width: 100%; padding: 2px 0; margin: 6px 0 !
 .proof ol { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 10px; }
 .proof ol li { padding-left: 4px; }
 .proof ol li::marker { color: var(--ink-2); font-weight: 600; }
-.proof .pit { border-left: 3px solid var(--new); padding: 4px 0 4px 14px; font-size: 16px; }
+.proof .pit { background: color-mix(in srgb, var(--new) 9%, transparent); border-radius: 12px; padding: 10px 14px; font-size: 16px; }
 .proof .pit b:first-child { color: var(--new); }
 .known { all: unset; cursor: pointer; margin-left: auto; font-size: 13px; padding: 5px 12px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); white-space: nowrap; }
 .known[aria-pressed="true"] { background: var(--ok); color: #fff; box-shadow: none; }
@@ -351,7 +351,8 @@ details.pf[open] > summary.pf-open::after { transform: rotate(-90deg); }
 .reveal { align-self: flex-start; }
 .qed { font-size: 16px; font-weight: 600; display: flex; gap: 10px; align-items: baseline; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--ok) 10%, transparent); }
 .qed span { color: var(--ok); }
-.pv-pit { border-left: 3px solid var(--new); padding-left: 16px; }
+.pv-pit { background: color-mix(in srgb, var(--new) 8%, transparent); border-radius: 14px; padding: 16px 20px; }
+.pv-pit ul.pit li::marker { color: var(--new); }
 .pv-pit .lbl { color: var(--new); }
 ul.pit { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.55; }
 details.qa { border-top: 1px solid var(--line); padding: 10px 0 2px; }
@@ -603,7 +604,7 @@ details.sol.flash { animation: solflash 2s ease-out; border-radius: 10px; }
 .pp-sec { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 130px; }
 .pp-h { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin: 0; display: flex; align-items: center; gap: 10px; }
 .pp-h::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.pp-main .stmt { background: var(--tile); font-size: 18px; padding: 18px 22px; box-shadow: inset 3px 0 0 var(--blue); }
+.pp-main .stmt { background: var(--tile); font-size: 18px; padding: 18px 22px; box-shadow: var(--card-edge); }
 .pp-main .pv-idea { background: color-mix(in srgb, var(--blue) 9%, var(--tile)); border-radius: 14px; padding: 16px 20px; }
 .pp-main .pv-idea p { font-size: 17px; line-height: 1.6; margin: 0; }
 .pp-need { display: flex; flex-direction: column; }
@@ -639,7 +640,7 @@ details.sol.flash { animation: solflash 2s ease-out; border-radius: 10px; }
 .tl-use { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .tl-use .needref { font-size: 13px; padding: 4px 10px; }
 .tl.is-quiz .tl-i.hide h4 { color: var(--ink-2); }
-.pp-say .say { margin: 0; font-size: 18px; line-height: 1.65; padding: 18px 22px; background: var(--tile); border-radius: 14px; box-shadow: inset 3px 0 0 var(--ok); }
+.pp-say .say { margin: 0; font-size: 18px; line-height: 1.65; padding: 18px 22px; background: var(--tile); border-radius: 14px; box-shadow: var(--card-edge); }
 .pp-done { display: flex; justify-content: center; }
 .known.big { font-size: 16px; padding: 11px 24px; margin: 0; }
 .pp-next { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -829,7 +830,7 @@ html[data-vt="back"]::view-transition-new(root) { animation-name: fx-in-back; }
 .kp-h { display: flex; align-items: center; gap: 12px; }
 .kp-n { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-size: 15px; background: color-mix(in srgb, var(--blue) 12%, transparent); color: var(--link); }
 .kp .lbl { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
-.kp-def { box-shadow: inset 3px 0 0 var(--blue), var(--card-edge); }
+.kp-def { box-shadow: var(--card-edge); }
 .kp-def p + p { margin-top: 6px; }
 .kp-say p { font-size: 17px; line-height: 1.6; }
 .kp-ex { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -895,7 +896,7 @@ html.menu-lock, html.menu-lock body { overflow: hidden; }
   .has-dd > .nv-b { padding-right: 16px; box-shadow: none; }
   .nv-b .chev { width: 18px; height: 18px; }
   .dd { position: static; padding: 6px 0 4px 10px; }
-  .dd-box { min-width: 0; box-shadow: none; background: none; padding: 0; animation: none; border-radius: 0; border-left: 2px solid color-mix(in srgb, var(--blue) 30%, transparent); padding-left: 6px; }
+  .dd-box { min-width: 0; box-shadow: none; background: none; padding: 0; animation: none; border-radius: 0; border-left: 1px solid var(--line); padding-left: 6px; }
   .dd-cols { grid-template-columns: minmax(0, 1fr); }
   .dd-i { padding: 11px 12px; }
   .dd-i b { font-size: 16px; }
@@ -976,7 +977,7 @@ button.step3:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 
 .kfoot { margin-top: 8px; }
 @media (max-width: 640px) { .kgrid { grid-template-columns: minmax(0, 1fr); } }
 .kd { display: flex; flex-direction: column; gap: 16px; }
-.kd-def { background: var(--tile); border-radius: 18px; padding: 20px 22px; box-shadow: inset 4px 0 0 var(--blue), var(--card-edge), var(--card-sh); font-size: 18px; line-height: 1.6; }
+.kd-def { background: var(--tile); border-radius: 18px; padding: 20px 22px; box-shadow: var(--card-edge), var(--card-sh); font-size: 18px; line-height: 1.6; }
 .kd-def p + p { margin-top: 8px; }
 .kd-pit { font-size: 15px; color: var(--new); background: color-mix(in srgb, var(--new) 9%, transparent); border-radius: 12px; padding: 10px 14px; line-height: 1.5; }
 .kd-pit b { color: var(--new); }
@@ -992,7 +993,7 @@ button.step3:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 
 .fcard { width: 100%; max-width: 640px; background: var(--tile); border-radius: 24px; padding: 34px 28px; display: flex; flex-direction: column; align-items: center; gap: 16px; box-shadow: var(--card-edge), 0 24px 60px -30px rgba(20, 30, 80, .35); min-height: 280px; justify-content: center; }
 .fcard.flipped { align-items: stretch; text-align: left; }
 .fcard.flipped > .eyebrow, .fcard.flipped > h1 { text-align: center; }
-.fcard .kd-def { background: var(--bg-alt); box-shadow: inset 4px 0 0 var(--blue); }
+.fcard .kd-def { background: var(--bg-alt); box-shadow: none; }
 .fc-say { color: var(--ink-2); font-size: 16px; line-height: 1.55; }
 .fc-btns { justify-content: center; }
 .fcard > .more { align-self: center; }
@@ -1222,7 +1223,7 @@ figure.efig figcaption { font-size: 14px; color: var(--ink-2); line-height: 1.45
 .fstep[aria-current="step"] { background: var(--blue); color: #fff; box-shadow: none; } .fstep[aria-current="step"] b { background: #fff; color: var(--blue); box-shadow: none; }
 .fplay { padding: 0 16px; background: var(--ink); color: var(--bg); box-shadow: none; margin-left: auto; }
 .fstep:focus-visible, .fplay:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.fnote { font-size: 16px; line-height: 1.5; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--blue) 10%, var(--tile)); box-shadow: inset 3px 0 0 var(--blue); animation: ffade .2s both; }
+.fnote { font-size: 16px; line-height: 1.5; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--blue) 10%, var(--tile)); animation: ffade .2s both; }
 .fctl { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; }
 .fctl label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink-2); flex: 1 1 220px; }
 .fctl label b { color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -1389,7 +1390,7 @@ a.chip:hover, a.pill:hover { text-decoration: none; }
 .opt:active { transform: scale(.995); }
 @media (max-width: 734px) { .tgrid { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); } .tg-i { height: 34px; font-size: 13px; } .tnav .pill { flex: 1 1 40%; } .tnav .chips { order: 3; flex: 1 1 100%; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .q.qin, .fnote, .why-box { animation: none; } }
-.box.idea { background: color-mix(in srgb, var(--blue) 7%, var(--tile)); box-shadow: inset 3px 0 0 var(--blue); }
+.box.idea { background: color-mix(in srgb, var(--blue) 7%, var(--tile)); }
 .box.idea .box-l { color: var(--blue); }
 .box.idea p { font-size: 17px; }
 .band:not(.alt):not(.dark) .box.idea { background: color-mix(in srgb, var(--blue) 7%, var(--tile-on-bg)); }
@@ -1654,7 +1655,7 @@ details.semr > summary:focus-visible { outline: 2px solid var(--blue); outline-o
 .semsol { list-style: none; counter-reset: so; margin: 14px 0 0; padding: 0 0 0 4px; display: flex; flex-direction: column; gap: 10px; }
 .semsol li { counter-increment: so; position: relative; padding-left: 32px; line-height: 1.55; overflow-x: auto; overflow-y: hidden; }
 .semsol li::before { content: counter(so); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
-.semres { margin: 14px 0 0; padding: 12px 16px; border-radius: 12px; display: flex; flex-direction: column; gap: 2px; line-height: 1.5; background: color-mix(in srgb, var(--ok) 11%, transparent); box-shadow: inset 3px 0 0 var(--ok); }
+.semres { margin: 14px 0 0; padding: 12px 16px; border-radius: 12px; display: flex; flex-direction: column; gap: 2px; line-height: 1.5; background: color-mix(in srgb, var(--ok) 11%, transparent); }
 .semres b { font-size: 13px; color: var(--ink-2); }
 .semmore { justify-content: center; }
 .lsec .q + .q { margin-top: 0; }
@@ -1662,12 +1663,12 @@ details.semr > summary:focus-visible { outline: 2px solid var(--blue); outline-o
 
 /* podrobné řešení příkladů */
 .sol { display: flex; flex-direction: column; gap: 10px; }
-.sol-how { padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--blue) 8%, transparent); box-shadow: inset 3px 0 0 var(--blue); }
+.sol-how { padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--blue) 8%, transparent); }
 .sol-how b, .sol-lbl, .sol-trap b { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 2px; }
 .sol-how p { margin: 0; line-height: 1.55; }
 .sol .semsol { margin-top: 0; }
 .sol .semres { margin-top: 0; }
-.sol-trap { margin: 0; padding: 12px 14px; border-radius: 12px; line-height: 1.5; background: color-mix(in srgb, var(--new) 9%, transparent); box-shadow: inset 3px 0 0 var(--new); }
+.sol-trap { margin: 0; padding: 12px 14px; border-radius: 12px; line-height: 1.5; background: color-mix(in srgb, var(--new) 9%, transparent); }
 
 /* =================== jednotný systém (2026-12-08): škála nadpisů, tlačítka, plynulé mezery ===================
    Nadpisy jdou vždy h1 → h2 → h3 → h4 a stejná úroveň má všude stejnou velikost.
